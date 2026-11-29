@@ -2,6 +2,16 @@ title: Vigil SOC
 description: AI-native Security Operations — Open Source AI SOC
 url: "https://vigilsoc.org"
 baseurl: ""
+lang: en_US
+logo: /logo.png
+
+# Read by jekyll-seo-tag: publisher name in JSON-LD, and Twitter Card type.
+social:
+  name: Vigil SOC
+  links:
+    - https://github.com/Vigil-SOC/vigil
+twitter:
+  card: summary_large_image
 
 permalink: /blog/:year/:month/:day/:title/
 
@@ -35,3 +45,9 @@ defaults:
       path: "docs"
     values:
       layout: docs
+  # Fallback share image for posts that set none of their own.
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      image: /dashboard.png
