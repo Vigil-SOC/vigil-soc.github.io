@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} — Vigil SOC</title>
-  {% if page.excerpt %}<meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}" />{% endif %}
+  {%- comment -%}
+    jekyll-seo-tag emits the description, canonical URL, Open Graph and Twitter
+    Card tags, and JSON-LD (BlogPosting with author and dates on posts). The
+    title stays hand-written above, so title=false.
+  {%- endcomment %}
+  {% seo title=false %}
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
