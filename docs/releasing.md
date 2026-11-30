@@ -48,8 +48,7 @@ API-contract version `"1"`, not the application version.
 Releases are driven by [release-please](https://github.com/googleapis/release-please)
 from two kinds of branch. Maintainers do not hand-bump versions or
 hand-tag releases — both are automated. `.github/workflows/release.yml`
-builds, signs and publishes the four GHCR images for any `vX.Y.Z`
-tag, whichever branch it was cut from.
+builds, signs and publishes the seven GHCR images for any `vX.Y.Z` tag, whichever branch it was cut from.
 
 | Branch | Releases | How |
 |---|---|---|
@@ -285,8 +284,7 @@ minor.
    git tag -s v1.1.0 -m "Release v1.1.0"
    git push origin v1.1.0
    ```
-4. The tag push triggers `release.yml` (build and publish the four
-   GHCR images, smoke-test, update the Release notes).
+4. The tag push triggers `release.yml` (build and publish the seven GHCR images, smoke-test, update the Release notes).
 5. **Set the GitHub Release body**: the tag push already created the Release for the tag (release.yml creates it if none exists, and appends the image digests), so open the Release for the tag you just pushed and replace its body with the `CHANGELOG.md` section you wrote.
 
 ## Future Improvements

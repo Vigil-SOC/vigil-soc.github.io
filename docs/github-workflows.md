@@ -42,7 +42,7 @@ Note: `ci-cd.yml` does not run unit or integration test suites.
 
 ### 3. `release.yml` - Tag-Triggered Image Build & Publish
 - **Triggers**: Version tags matching `v[0-9]+.[0-9]+.[0-9]+`
-- **Purpose**: Build and push the `vigil-backend`, `vigil-daemon`, `vigil-agent`, and `vigil-mcp-runner` images to GHCR (tagged with the semver version, `major.minor`, `sha-*`, `latest`, and `stable`), cosign-sign each image, smoke-test that they start, and annotate the GitHub Release with the image digests. The GitHub Release object itself is created by `release-please.yml`, not this workflow.
+- **Purpose**: Build and push the seven Vigil images (`vigil-backend`, `vigil-daemon`, `vigil-agent`, `vigil-mcp-runner`, `vigil-medic`, `vigil-medic-gateway`, `vigil-medic-dockerproxy`) and the `vigil-release` image to GHCR (the seven images tagged with the semver version, `major.minor`, `sha-*`, `latest`, and `stable`; the `vigil-release` image tagged with the version only), cosign-sign each image, smoke-test that they start, and annotate the GitHub Release with the image digests. The GitHub Release object itself is created by `release-please.yml`, not this workflow.
 - **Deployment**: None — this workflow publishes images only, it does not deploy.
 
 ### 4. `nightly.yml` - Scheduled Security Audit
@@ -107,7 +107,7 @@ Note: `ci-cd.yml` does not run unit or integration test suites.
 
 ### 16. `beta.yml` - Daily Beta Images
 - **Triggers**: Daily at 6 AM UTC, manual dispatch
-- **Purpose**: Build the four images via `build-images.yml` (channel `beta`), cosign-sign them, and publish them tagged `<next-minor>.0-beta.<date>.<run>` plus a moving `beta` tag (never `latest`/`stable`/`X.Y`/`sha-`); skipped when `main`'s head is unchanged or CI is not green
+- **Purpose**: Build the seven images via `build-images.yml` (channel `beta`), cosign-sign them, and publish them tagged `<next-minor>.0-beta.<date>.<run>` plus a moving `beta` tag (never `latest`/`stable`/`X.Y`/`sha-`); skipped when `main`'s head is unchanged or CI is not green
 - **Deployment**: None (publishes images only)
 
 ### 17. `beta-cleanup.yml` - Beta Image Cleanup
@@ -117,7 +117,7 @@ Note: `ci-cd.yml` does not run unit or integration test suites.
 
 ### 18. `build-images.yml` - Reusable Image Build
 - **Triggers**: Called by other workflows (`workflow_call`) only
-- **Purpose**: Build and push the four Vigil images for both platforms and smoke-test them; used by `release.yml` (channel `stable`) and `beta.yml` (channel `beta`) so the two builds cannot drift apart
+- **Purpose**: Called by other workflows (`workflow_call`) only. Build and push the seven Vigil images for both platforms and smoke-test them; used by `release.yml` (channel `stable`) and `beta.yml` (channel `beta`) so the two builds cannot drift apart
 - **Deployment**: None
 
 ### 19. `release-branch.yml` - Release Branch Creation

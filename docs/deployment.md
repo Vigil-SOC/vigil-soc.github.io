@@ -8,10 +8,11 @@ permalink: /docs/deployment/
 Guide to deploying Vigil with Docker Compose or the Helm chart, and
 managing a production environment.
 
-Deployment is manual. No workflow in the repository deploys to a VM or
+Deployment is manual. No workflow deploys a release to a production VM or
 cluster automatically: the release workflow (`.github/workflows/release.yml`)
 only builds and publishes images when release-please creates a `vX.Y.Z`
-tag. An operator runs the Compose or Helm commands below.
+tag. (CI test workflows such as the nightly erasure check deploy throwaway
+instances to a kind cluster.) An operator runs the Compose or Helm commands below.
 
 Releases also publish channel tags: the stable channel adds `latest`,
 `stable`, `X.Y` and `sha-…` tags, and a daily signed beta build of `main`
@@ -40,7 +41,7 @@ Vigil can be deployed in several configurations:
 3. **Docker Compose**: Container-based deployment using
    `infra/docker/docker-compose.yml`
 4. **Kubernetes**: Via the Helm chart in `infra/helm/vigil/`
-   (chart version 1.1.4, `appVersion` 1.1.4, requires Kubernetes
+   (chart version 1.2.0, `appVersion` 1.2.0, requires Kubernetes
    `>=1.25.0-0`). See [Helm Values](/docs/helm/).
 
 This guide focuses on **VM deployment with Docker Compose**.
@@ -52,7 +53,7 @@ This guide focuses on **VM deployment with Docker Compose**.
 > **Operator guidance only.** The sizing and multi-VM topology in this
 > section are generic guidance. No sizing, load-balancer, or Postgres
 > replication setup is defined in the Compose file, the Helm values, or
-> the README at release 1.1.4. Adapt them to your own measurements.
+> the README at release 1.2.0. Adapt them to your own measurements.
 > Note that the SOC daemon is a singleton, profile-gated service
 > (`soc-daemon` runs only with the Compose `daemon` profile); it is not
 > a free-standing tier in the documented stacks.
@@ -166,9 +167,10 @@ mkdir -p logs evidence backups
 
 ### 4. Configure Firewall
 
-Only the API and the daemon webhook are published on all interfaces by
-the Compose file in the default set; opt-in profiles publish additional
-ports on all interfaces. The daemon metrics and health ports are bound to
+Only the API is published on all interfaces by the Compose file in the
+default set (6987:6987); the daemon webhook (8081:8081) is published on all
+interfaces only with the daemon profile, and opt-in profiles publish
+additional ports on all interfaces. The daemon metrics and health ports are bound to
 loopback in Compose and must stay host-local — do not open them in the
 firewall.
 
@@ -238,21 +240,25 @@ and the API, agent layer, and frontend as host processes.
 
 Releases are created by release-please. When its release PR merges, a
 `vX.Y.Z` tag triggers `.github/workflows/release.yml`, which builds
-and publishes four images to GHCR. Image tags are pushed without the
+and publishes seven Vigil images to GHCR (backend, daemon, agent,
+mcp-runner, medic, medic-gateway, medic-dockerproxy) plus the
+vigil-release image. Image tags are pushed without the
 `v` prefix (git tags still use `v`):
 
-- `ghcr.io/vigil-soc/vigil-backend:<tag>` — FastAPI API + bundled SPA
-- `ghcr.io/vigil-soc/vigil-daemon:<tag>` — headless SOC daemon
-- `ghcr.io/vigil-soc/vigil-agent:<tag>` — TypeScript agent (worker + serve)
-- `ghcr.io/vigil-soc/vigil-mcp-runner:<tag>` — MCP servers
+The core published images are `ghcr.io/vigil-soc/vigil-backend` (FastAPI API
++ bundled SPA), `ghcr.io/vigil-soc/vigil-daemon` (headless SOC daemon),
+`ghcr.io/vigil-soc/vigil-agent` (TypeScript agent, worker + serve), and
+`ghcr.io/vigil-soc/vigil-mcp-runner` (MCP servers); three Medic images
+(`vigil-medic`, `vigil-medic-gateway`, `vigil-medic-dockerproxy`) and the
+`vigil-release` image are published alongside them.
 
-For example, for release 1.1.4:
+For example, for release 1.2.0:
 
 ```bash
-docker pull ghcr.io/vigil-soc/vigil-backend:1.1.4
-docker pull ghcr.io/vigil-soc/vigil-daemon:1.1.4
-docker pull ghcr.io/vigil-soc/vigil-agent:1.1.4
-docker pull ghcr.io/vigil-soc/vigil-mcp-runner:1.1.4
+docker pull ghcr.io/vigil-soc/vigil-backend:1.2.0
+docker pull ghcr.io/vigil-soc/vigil-daemon:1.2.0
+docker pull ghcr.io/vigil-soc/vigil-agent:1.2.0
+docker pull ghcr.io/vigil-soc/vigil-mcp-runner:1.2.0
 ```
 
 Publishing an image does not deploy it. Pulling or referencing a new
@@ -314,7 +320,7 @@ BIFROST_URL=http://bifrost:8080
 
 # Monitoring
 SENTRY_DSN=https://your-sentry-dsn
-RELEASE_VERSION=v1.1.4
+RELEASE_VERSION=v1.2.0
 ```
 
 ### Docker Compose Configuration
@@ -622,8 +628,8 @@ fail2ban for SSH protection.
 ## Rollback Procedures
 
 Image tags are pushed without the `v` prefix (git tags still use
-`v`). For example, release `v1.1.4` publishes image tag `1.1.4`, and
-the previous release example below is `1.1.3`.
+`v`). For example, release `v1.2.0` publishes image tag `1.2.0`, and
+the previous release example below is `1.1.4`.
 
 ### Quick Rollback
 
@@ -634,10 +640,10 @@ stack builds local images and does not pull the published ones.
 
 ```bash
 # Published-image deployments: select the previous version
-export IMAGE_TAG=1.1.3  # image tags are pushed without the v prefix (git tags still use v)
+export IMAGE_TAG=1.1.4  # image tags are pushed without the v prefix (git tags still use v)
 
 # Compose deployments: check out the previous release and recreate
-git checkout v1.1.3
+git checkout v1.1.4
 docker compose --env-file .env -f infra/docker/docker-compose.yml up -d --build
 
 # Verify
@@ -655,7 +661,7 @@ because the stack is stopped.
 scripts/vigil-compose.sh restore --test
 
 # 2. Revert code to the previous release
-git checkout v1.1.3
+git checkout v1.1.4
 
 # 3. Restore the snapshot (the tool stops the app services itself,
 #    keeps Postgres and Redis up, and takes a safety dump first)

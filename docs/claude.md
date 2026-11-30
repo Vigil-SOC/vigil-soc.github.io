@@ -19,11 +19,11 @@ This file provides guidance for AI assistants (Claude Code and similar tools) wo
   and are loaded by `builtin_manifests()` (including triage, investigator,
   threat_hunter, correlator, responder, reporter,
   mitre_analyst, forensics, threat_intel, compliance, malware_analyst,
-  network_analyst, auto_responder).
+  network_analyst, auto_responder, site_context).
 - **Workflows** — Multi-agent orchestrated playbooks defined in
   `core/workflows/definitions/` (Cloud Incident, Forensic Analysis, Full
   Investigation, Incident Response, Root Cause Analysis, Shadow Adjudication,
-  Threat Hunt). Most declare `run_kind: investigate` and walk their `phases:`
+  Threat Hunt, Re-decision). Most declare `run_kind: investigate` and walk their `phases:`
   in order; the others declare `run_kind: root_cause`, `run_kind: adjudicate`,
   or — for `threat-hunt` — `run_kind: hunt`, which runs the **hypothesis loop**
   instead — a Hunt Lead picks
@@ -58,7 +58,7 @@ vigil/
 ├── tools/mcp/            # Vigil's own MCP server (vigil.py)
 ├── core/                 # Shared library: capability domains + a storage/platform tier; API routers colocate at core/<domain>/*_router.py
 │   ├── llm/              # The LLM layer: router/, harness/, providers/, cost/
-│   └── workflows/definitions/  # Workflow definitions as WORKFLOW.md files (cloud-incident, forensic-analysis, full-investigation, incident-response, root-cause-analysis, shadow-adjudication, threat-hunt)
+│   └── workflows/definitions/  # Workflow definitions as WORKFLOW.md files (cloud-incident, forensic-analysis, full-investigation, incident-response, root-cause-analysis, shadow-adjudication, threat-hunt, re-decision)
 ├── data/                 # Schemas, MITRE taxonomy, detection registry
 ├── tests/                # pytest test suites
 ├── docs/                 # Detailed documentation
@@ -68,7 +68,7 @@ vigil/
 │   └── database/init/    # PostgreSQL init SQL
 ├── scripts/              # Init and utility shell scripts
 ├── mcp-config.json       # MCP server definitions (+ `_comment_*` separator keys)
-└── env.example           # Template for environment variables (171 assignments at 1.1.4)
+└── env.example           # Template for environment variables (175 assignments at 1.2.0)
 ```
 
 > **Layering:** `core/` is a library and must never import `services/`, and the
@@ -375,7 +375,7 @@ one-shot picks up the new file instead.
 
 The daemon (`services/daemon/`) runs as a separate process with its own orchestration loop (`python services/daemon/main.py`). It polls for new alerts, processes them through the AI pipeline, and can execute automated responses.
 
-`env.example` lists `DAEMON_AUTO_TRIAGE`, `DAEMON_CONFIDENCE_THRESHOLD`, `ORCHESTRATOR_MAX_COST` and `ORCHESTRATOR_MAX_HOURLY_COST`; these map onto typed fields in `core/config.py` (`daemon_auto_triage`, `daemon_confidence_threshold` and the other daemon thresholds, `orchestrator_max_cost`, `orchestrator_max_hourly_cost` and the other orchestrator limits), and Settings is case-insensitive, so they are settings defined through the config channel described above.
+`env.example` lists `DAEMON_AUTO_TRIAGE`, `ORCHESTRATOR_MAX_COST` and `ORCHESTRATOR_MAX_HOURLY_COST`; the daemon thresholds are `daemon_review_threshold` and `daemon_monitor_threshold`, and these map onto typed fields in `core/config.py` (`daemon_auto_triage`, `orchestrator_max_cost`, `orchestrator_max_hourly_cost` and the other orchestrator limits), and Settings is case-insensitive, so they are settings defined through the config channel described above.
 
 ---
 
@@ -538,7 +538,7 @@ latter's servers are vendored at `tools/mcp/`.
 
 - Never commit secrets or API keys — use `.env` (gitignored)
 - `DEV_MODE=true` disables all auth — **never enable in production**
-- Default PostgreSQL password in `docker-compose.yml` must be changed for production
+- PostgreSQL has no default password in `docker-compose.yml`: `POSTGRES_PASSWORD` is required from `.env`, and `./start.sh` sets it there on first run
 - Bandit runs in CI to catch common Python security issues
 - MCP tool calls that perform actions (host isolation, firewall rules) require approval workflow by default — see `core/response/approval_service.py`
 {% endraw %}

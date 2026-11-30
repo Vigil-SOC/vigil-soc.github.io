@@ -133,7 +133,7 @@ to a staging or production VM.
 
 **Jobs**:
 1. `version` - Resolve the `vX.Y.Z` version from the pushed tag
-2. `build` - Build & push all four images via the reusable `build-images.yml` (channel `stable`; the smoke test runs inside it)
+2. `build` - Build & push all seven images via the reusable `build-images.yml` (channel `stable`; the smoke test runs inside it), and publish the Helm chart and the release list
 3. `sign` - Keyless cosign signing of the published images
 4. `update-release` - Append the image digests to the GitHub Release notes, and build and attach the support tarball
 
@@ -174,8 +174,7 @@ errors and the job used to pass on that silence.
 - mypy: Type checking             (advisory)
 ```
 
-Versions are pinned in `requirements-dev.txt`, which is also what
-`.pre-commit-config.yaml` mirrors, so a local `pre-commit run` and CI agree.
+Versions are pinned in `requirements-dev.txt`; `.pre-commit-config.yaml` pins the same tools, but black (26.10.0 vs 26.10.1) and flake8 (7.4.1 vs 7.5.0) currently differ, so a local `pre-commit run` and CI can disagree on those two.
 
 **Frontend Linting**:
 ```yaml
@@ -381,10 +380,10 @@ releases, publishes images only.
 
 What a version tag (e.g. `v1.2.3`) actually triggers (`release.yml`):
 
-1. Build & push the `vigil-backend`, `vigil-daemon`, `vigil-mcp-runner`,
-   and `vigil-agent` images to GHCR
+1. Build & push the `vigil-backend`, `vigil-daemon`, `vigil-mcp-runner`, `vigil-medic`, `vigil-medic-gateway`, `vigil-medic-dockerproxy`, and `vigil-agent` images to GHCR
 2. Smoke-test that the images start
-3. Annotate the GitHub Release with the image digests
+3. Publish the Helm chart and the release list
+4. Annotate the GitHub Release with the image digests
 
 **Creating a Release** — releases are driven by `release-please`, not by
 hand-pushing tags:

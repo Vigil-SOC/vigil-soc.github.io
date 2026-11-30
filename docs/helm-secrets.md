@@ -36,8 +36,8 @@ at minimum:
 - `AGENT_INTERNAL_TOKEN` — required whenever the agent Deployments are
   enabled (the default); the agent surface fails closed when it is unset
 - `BIFROST_ADMIN_PASSWORD` (`secrets.bifrostAdminPassword`) - the Bifrost
-  gateway's admin password, which lives in its own Bifrost auth Secret,
-  not in the app Secret
+  gateway's admin password, which lives in its own Bifrost auth Secret
+  and is also rendered into the app Secret when set as a plain value
 
 Supplied separately, not as a key of the app Secret:
 
@@ -47,7 +47,9 @@ Supplied separately, not as a key of the app Secret:
   Secret under `POSTGRES_PASSWORD`
 
 If the MCP runner / agent shell are enabled, the same Secret must also
-carry `MCP_RUNNER_TOKEN` / `SHELL_TOKEN`.
+carry `MCP_RUNNER_TOKEN` / `SHELL_TOKEN` when you use
+`secrets.existingSecret` or `externalSecret`; in plain-values mode each
+token lives in its own Secret rendered by the chart.
 
 Plus whichever integrations you use: `SPLUNK_PASSWORD`, `SLACK_BOT_TOKEN`,
 `VIRUSTOTAL_API_KEY`, etc. See [env.example](https://github.com/Vigil-SOC/vigil/blob/main/env.example) for the full list.

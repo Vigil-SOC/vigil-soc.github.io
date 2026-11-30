@@ -118,7 +118,7 @@ Then manually upload to Splunk:
 
 \* Not required if using `--save-to-file`
 
-Do not combine `--findings-only` with `--cases-only`.
+Do not combine `--findings-only` with `--cases-only`: the combination is not rejected, but in HEC mode only findings are exported and in `--save-to-file` mode nothing is exported.
 
 ## Data Format
 

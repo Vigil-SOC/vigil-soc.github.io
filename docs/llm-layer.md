@@ -43,9 +43,9 @@ process. `providers/` holds Ollama discovery and capability tables alongside SDK
 router and other callers inside and outside the layer need it — among them
 `system_prompt.py`, detections drafting, the daemon processor, and the API's
 skills router. Other top-level modules — `chat_layers.py`, `defaults.py`,
-`gateway_retry.py`, `oneshot.py`, `outage.py`, `system_prompt.py`,
-`target.py`, and `tool_schemas.py` — hold shared pieces that do not belong
-to any single sub-package.
+`gateway_retry.py`, `oneshot.py`, `outage.py`, `residency.py`,
+`statements.py`, `system_prompt.py`, `target.py`, and `tool_schemas.py` —
+hold shared pieces that do not belong to any single sub-package.
 
 ## Rules
 

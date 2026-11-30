@@ -60,14 +60,14 @@ GET /api/mcp/servers/status
 
 ## Local Backend Detection Tools
 
-Vigil provides 12 local backend detection tools, defined in `core/llm/tool_schemas.py` (SECURITY_DETECTION_TOOLS) and implemented in `core/detections/tools.py`:
+Vigil provides 13 local backend detection tools, defined in `core/llm/tool_schemas.py` (SECURITY_DETECTION_TOOLS) and implemented in `core/detections/tools.py`:
 
 | Tool | Permission | Description |
 |------|------------|-------------|
 | `analyze_coverage` | `detections.read` | Analyze detection coverage for MITRE ATT&CK techniques: catalog counts by format (Sigma / Splunk / Elastic / KQL), per-SIEM rule checks for SIEM rules, or per-technique verdicts for a run passed by `run_id` or as action-trace steps |
 | `search_detections` | `detections.read` | Keyword search across the configured repositories, Vigil's overlay of drafted rules, and the rules run by Kibana, Splunk, and Wazuh, with filters such as `source_type`, `tool`, and rule-check results |
 | `link_detection_rule` | `detections.write` | Record which repo rule a SIEM rule (a copy in Kibana or Splunk) came from: `link`, `decline`, or `unlink` a copy's origin. Every call is written to the audit log with the actor and reason |
-| `identify_gaps` | `detections.read` | Compare the ATT&CK techniques seen on stored alerts with the detection rules actually loaded and list techniques no rule declares, including blind spots (data sources with no recent events) and rule-health flags. Also reports `runs_rules_missed` — proven hunts and closed Cases no rule alerted on — and `rule_health` (Runs / Sees / Quiet / Noisy / Silent and drift pass→fail flags). Accepts `techniques` and `since_days`. Reads stored data only and writes nothing |
+| `identify_gaps` | `detections.read` | Compare the ATT&CK techniques seen on stored alerts with the detection rules actually loaded and list techniques no rule declares, including blind spots (data sources with no recent events) and rule-health flags. Also reports `runs_rules_missed` — proven hunts and closed Cases no rule alerted on — and `rule_health` (Runs / Sees / Quiet / Accurate / Noisy / Silent / Caught and drift pass→fail flags). Accepts `techniques` and `since_days`. Reads stored data only and writes nothing |
 | `get_coverage_stats` | `detections.read` | Overall detection coverage statistics, including total detections and techniques covered, optionally for one source format |
 | `detection_metrics` | `detections.read` | The detection rollout's success metrics, reported from data Vigil already stores; nothing is searched |
 | `get_detection_count` | `detections.read` | Count of detection rules, optionally filtered by source format |
@@ -110,7 +110,7 @@ Separate from the backend tools above and from the upstream `security-detections
 
 ### The Proposed Tab
 
-The Detections screen has three sections — **Rules**, **Coverage**, and **Proposed**. The Proposed tab is where the proposals raised by the gaps run are reviewed; each proposal moves through the states listed for `list_detection_proposals` above.
+The Detections screen has four sections — **Rules**, **Coverage**, **Engagements**, and **Proposed**. The Proposed tab is where the proposals raised by the gaps run are reviewed; each proposal moves through the states listed for `list_detection_proposals` above.
 
 ### The Gaps Run
 
@@ -215,7 +215,7 @@ echo $SIGMA_PATHS
 
 ```bash
 # Verify repository contents
-find ~/security-detections/sigma/rules -name "*.yml" | wc -l
+find ~/security-detections/sigma/rules \( -name "*.yml" -o -name "*.yaml" \) | wc -l
 find ~/security-detections/security_content/detections -name "*.yml" | wc -l
 
 # Should show thousands of files once the repositories are fetched

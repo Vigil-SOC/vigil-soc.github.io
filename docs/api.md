@@ -74,16 +74,7 @@ deprecated once the console has moved to `/api/v1`, and will be
 removed no earlier than 2.0. The mechanism is described in
 `core/api/v1/README.md` in the product repository.
 
-> **On main, not yet in a release.** Two unversioned routes exist
-> on the code `main` branch after 1.1.4 and are **not** part of the
-> 1.1.4 release: `GET /api/integration-health` (requires
-> `integrations.read`; returns `{checked_at, sources}` and answers
-> 503 — never an empty or healthy list — when the store read fails)
-> and the history-import list at `GET /api/memory/imports`
-> (requires `findings.read`), with `DELETE
-> /api/memory/imports/{import_id}` (requires `findings.write`,
-> answering 409 while an import is running). Do not rely on them
-> against a 1.1.4 install.
+> **In 1.2.0.** Two unversioned routes shipped in 1.2.0: `GET /api/integration-health` (requires `integrations.read`; returns `{checked_at, sources}` and answers 503, never an empty or healthy list, when the store read fails) and the history-import list at `GET /api/memory/imports` (requires `findings.read`), with `DELETE /api/memory/imports/{import_id}` (requires `findings.write`, answering 409 while an import is running). Do not rely on them against a 1.1.4 install.
 
 ## Vigil's MCP server at `/mcp`
 
@@ -127,7 +118,7 @@ the [MCP OAuth](/docs/mcp-oauth/) page.
 
 ### Which tools are frozen
 
-The server serves 60 tools. Of those, **25 are frozen**: the name
+The server serves 76 tools. Of those, **25 are frozen**: the name
 and input schema of every tool in `FROZEN_TOOLS`
 (`tools/mcp/vigil.py`), as held by
 `tools/mcp/frozen_tools.snapshot.json`. A tool is frozen when the
@@ -336,15 +327,9 @@ Adding a finding to an existing case is a separate tool, not part of
 
 ### `create_approval_action`
 
-`action_type`, `title`, `description`, `target`, `confidence` and
-`reason` are all required; only `evidence` is optional.
-`action_type` is one of `isolate_host`,
-`block_ip`, `block_domain`, `quarantine_file`, `disable_user`, or
-`custom`, and `confidence` is a number between 0 and 1, and must be above 0 for the five containment kinds.
+`action_type`, `title`, `description`, `target`, and `reason` are all required; only `evidence` is optional. `action_type` is one of `isolate_host`, `block_ip`, `block_domain`, `quarantine_file`, `disable_user`, `revoke_session`, or `custom`.
 
-The action is created with `human_only=True`, and the caller's
-`confidence` never releases it: the row waits in the queue for a
-person.
+The action is created with `human_only=True`. A run no person started proposes each act once, and the act is carried out at once when the autonomy ceiling lets that run take it; otherwise the row waits in the queue for a person.
 
 ```json
 {

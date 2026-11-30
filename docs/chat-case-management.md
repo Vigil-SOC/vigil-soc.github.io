@@ -175,7 +175,7 @@ The Vigil chat assistant (the configured LLM) has access to these comprehensive 
 
 ### Case Closure
 - `close_case(case_id, closure_category, root_cause, lessons_learned, recommendations, executive_summary, false_positive_reason, closure_notes, false_positive_cause)` - Close case with full metadata
-  - Closure categories: `resolved`, `false_positive`, `duplicate`, `unable_to_resolve`
+  - Closure categories: `resolved`, `false_positive`, `duplicate`, `unable_to_resolve`, `unspecified` (closed with no reason stated)
   - **Autonomy hold:** an agent/model close is first checked against the autonomy ceiling. Where the ceiling does not let a model close cases on its own, the close is held: nothing is written, the case stays open, a "Left open for a person" activity is logged on the case, and the tool returns that as an error result — it is not a success and not a tool failure. A re-close of an already-closed case is held the same way, except no "Left open for a person" activity is logged for it. The same gate applies to closing through `create_case(..., status="closed")` and `update_case(..., status="closed")`.
 
 ### Case Retrieval
@@ -312,7 +312,7 @@ You can add more case management tools by:
 
 1. Adding new functions to `tools/mcp/vigil.py`
 2. Using the local `@tool(...)` decorator (a wrapper over `mcp.tool()`)
-3. Gating the tool with `@requires(<permission>)`, as every existing tool is
+3. Gating the tool with `@requires(<permission>)`, as every existing tool is, except `escalate_case`, which only returns an `ESCALATE_REPLACED` error
 4. Following the existing patterns for error handling and JSON responses
 5. Restarting the backend — the server is served in-process by the backend at `/mcp`, not as a separately restarted server
 

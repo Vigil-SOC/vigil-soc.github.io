@@ -72,7 +72,9 @@ its setup code.
 
 ### Images
 
-Four Vigil images are published per release. `vigil-agent-worker`,
+Seven Vigil images are published per release (backend, daemon, agent,
+mcp-runner, medic, medic-gateway, medic-dockerproxy), plus the
+vigil-release image. `vigil-agent-worker`,
 `vigil-agent-serve`, and `vigil-agent-shell` run the **same** image with
 different commands — it is a Node image and cannot reuse the backend's the
 way `llm-worker` does.
@@ -83,17 +85,21 @@ way `llm-worker` does.
 | `ghcr.io/vigil-soc/vigil-daemon` | daemon |
 | `ghcr.io/vigil-soc/vigil-agent` | agent-worker, agent-serve, agent-shell |
 | `ghcr.io/vigil-soc/vigil-mcp-runner` | mcp-runner |
+| `ghcr.io/vigil-soc/vigil-medic` | medic |
+| `ghcr.io/vigil-soc/vigil-medic-gateway` | medic-gateway |
 
-All four Vigil images are published for both `linux/amd64` and
+The seventh image, `ghcr.io/vigil-soc/vigil-medic-dockerproxy`, is published per release but is used only by Compose installs (Medic's Docker Engine API proxy); the chart does not deploy it.
+
+All seven Vigil images are published for both `linux/amd64` and
 `linux/arm64`.
 
 If you mirror images into a private registry or run air-gapped, mirror all
-four Vigil images — the agent Deployments and the MCP runner are enabled by
-default and will otherwise sit in `ImagePullBackOff`. Also mirror the
-third-party images the chart pulls by default: `postgres:16-alpine`,
-`redis:7-alpine`, and `maximhq/bifrost:v2.2.1`, plus
-`curlimages/curl:8.10.1`, which the `helm test` pod runs. To upgrade without the agent
-Deployments, set `agentWorker.enabled=false`, `agentServe.enabled=false`, and `agentShell.enabled=false`.
+seven Vigil images, plus the third-party images the chart pulls by default:
+`postgres:16-alpine`, `redis:7-alpine`, and `maximhq/bifrost:v2.2.1` (all
+three pinned by digest in `values.yaml`). The `helm test` pod runs from the
+backend image, which ships curl, so no separate curl image is needed. To
+upgrade without the agent Deployments, set `agentWorker.enabled=false`,
+`agentServe.enabled=false`, and `agentShell.enabled=false`.
 
 ## Required inputs
 

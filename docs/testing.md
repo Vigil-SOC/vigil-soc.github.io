@@ -5,7 +5,7 @@ permalink: /docs/testing/
 ---
 
 {% raw %}
-Guide to the test suites that exist in the Vigil repository at 1.1.4.
+Guide to the test suites that exist in the Vigil repository at 1.2.0.
 
 ## Table of Contents
 
@@ -21,8 +21,7 @@ Guide to the test suites that exist in the Vigil repository at 1.1.4.
 
 ## Overview
 
-There is no `tests/unit/` or `tests/integration/` tree in the repository, and
-the web UI has no test suite. The suites that exist are all under `tests/`
+There is no `tests/integration/` tree in the repository. A small `tests/unit/` tree exists (`tests/unit/llm/test_bifrost_catalogue_chat_filter.py`), and the web UI has no test suite. The suites that exist are all under `tests/`
 and are mostly live or evaluation suites that exercise a real stack:
 
 - **Live connector tests** (`tests/live/`): each connector run against a real

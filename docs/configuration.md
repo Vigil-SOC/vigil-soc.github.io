@@ -82,9 +82,11 @@ The full stack (including postgres, redis, and bifrost) is defined in
 docker compose -f infra/docker/docker-compose.yml up -d
 ```
 
-Published images are under `ghcr.io/vigil-soc/`. Releases publish four
+Published images are under `ghcr.io/vigil-soc/`. Releases publish seven
 signed images: `ghcr.io/vigil-soc/vigil-backend`, `vigil-daemon`,
-`vigil-agent` and `vigil-mcp-runner`. There is no
+`vigil-agent`, `vigil-mcp-runner`, `vigil-medic`, `vigil-medic-gateway` and
+`vigil-medic-dockerproxy`, plus the Helm chart and a `vigil-release` list
+image. There is no
 single-container `vigil` image; the backend requires the other services
 in the Compose stack.
 

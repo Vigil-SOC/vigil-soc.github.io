@@ -60,7 +60,7 @@ New runtime config should go here — not into `.env`.
 the DB is reachable. Nothing sensitive should live here.
 
 Safe to put in `.env`:
-- `DATABASE_URL`, `REDIS_URL`, `BIFROST_URL`
+- `DATABASE_URL`, `REDIS_URL`
 - `BIND_HOST`, port numbers
 - `DEV_MODE`, `SECRETS_BACKEND`, `ENABLE_KEYRING`
 - `SENTRY_DSN` (non-secret in practice)
@@ -116,9 +116,10 @@ problem. Instead:
 So the flow is: **UI → secrets_manager → bifrost_admin → Bifrost** in
 one synchronous chain. No container restart needed to rotate a key.
 
-The seed `infra/docker/bifrost/config.json` references `env.*` only for
-the admin password (`env.BIFROST_ADMIN_PASSWORD`) and the Ollama URL
-(`env.OLLAMA_URL`); the hosted providers' `keys` arrays in the seed are
+The seed `infra/docker/bifrost/config.json` references `env.*` for
+the admin password (`env.BIFROST_ADMIN_PASSWORD`), the Ollama URL
+(`env.OLLAMA_URL`), and the pricing and model-parameters URLs
+(`env.BIFROST_PRICING_URL`, `env.BIFROST_PARAMS_URL`); the hosted providers' `keys` arrays in the seed are
 empty, and the actual key *values* are pushed at runtime.
 
 ## Workdirs and logs

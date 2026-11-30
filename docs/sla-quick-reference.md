@@ -197,5 +197,5 @@ tail -f logs/backend.log | grep SLA
 
 ---
 
-**Version**: 1.1.4 | **Updated**: 2026-11-19
+**Version**: 1.2.0 | **Updated**: 2026-11-19
 {% endraw %}
