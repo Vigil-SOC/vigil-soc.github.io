@@ -22,7 +22,8 @@ constructs an empty MCP registry and MCP tools connect lazily when an agent
 actually needs them (eager connection is preserved only outside DEV_MODE
 unless overridden), with registration following connection; chat reaches
 their tools through the integration-door tools described under Tool
-Categories. No desktop application is required; the web UI is the client.
+Categories. No desktop application is required; the web UI is the usual client, and
+the repo also ships an Electron desktop shell (`clients/desktop`).
 
 ## Architecture Diagram
 
@@ -223,7 +224,7 @@ server at the **host root** (discovery at
 `VIGIL_CONTEXT_PATH`), with a console consent page, and accepts the
 resulting OAuth bearer tokens alongside `vgl_api_` tokens. OAuth
 has its own switch (`vigil_mcp_oauth_enabled`,
-`core/config.py:229`; `core/auth/oauth_server.py`,
+`core/config.py:246`; `core/auth/oauth_server.py`,
 `core/integrations/mcp/surface.py`). See
 [MCP OAuth](/docs/mcp-oauth/).
 
@@ -256,8 +257,8 @@ matchers means the trigger is off.
 
 Triage enriches a finding's user/host entities before reasoning:
 one projection per source in `core/integrations/entity_facts.py`
-(Entra and Okta for users, Falcon for hosts) fetches identity and
-EDR facts, held 24 hours by default so repeat findings reuse them.
+(Entra and Okta for users, Falcon and NetBox for hosts and addresses)
+fetches identity and EDR facts, held 24 hours by default so repeat findings reuse them.
 At run start the agent layer reads them via `read_entity_facts`
 (`core/agents/tool_registry.py`); the same held rows are exposed
 read-only at **Settings › Entity facts**, `GET /api/v1/entity-facts`

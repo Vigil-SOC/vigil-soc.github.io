@@ -79,8 +79,8 @@ Two equivalent paths — pick whichever you prefer.
 3. Set **Bootstrap servers** (e.g. `localhost:9092` for local dev,
    `kafka:29092` when the daemon runs inside Docker).
 4. Add one or more **Topics**.
-5. Click **Save Kafka settings**. The daemon picks up the change within
-   ~5 seconds — no restart needed.
+5. Click **Save**. The daemon picks up the change within
+   about 5 seconds, no restart needed.
 
 **Option B: REST API**
 
@@ -151,8 +151,8 @@ python produce.py
 ### 5. Verify
 
 - **Settings UI → Data Ingestion → Kafka**: the status panel shows
-  `CONNECTED — N consumed, N enqueued, N dupes skipped` and a last-message
-  timestamp.
+  `CONNECTED`, N consumed, N enqueued, N dupes skipped (and a last error
+  when present).
 - **Findings page**: the new finding appears with `data_source` set to
   `kafka:<topic>` (auto-populated if the producer didn't set one).
 - **Daemon health**: `curl http://localhost:9091/status | jq .kafka`
@@ -170,7 +170,7 @@ python produce.py
 
 ## Message format
 
-The consumer accepts any JSON object with a `finding_id` string. Common
+The consumer accepts any JSON object with a `finding_id`. Common
 fields (all optional except `finding_id`):
 
 ```jsonc

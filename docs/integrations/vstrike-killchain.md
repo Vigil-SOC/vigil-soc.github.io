@@ -10,10 +10,10 @@ permalink: /docs/integrations/vstrike-killchain/
 > for a new MCP tool, `ui-killchain-replay`, that would let Vigil drive
 > kill-chain replays through the VStrike UI. The tool definition, step
 > schema, and defaults below are the proposed VStrike-side specification;
-> they are not a description of behaviour shipped in Vigil 1.1.4. The
+> they are not a description of behaviour shipped in Vigil 1.2.0. The
 > shipped status is stated in the next section.
 
-## Shipped status at Vigil 1.1.4
+## Shipped status at Vigil 1.2.0
 
 What exists on the Vigil side:
 
@@ -32,7 +32,7 @@ What exists on the Vigil side:
   (`core/integrations/vstrike/client.py:618-622`, on a `-32601` /
   "method not found" / "tool not found" / "unknown tool" error.)
 
-What does **not** exist at 1.1.4:
+What does **not** exist at 1.2.0:
 
 - No Vigil REST route for kill-chain replay — see the complete REST
   route list below.
@@ -183,7 +183,7 @@ These don't block shipping the tool, but they affect what the user sees:
    finished" message back over its existing WebSocket? Bidirectional
    channel — nice-to-have, not a blocker. No Vigil component currently
    exists to consume such an event (there is no `EventTimeline`
-   component in `clients/web/src`, `core/`, or `services/` at 1.1.4),
+   component in `clients/web/src`, `core/`, or `services/` at 1.2.0),
    so consuming it would require new Vigil-side work; without it, a
    dwell-sum estimate on Vigil's side remains an option.
 

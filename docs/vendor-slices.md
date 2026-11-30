@@ -12,10 +12,9 @@ for in-process calls, and a couple add a webhook router.
 
 `tool.py` is a standalone MCP server over stdio. On the MCP-spawn path,
 `mcp-config.json` spawns it as its own `python3` subprocess, so it is not
-imported by the API, the daemon or the worker. There is one exception:
-`cloudflare/tool.py` is also imported in-process by the daemon, via
-`AutonomousResponseService` in `core/response/autonomous_response_service.py`,
-for approved response actions.
+imported by the API, the daemon or the worker. Approved response actions run
+through carriers declared as bindings (`core/integrations/bindings.yaml`),
+not through an in-process import of a slice `tool.py`.
 
 The slices whose `tool.py` makes direct `httpx` calls are:
 `alienvault_otx`, `anyrun`, `azure_ad`, `cape_sandbox`, `carbon_black`,

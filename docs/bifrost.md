@@ -30,7 +30,7 @@ Health check: `curl http://localhost:8080/health`.
 
 ## Configuration
 
-`infra/docker/bifrost/config.json` declares the providers and the models Bifrost will expose; it contains no cache block. API keys are **not** written into the config file. The only `env.*` references in it are `env.BIFROST_ADMIN_PASSWORD` (governance) and `env.OLLAMA_URL` (the ollama key); the hosted providers (anthropic, openai, gemini, vertex) declare `"keys": []` there. Their keys arrive via the compose `environment:` block and are pushed to Bifrost at startup by `sync_env_provider_keys` (`core/llm/bifrost/admin.py`). Vigil's backend reads per-provider keys from its own `secrets_manager`; what's in Bifrost's env are the fallback/default keys used when a provider row in `llm_provider_configs` doesn't override them.
+`infra/docker/bifrost/config.json` declares the providers and the models Bifrost will expose; it contains no cache block. API keys are **not** written into the config file. The `env.*` references in it are `env.BIFROST_ADMIN_PASSWORD` (governance), `env.OLLAMA_URL` (the ollama key), and `env.BIFROST_PRICING_URL` and `env.BIFROST_PARAMS_URL` (pricing and model-parameters URLs); the hosted providers (anthropic, openai, gemini, vertex) declare `"keys": []` there. Their keys arrive via the compose `environment:` block and are pushed to Bifrost at startup by `sync_env_provider_keys` (`core/llm/bifrost/admin.py`). Vigil's backend reads per-provider keys from its own `secrets_manager`; what's in Bifrost's env are the fallback/default keys used when a provider row in `llm_provider_configs` doesn't override them.
 
 ### Model allow-list: runtime sync, not the config file
 

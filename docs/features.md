@@ -60,7 +60,11 @@ Human-in-the-loop for autonomous actions.
 
 ### Confidence Thresholds
 
-All actions require human approval. No confidence band auto-approves: a confidence never marks a row approved, and every class waits for a human. The thresholds below are routing / prompt bands only.
+No confidence band auto-approves: a confidence never marks a row
+approved. Every class waits for a human unless a person has raised that
+workflow's act flags to **On their own**, in which case the autonomy
+ceiling releases the act itself (capped per hour). The thresholds below
+are routing / prompt bands only.
 
 | Confidence | Routing band |
 |------------|--------------|
@@ -134,7 +138,10 @@ Auto-Responder agent for automated containment.
 2. Pull alerts from EDR (e.g. CrowdStrike) (endpoint)
 3. Correlate by IP, time, behavior
 4. Calculate confidence score
-5. Queue action for approval — every action waits for a human decision, whatever its confidence (the thresholds are routing bands, not approval gates)
+5. Queue action for approval. The thresholds are routing bands, not
+   approval gates: confidence never approves an action, but the autonomy
+   ceiling releases it on its own when a person has raised the act flags
+   to **On their own**
 
 ### Confidence Calculation
 
@@ -159,7 +166,10 @@ Auto-Responder agent for automated containment.
 6. Report to analyst
 ```
 
-Note: `isolate_host` execution is not wired to an EDR executor. The isolation executor returns `unsupported_action_type` ("No EDR executor is configured for host isolation"), so an approved isolation does not execute a containment call.
+Note: approved `isolate_host` executes through a declared carrier binding
+(Defender, Carbon Black or Entra): the containment layer resolves the
+carrier, carries the act out, and records the host as contained, with a
+Release undo.
 
 ## MITRE ATT&CK Integration
 
@@ -240,7 +250,7 @@ change.
 When triage looks at a finding, Vigil asks the identity provider
 and the EDR who its users and hosts are — name, title, groups,
 manager, account state, and the host's platform and containment —
-from Entra, Okta and Falcon. The answers are held for 24 hours by
+from Entra, Okta, Falcon and NetBox. The answers are held for 24 hours by
 default (10,000 rows at most), so the next finding about the same
 user or host does not ask again. Facts go into the triage prompt
 and its stored result; nothing branches on them — they never feed

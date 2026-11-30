@@ -50,9 +50,7 @@ not copied — so mount the shared config root-owned and read-only. Raw
 AWS keys (`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` /
 `AWS_SESSION_TOKEN`) are never forwarded to any server: if the backend
 resolves static keys from its own environment, the Settings connection
-test says the server cannot use them and runs no discovery. On Helm the
-backend chart has no matching volume hook for a shared config, so prefer
-IRSA or Pod Identity there.
+test says the server cannot use them and runs no discovery. On Helm a shared config can be mounted with a Secret volume (defaultMode 0400, read-only) via extraVolumes, with AWS_CONFIG_FILE pointing at it; IRSA or Pod Identity is still preferred.
 
 ## Behaviour and limits
 

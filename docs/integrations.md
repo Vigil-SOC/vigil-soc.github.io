@@ -19,11 +19,11 @@ The lists in `core/llm/tool_schemas.py` (`ALL_TOOLS`) cover:
 | Category | Tools |
 |----------|-------|
 | **Security Detections** | Coverage analysis, detection search, gap identification |
-| **Findings & Cases** | List/get findings, case management, similarity search |
+| **Findings & Cases** | List/get findings, case management, keyword search |
 | **MITRE ATT&CK** | Technique rollup (`get_technique_rollup`) |
 | **Threat Intel** | Threat intelligence lookups |
 | **Approval Workflow** | Pending approvals, approve/reject actions, statistics |
-| **Memory** | Memory recall and storage |
+| **Memory** | Memory recall and hunt coverage checks |
 | **Skill** | Skill execution |
 
 Access to connected integrations goes through two additional tools that
@@ -156,10 +156,7 @@ See [DETECTION_ENGINEERING.md](/docs/detection-engineering/) for complete usage 
 
 Natural language to SPL query generation.
 
-Vigil has two Splunk entries in `mcp-config.json`: `splunk`, the
-external Splunk Official MCP server reached via `mcp-remote`, and
-`splunk-selfhosted`, the in-repo server in
-`core/integrations/splunk/tool.py`. The tool table below is the in-repo
+Vigil has two Splunk entries in `mcp-config.json`: `splunk`, the external Splunk Official MCP server reached as a remote URL server over streamable HTTP, and `splunk-selfhosted`, the in-repo server in `core/integrations/splunk/tool.py`. The tool table below is the in-repo
 self-hosted server's table.
 
 ### Configuration
@@ -303,9 +300,7 @@ THREAT_FEED_POLL_INTERVAL="900"
 ```
 
 Operates independently of the Cloudflare WAF/Zero Trust integration —
-customers can subscribe to either or both. Cloudforce One has no MCP
-server and no vendor slice: it is a daemon poller configured from the
-Settings UI.
+customers can subscribe to either or both. Cloudforce One has no MCP server and no in-repo tool.py (only a descriptor declaring its TAXII feed): it is a daemon poller configured from the Settings UI.
 
 ## Darktrace
 
@@ -403,10 +398,7 @@ CLOUDFLARE_ACCOUNT_ID="..."   # required for Zero Trust + Access actions
 CLOUDFLARE_ZONE_ID="..."      # optional default zone for WAF rules
 ```
 
-All write actions route through `core/response/approval_service.py`. No
-confidence band auto-approves them: an analyst must approve in the Approvals
-UI before the daemon executes the call (confidence thresholds are routing
-bands only).
+All write actions route through `core/response/approval_service.py`. By default an analyst must approve in the Approvals UI before the daemon executes the call, but the autonomy ceiling can release an act without a person (capped per hour); no confidence band auto-approves them.
 
 ### Cloudflare Cloudy ingestion (gated)
 
@@ -421,7 +413,7 @@ When enabled, Cloudy summaries become the finding's description, with the raw pa
 ### CrowdStrike
 
 CrowdStrike is the external `falcon-mcp` server in `mcp-config.json`;
-there is no in-repo `tool.py` for it (descriptor only in
+it has no in-repo `tool.py` (descriptor, adapter, and client code only in
 `core/integrations/crowdstrike/`), so its tool names are the external
 server's and are not listed here.
 

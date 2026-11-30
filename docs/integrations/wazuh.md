@@ -19,7 +19,7 @@ integration does not transform Wazuh alerts.
 | Tool | Purpose |
 |---|---|
 | `wazuh_list_rules` | List the rules loaded on the manager: id, level, description, groups, `if_sid` / `if_matched_sid` parents, MITRE technique ids, file and status. Filterable by rule ids, level (a level or a range such as `7-15`), group, free-text search and status. Returns every matching rule, not a page. |
-| `wazuh_list_agents` | List Wazuh agents (id, name, status, groups, OS). Agent `000` is the manager. |
+| `wazuh_list_agents` | List Wazuh agents (id, name, status, groups, OS, IP, version), one page at a time, with total matching agents. Agent `000` is the manager. Filter by group, exact name, or free-text search; page with offset/limit (default 40) and read on from next_offset. |
 | `wazuh_agent_log_collection` | Read one agent's active log collection: its logcollector localfile entries (files, commands, event channels and formats). |
 | `wazuh_test_event` | Run a sample log line through the manager's ruleset (logtest) and report which rule matched, its level, the decoder, and the full output. Nothing is stored; the logtest session is closed afterwards. |
 

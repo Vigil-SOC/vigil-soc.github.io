@@ -469,5 +469,5 @@ For issues or questions:
 
 ---
 
-**Version**: 1.1.4 | **Last Updated**: November 19, 2026
+**Version**: 1.2.0 | **Last Updated**: November 19, 2026
 {% endraw %}

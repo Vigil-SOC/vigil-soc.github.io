@@ -82,7 +82,8 @@ its slice is now webhook/ingestion only, not a descriptor-backed Integration.
   precedent, until #3435 deleted the unit suites; at 1.1.2 that parity is
   ungated.
 - The bridge's dynamic-load path is deleted rather than repaired. Every server
-  Vigil runs is declared in `mcp-config.json`, and the path only ever spawned
+  Vigil runs is declared in `mcp-config.json` or as an accepted declared source
+  (`core.sources`), which the MCP service merges as `url` entries, and the path only ever spawned
   modules that do not exist.
 
 > Status note (2026-11-19): re-checked at Vigil 1.1.4 — descriptor parity is still ungated, and this decision is still in force.

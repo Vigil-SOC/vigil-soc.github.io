@@ -87,8 +87,7 @@ findings do not get an `evidence_links` entry.
 
 Vigil derives each `finding_id` from the alert's stable identifier
 (`pbid` for Model Breach, `uuid` or `id` for AI Analyst, `id`, `eventId`,
-or `name` for System Status — falling back to a stable SHA-1 digest of
-the sorted payload when none of those is present). Replaying the same
+or `name` for System Status). System Status falls back to a stable SHA-1 digest of the sorted payload when none of those is present; Model Breach and AI Analyst alerts without their identifier are skipped. Replaying the same
 webhook produces the same finding ID, which the ingestion layer skips
 as a duplicate — safe to re-deliver.
 

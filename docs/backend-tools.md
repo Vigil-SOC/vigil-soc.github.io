@@ -36,7 +36,7 @@ Database / Detection Rules / Services
 ## Available Tools
 
 The lists below are the tool groups defined in `core/llm/tool_schemas.py` at
-v1.1.4. Treat the schema file, not this page, as the canonical inventory.
+v1.2.0. Treat the schema file, not this page, as the canonical inventory.
 
 ### Security Detection Tools
 
@@ -55,6 +55,7 @@ Detection answers come from the configured detection rule sources, as
 - **save_detection_rule** - Save a detection rule
 - **detection_rule_exception** - Detection rule exceptions
 - **reconstruct_run** - Reconstruct a run
+- **emulate_next** - Emulate the next unproven technique
 
 ### Finding & Case Tools
 
@@ -105,6 +106,10 @@ Manage autonomous response actions:
 ### Skill Tools
 
 - **read_skill** - Read a skill from the skill library
+
+### Site Tools
+
+- **save_site_proposal** - Save a site proposal
 
 ### Integration Tools
 

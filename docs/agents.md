@@ -49,6 +49,7 @@ manifest's `needs:` list is the agent's tool grant.
 | Malware Analyst | Malware analysis |
 | Network Analyst | Traffic analysis |
 | Auto-Responder | Autonomous actions |
+| Site Context | Site fact reads (wazuh agent and group lists, `host_record`, `telemetry_search`, `get_site_context`, `save_site_proposal`) |
 
 ## Workflows
 
@@ -67,6 +68,7 @@ Workflows can be executed from the **Workflows** page in the UI or via the `/api
 | **Root Cause Analysis** | `root_cause` | Trace a confirmed compromise back to its origin | `core/workflows/definitions/root-cause-analysis/WORKFLOW.md` |
 | **Shadow Adjudication** | `adjudicate` | Shadow second opinion on a finding intake has admitted; executes nothing | `core/workflows/definitions/shadow-adjudication/WORKFLOW.md` |
 | **Threat Hunt** | `hunt` | Proactive hypothesis-driven hunting | `core/workflows/definitions/threat-hunt/WORKFLOW.md` |
+| **Re-decision** | `investigate` | One past closure, investigated again on the evidence available when it was closed | `core/workflows/definitions/re-decision/WORKFLOW.md` |
 
 **Threat Hunt is not a phase chain.** It declares `run_kind: hunt`
 in its frontmatter, which routes it to the hypothesis loop: the definition states
@@ -159,7 +161,7 @@ workflows service initialises. There is no reload endpoint.
 - Family classification
 - IOC extraction
 - C2 identification
-- Sandbox tools: CAPE (`cape_*`), Hybrid Analysis (`ha_*`), Any.Run (`anyrun_*`), URL analysis (`url_analyze`). Agents should cache-check via `*_search_hash` before submitting new detonations.
+- Sandbox tools are read-only lookups: cache-check via `sandbox_hash_lookup` before fetching a report with `sandbox_report`.
 
 ### Network Analyst Agent
 - Flow analysis
@@ -173,47 +175,46 @@ workflows service initialises. There is no reload endpoint.
 - Approval workflow integration
 - Autonomous containment
 - Human oversight for all actions (the approval gate requires a human decision at every confidence)
-- Cloudflare enforcement: proposes `WAF_BLOCK` (cf_waf_block_ip), `GATEWAY_BLOCK` (cf_gateway_block_domain), `ACCESS_REVOKE` (cf_access_revoke_session). All cf_* write actions go through the approval pipeline in `core/response/approval_service.py`; the agent does not call them directly — the approval gate requires a human decision (see Approval Workflow Integration below).
+- Approved containment runs through act carriers declared in `core/integrations/bindings.yaml` (Cloudflare WAF, Gateway, and Access carry `block_ip`, `block_domain`, and `revoke_session`); the agent proposes acts and the approval gate requires a human decision.
 
 ## Approval Workflow Integration
 
 Agents granted `create_approval_action` can submit actions to the approval queue. Confidence bands are
-defined in `core/response/config.py` (`confidence_threshold` 0.90,
-`review_threshold` 0.85, `monitor_threshold` 0.70) and are rendered into
+defined in `core/response/config.py` (`review_threshold` 0.85,
+`monitor_threshold` 0.70) and are rendered into
 agent prompts as routing guidance. They do not release an action: the
 approval gate (`approval_requirement` in `core/response/config.py`) requires
 a human decision for every approval row, whatever its confidence.
 
 | Confidence | Behavior |
 |------------|----------|
-| >= 0.90 | Requires approval |
-| 0.85-0.89 | Requires approval (review) |
-| 0.70-0.84 | Requires approval |
-| < 0.70 | Monitor only — recommendation is to keep monitoring rather than act |
+| >= 0.85 | Offered for review |
+| < 0.70 | Monitor only: recommendation is to keep monitoring rather than act |
 
 ## Tools Granted by Agent
 
 Each agent's tools are the `needs:` list in its manifest under
-`core/agents/manifests/`. The lists mix backend tools (the 40 in
-`ALL_TOOLS`) with integration/MCP tools (for example `create_approval_action`,
-the `cf_*`, `cape_*`, `ha_*`, `anyrun_*` and `vstrike_*` entries and
-`shell`), which are not backend tools:
+`core/agents/manifests/`. The lists mix backend tools (the 42 in
+`ALL_TOOLS`) with capability tools granted by manifest `needs:` (for
+example `topology_legend`, `sandbox_hash_lookup`, `indicator_lookup`,
+`emulation`), which resolve to vendor tools through
+`core/integrations/bindings.yaml`:
 
 | Agent | Tools granted (manifest `needs:`) |
 |-------|----------------------|
 | Triage | `list_findings`, `search_findings`, `get_finding`, `create_case`, `recall_entity`, `read_skill`, `shell` |
-| Investigator | `list_findings`, `search_findings`, `get_finding`, `create_approval_action`, `vstrike_ui_legend_apply`, `vstrike_ui_rightpanel_focus`, `recall_entity`, `read_skill`, `shell` |
+| Investigator | `list_findings`, `search_findings`, `get_finding`, `create_approval_action`, `topology_legend`, `topology_focus`, `recall_entity`, `read_skill`, `shell` |
 | Threat Hunter | `list_findings`, `search_findings`, `create_approval_action`, `recall_entity`, `read_skill`, `shell` |
 | Correlator | `list_findings`, `search_findings`, `create_case`, `get_technique_rollup`, `recall_entity`, `read_skill`, `shell` |
 | Responder | `get_finding`, `update_case`, `create_approval_action`, `recall_entity`, `read_skill`, `shell` |
 | Reporter | `list_cases`, `list_findings`, `search_findings`, `recall_entity`, `read_skill`, `list_learning_episodes`, `export_learning_episodes`, `shell` |
-| MITRE Analyst | `list_findings`, `search_findings`, `get_finding`, `list_cases`, `update_case`, `get_technique_rollup`, `analyze_coverage`, `identify_gaps`, `search_detections`, `check_detection_candidate`, `save_detection_rule`, `detection_rule_exception`, `reconstruct_run`, `atomic_red_team_execute`, `telemetry_search`, `github_create_branch`, `github_create_or_update_file`, `github_create_pull_request`, `opencti_opencti_search_entities`, `opencti_opencti_get_related`, `recall_entity`, `read_skill`, `shell` |
+| MITRE Analyst | `list_findings`, `search_findings`, `get_finding`, `list_cases`, `update_case`, `get_technique_rollup`, `analyze_coverage`, `identify_gaps`, `search_detections`, `check_detection_candidate`, `save_detection_rule`, `detection_rule_exception`, `reconstruct_run`, `emulation`, `emulate_next`, `telemetry_search`, `github_create_branch`, `github_create_or_update_file`, `github_create_pull_request`, `intel_entities`, `intel_relationships`, `recall_entity`, `read_skill`, `shell` |
 | Forensics | `get_finding`, `recall_entity`, `read_skill`, `shell` |
-| Threat Intel | `get_finding`, `list_findings`, `search_findings`, `cf_lookup_ip_threat`, `cf_lookup_domain_threat`, `check_hunt_coverage`, `propose_feed_hunts`, `recall_entity`, `read_skill`, `shell` |
+| Threat Intel | `get_finding`, `list_findings`, `search_findings`, `indicator_lookup`, `check_hunt_coverage`, `propose_feed_hunts`, `recall_entity`, `read_skill`, `shell` |
 | Compliance | `list_findings`, `search_findings`, `get_finding`, `list_cases`, `list_completed_hunts`, `recall_entity`, `read_skill`, `shell` |
-| Malware Analyst | `get_finding`, `cape_search_hash`, `cape_submit_file`, `cape_submit_url`, `cape_get_report`, `cape_get_iocs`, `cape_task_status`, `cape_list_tasks`, `ha_search_hash`, `ha_get_report`, `anyrun_search_hash`, `anyrun_get_report`, `url_analyze`, `recall_entity`, `read_skill`, `shell` |
-| Network Analyst | `list_findings`, `search_findings`, `get_finding`, `cf_lookup_ip_threat`, `cf_lookup_domain_threat`, `vstrike_network_graph_get`, `vstrike_ui_rightpanel_focus`, `recall_entity`, `read_skill`, `shell` |
-| Auto-Responder | `get_finding`, `create_approval_action`, `list_approval_actions`, `cf_waf_block_ip`, `cf_waf_unblock_ip`, `cf_gateway_block_domain`, `cf_access_revoke_session`, `recall_entity`, `read_skill`, `shell` |
+| Malware Analyst | `get_finding`, `shell`, `sandbox_hash_lookup`, `sandbox_report`, `recall_entity`, `read_skill` |
+| Network Analyst | `list_findings`, `search_findings`, `get_finding`, `indicator_lookup`, `topology_graph`, `topology_focus`, `recall_entity`, `read_skill`, `shell` |
+| Auto-Responder | `get_finding`, `create_approval_action`, `list_approval_actions`, `recall_entity`, `read_skill`, `shell` |
 
 ### External MCP Integrations
 
