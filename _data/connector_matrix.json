@@ -1,7 +1,7 @@
 {
-  "ran_at": "2026-11-23T16:42:16Z",
-  "commit": "dd209ad",
-  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/45218944132",
+  "ran_at": "2026-11-30T17:37:42Z",
+  "commit": "401cae8",
+  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/46474926140",
   "connectors": [
     {
       "server": "alienvault-otx",
@@ -132,6 +132,11 @@
       "server": "misp",
       "status": "no live check",
       "version": "in-repo"
+    },
+    {
+      "server": "netbox",
+      "status": "no live check",
+      "version": "netbox-mcp-server==1.3.1"
     },
     {
       "server": "okta",
