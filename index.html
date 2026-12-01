@@ -107,14 +107,18 @@
 <span class="p">$</span> ./start.sh<span class="vh-cursor" aria-hidden="true"></span></pre>
           <p>The script provisions Python, starts PostgreSQL, Redis and the LLM gateway in Docker, and launches the API, the agent layer and the console. The first run takes a few minutes.</p>
         </div>
-        <div class="vh-panel" id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" data-copy="./setup_dev.sh&#10;docker compose --env-file .env -f infra/docker/docker-compose.yml up -d" hidden>
-          <pre><span class="p">$</span> ./setup_dev.sh   <span class="c"># once: writes the database passwords into .env</span>
+        <div class="vh-panel" id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;./setup_dev.sh&#10;docker compose --env-file .env -f infra/docker/docker-compose.yml up -d" hidden>
+          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+<span class="p">$</span> cd vigil
+<span class="p">$</span> ./setup_dev.sh   <span class="c"># once: writes the database passwords into .env</span>
 <span class="p">$</span> docker compose --env-file .env \
     -f infra/docker/docker-compose.yml up -d</pre>
           <p>The default set runs the database, cache, gateway, backup, API and agent layer. Set JWT_SECRET_KEY in .env first. Add <code>--profile daemon</code> for unattended monitoring.</p>
         </div>
-        <div class="vh-panel" id="panel-helm" role="tabpanel" aria-labelledby="tab-helm" data-copy="helm install vigil ./infra/helm/vigil \&#10;  --namespace vigil --create-namespace \&#10;  --set secrets.anthropicApiKey=&quot;$ANTHROPIC_API_KEY&quot; \&#10;  --set secrets.postgresPassword=&quot;$(openssl rand -hex 24)&quot; \&#10;  --set secrets.vigilAppPassword=&quot;$(openssl rand -hex 24)&quot; \&#10;  --set secrets.jwtSecretKey=&quot;$(python -c &#x27;import secrets; print(secrets.token_urlsafe(64))&#x27;)&quot;" hidden>
-          <pre><span class="p">$</span> helm install vigil ./infra/helm/vigil \
+        <div class="vh-panel" id="panel-helm" role="tabpanel" aria-labelledby="tab-helm" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;helm install vigil ./infra/helm/vigil \&#10;  --namespace vigil --create-namespace \&#10;  --set secrets.anthropicApiKey=&quot;$ANTHROPIC_API_KEY&quot; \&#10;  --set secrets.postgresPassword=&quot;$(openssl rand -hex 24)&quot; \&#10;  --set secrets.vigilAppPassword=&quot;$(openssl rand -hex 24)&quot; \&#10;  --set secrets.jwtSecretKey=&quot;$(python -c &#x27;import secrets; print(secrets.token_urlsafe(64))&#x27;)&quot;" hidden>
+          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+<span class="p">$</span> cd vigil
+<span class="p">$</span> helm install vigil ./infra/helm/vigil \
     --namespace vigil --create-namespace \
     --set secrets.anthropicApiKey="$ANTHROPIC_API_KEY" \
     --set secrets.postgresPassword="$(openssl rand -hex 24)" \
@@ -122,8 +126,10 @@
     --set secrets.jwtSecretKey="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"</pre>
           <p>The <a href="/docs/helm/">Helm guide</a> covers values, external Postgres and Redis, ingress and troubleshooting.</p>
         </div>
-        <div class="vh-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" data-copy="bash clients/desktop/scripts/bundle-image.sh linux/arm64&#10;cd clients/desktop &amp;&amp; npm run dist" hidden>
-          <pre><span class="p">$</span> bash clients/desktop/scripts/bundle-image.sh linux/arm64
+        <div class="vh-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;bash clients/desktop/scripts/bundle-image.sh linux/arm64&#10;cd clients/desktop &amp;&amp; npm run dist" hidden>
+          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+<span class="p">$</span> cd vigil
+<span class="p">$</span> bash clients/desktop/scripts/bundle-image.sh linux/arm64
 <span class="p">$</span> cd clients/desktop &amp;&amp; npm run dist</pre>
           <p>Builds a macOS DMG or Linux AppImage that packages the stack without a source tree. Docker must be installed and running.</p>
         </div>
