@@ -159,6 +159,7 @@
       <button type="button" class="vh-chip" data-group="detect" aria-pressed="false">Detect</button>
       <button type="button" class="vh-chip" data-group="respond" aria-pressed="false">Respond</button>
       <button type="button" class="vh-chip" data-group="operate" aria-pressed="false">Operate</button>
+      <button type="button" class="vh-chip" data-group="build" aria-pressed="false">Build</button>
     </div>
     <div class="vh-grid">
       <article class="vh-uc" data-group="detect">
@@ -386,6 +387,21 @@
             <div><dt>Runs on</dt><dd>cloud-incident workflow</dd></div>
             <div><dt>Connects to</dt><dd>AWS security services, Security Lake, Sentinel, Entra ID, Google SCC</dd></div>
             <div><dt>You get</dt><dd>Blast radius, a containment plan and a report</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="vh-uc" data-group="build">
+        <h3>Build your cyber agent</h3>
+        <p>Describe the agent you need, or fork one of Vigil's own. Vigil drafts its manifest, checks it before it saves, and runs it under the same ledger, approvals and autonomy ceiling as the built-in agents.</p>
+        <div class="vh-try"><span>Open in the console</span><code>Workflows: Agents: New agent</code></div>
+        <details class="vh-more">
+          <summary><span class="vh-uc-group">Build</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
+          <dl>
+            <div><dt>Declares</dt><dd>A system prompt, the tools and capabilities it needs, and its skills, in one YAML manifest</dd></div>
+            <div><dt>Start from</dt><dd>A plain-English description, a built-in agent to fork, or a manifest PUT to /api/v1/agents</dd></div>
+            <div><dt>Guardrails</dt><dd>Tools that change things ask first; a skill runs only after its security scan; each run keeps to its turn and cost limits</dd></div>
+            <div><dt>Headless</dt><dd>list_operator_agents and get_operator_agent over /mcp, from Claude Code or any MCP client</dd></div>
+            <div><dt>You get</dt><dd>An agent of your own that runs as an investigation, each step on the ledger</dd></div>
           </dl>
         </details>
       </article>
