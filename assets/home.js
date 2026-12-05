@@ -33,6 +33,29 @@
     });
   }
 
+  /* ── Hero video ────────────────────────────────────────────────── */
+  // Starts muted on load unless the visitor asks for reduced motion; the button and a click on the frame toggle it.
+  var heroFig = document.querySelector('.vh-video');
+  var heroVid = heroFig && heroFig.querySelector('video');
+  var heroBtn = heroFig && heroFig.querySelector('.vh-video-toggle');
+  if (heroVid && heroBtn) {
+    var syncVideo = function () {
+      var playing = !heroVid.paused;
+      heroFig.classList.toggle('is-playing', playing);
+      heroBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    };
+    var toggleVideo = function () {
+      if (heroVid.paused) { var p = heroVid.play(); if (p && p.catch) p.catch(function () {}); }
+      else heroVid.pause();
+    };
+    heroVid.addEventListener('play', syncVideo);
+    heroVid.addEventListener('pause', syncVideo);
+    heroBtn.addEventListener('click', toggleVideo);
+    heroVid.addEventListener('click', toggleVideo);
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) { heroVid.muted = true; toggleVideo(); }
+  }
+
   /* ── Use-case filters ──────────────────────────────────────────── */
   var chips = Array.prototype.slice.call(document.querySelectorAll('.vh-chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.vh-uc'));

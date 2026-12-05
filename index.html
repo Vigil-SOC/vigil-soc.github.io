@@ -79,18 +79,33 @@
 ═══════════════════════════════════════════════════════ -->
 <header class="vh-hero" id="top">
   <div class="vh-wrap vh-hero-inner">
-    <div class="vh-hero-copy">
+    <div class="vh-hero-top">
       <div class="vh-pills">
         <span class="vh-pill">Open source AI SOC</span>
         <a class="vh-pill" href="https://github.com/Vigil-SOC/vigil/releases/latest">Latest release</a>
       </div>
       <h1>The open source AI SOC <span>you run yourself.</span></h1>
+    </div>
+
+    <div class="vh-hero-cols">
+    <div class="vh-hero-main">
+      <figure class="vh-video">
+        <video class="vh-video-el" muted loop playsinline preload="metadata" width="1600" height="900" poster="assets/vigil-overview-poster.jpg" aria-label="Vigil overview: alerts from LogLM (optional), Wazuh, Palo Alto NGFW, Entra ID, CrowdStrike and Defender flow through the Vigil engine to their outcomes">
+          <source src="assets/vigil-overview.webm" type="video/webm" />
+          <source src="assets/vigil-overview.mp4" type="video/mp4" />
+        </video>
+        <figcaption class="vh-video-bar">
+          <span class="vh-video-ctl">
+            <button type="button" class="vh-video-toggle" aria-label="Play video">
+              <svg class="vh-ico-play" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.5v11l9-5.5z"/></svg>
+              <svg class="vh-ico-pause" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v10M11 3v10"/></svg>
+            </button>
+            <span>Vigil in operation</span>
+          </span>
+          <span class="vh-video-meta">0:15, muted, loops</span>
+        </figcaption>
+      </figure>
       <p class="vh-hero-lead">Specialist agents triage, investigate, hunt and respond beside your analysts, connected to the security tools you already run. Install it with one script and run it in your environment with the model provider you choose.</p>
-      <div class="vh-actions">
-        <a class="btn btn-primary" href="https://github.com/Vigil-SOC/vigil">Get Vigil on GitHub</a>
-        <a class="btn btn-outline" href="#usecases">Explore use cases</a>
-      </div>
-      <p class="vh-fine">Licensed under Apache 2.0, with no license key and no registration.</p>
     </div>
 
     <section class="vh-install" id="start" aria-label="Quick start">
@@ -138,8 +153,13 @@
           <button type="button" class="vh-copy">Copy commands</button>
         </div>
       </div>
-      <p class="vh-fine">For a tested build, check out a release tag: git checkout v&lt;version&gt;</p>
+      <div class="vh-actions">
+        <a class="btn btn-primary" href="https://github.com/Vigil-SOC/vigil">Get Vigil on GitHub</a>
+        <a class="btn btn-outline" href="#usecases">Explore use cases</a>
+      </div>
+      <p class="vh-fine">Licensed under Apache 2.0, with no license key and no registration. For a tested build, check out a release tag: git checkout v&lt;version&gt;</p>
     </section>
+    </div>
   </div>
 </header>
 
