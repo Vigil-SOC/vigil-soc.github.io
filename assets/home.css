@@ -95,6 +95,8 @@ a.vh-pill:hover { background: rgba(54,76,22,.08); text-decoration: none; }
 .vh-uc-group { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--rust); }
 .vh-uc h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.15; color: var(--charcoal); }
 .vh-uc p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--charcoal-mid); text-wrap: pretty; }
+.vh-uc .vh-uc-read a { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .02em; color: var(--rust); text-decoration: none; }
+.vh-uc .vh-uc-read a:hover, .vh-uc .vh-uc-read a:focus-visible { text-decoration: underline; }
 .vh-try { margin-top: auto; background: var(--charcoal); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
 .vh-try span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--sage); }
 .vh-try code { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; color: var(--cream); background: none; padding: 0; overflow-wrap: anywhere; }
