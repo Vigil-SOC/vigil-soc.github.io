@@ -45,9 +45,14 @@ defaults:
       path: "docs"
     values:
       layout: docs
-  # Fallback share image for posts that set none of their own.
+  # Share image (Open Graph and X card) for every page, post and doc that sets
+  # none of its own. 1200x630, the ratio X and LinkedIn render as a large card.
+  # A page overrides it with `image:` in its front matter.
   - scope:
       path: ""
-      type: "posts"
     values:
-      image: /dashboard.png
+      image:
+        path: /assets/social/vigil-share-card.png
+        width: 1200
+        height: 630
+        alt: "Vigil, the 100% open source AI SOC: the Overview screen showing alerts flowing through the Vigil engine to their outcomes"
