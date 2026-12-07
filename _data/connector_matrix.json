@@ -1,8 +1,13 @@
 {
-  "ran_at": "2026-11-30T17:37:42Z",
-  "commit": "401cae8",
-  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/46474926140",
+  "ran_at": "2026-12-07T17:45:07Z",
+  "commit": "6c2fb62",
+  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/47881964511",
   "connectors": [
+    {
+      "server": "agentgateway",
+      "status": "no live check",
+      "version": "in-repo"
+    },
     {
       "server": "alienvault-otx",
       "status": "no live check",
@@ -71,7 +76,7 @@
     {
       "server": "firecrawl",
       "status": "pass",
-      "version": "firecrawl-mcp@3.41.0"
+      "version": "firecrawl-mcp@3.42.0"
     },
     {
       "server": "gcp-scc",
@@ -95,6 +100,11 @@
     },
     {
       "server": "hybrid-analysis",
+      "status": "no live check",
+      "version": "in-repo"
+    },
+    {
+      "server": "internetdata",
       "status": "no live check",
       "version": "in-repo"
     },
