@@ -28,11 +28,11 @@ Vigil's version numbers follow the usual convention. A major release (2.0) can b
 
 ## How a fix gets to stable
 
-![How a fix reaches stable: Vigil Factory grooms a bug, checks the backport rule and builds a minimal fix labeled backport. Fixes merge to main, which ships a daily beta. Releasing v1.2.0 cuts release/1.2.x. Each labeled fix is cherry-picked onto release/1.2.x through the release guard, and v1.2.1 becomes stable.](/assets/blog/2026-12-09-stability-in-a-world-of-velocity/how-it-works.png)
+![How a fix reaches stable: Vigil Factory grooms a bug, checks the backport rule and builds a minimal fix labeled backport. Fixes merge to main, which ships a daily beta. Releasing v1.3.0 cuts release/1.3.x. Each labeled fix is cherry-picked onto release/1.3.x through the release guard, and v1.3.1 becomes stable.](/assets/blog/2026-12-09-stability-in-a-world-of-velocity/how-it-works.png)
 
-We still ship each release by merging a pull request that a bot keeps open. What changed is the version it proposes: it used to be the next patch, and now it's always the next minor. Shipping 1.2.0 also creates a branch called `release/1.2.x` from that exact code, and patches (1.2.1, 1.2.2 and so on) are built only from it. New features keep landing on `main` and wait for 1.3.0.
+We still ship each release by merging a pull request that a bot keeps open. What changed is the version it proposes: it used to be the next patch, and now it's always the next minor. Shipping 1.3.0 also created a branch called `release/1.3.x` from that exact code, and patches (1.3.1, 1.3.2 and so on) are built only from it. New features keep landing on `main` and wait for 1.4.0.
 
-Fixes are still written on `main` first. When one should also reach people on 1.2, a maintainer adds a `backport` label (copying a fix back to an older release is called a backport), and a bot copies just that change onto the release branch as a new pull request. A check blocks the copy if it changes the database, is over 300 lines, or didn't copy over cleanly. Once the copy is merged, the bot opens the next patch release for us to merge.
+Fixes are still written on `main` first. When one should also reach people on 1.3, a maintainer adds a `backport` label (copying a fix back to an older release is called a backport), and a bot copies just that change onto the release branch as a new pull request. A check blocks the copy if it changes the database, is over 300 lines, or didn't copy over cleanly. Once the copy is merged, the bot opens the next patch release for us to merge.
 
 We keep only one release branch at a time. When 1.3.0 shipped on December 8, `release/1.3.x` replaced `release/1.2.x`. We'd rather keep one line properly than half-maintain several.
 
