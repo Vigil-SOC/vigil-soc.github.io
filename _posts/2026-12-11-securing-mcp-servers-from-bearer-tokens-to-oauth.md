@@ -12,7 +12,7 @@ excerpt: "If you expose an MCP server, who is actually calling it? How Vigil wen
 
 Vigil's own MCP server answers at `/mcp`. Behind it sit the tools a SOC actually runs on: cases, findings triage, hunt replays, detection rules, approvals. Wire a coding assistant or an analyst's agent into that endpoint and it can do, on a human's behalf, most of what the human can do in the console. An endpoint like that is a credential boundary first and an integration second.
 
-This post walks through how Vigil answered that question three times: first with per-user bearer tokens, then with OAuth 2.1 that ties every MCP connection to a live sign-in, single sign-on included, and then, in Vigil 1.3.0, by moving how clients identify themselves from Dynamic Client Registration to Client ID Metadata Documents. We cover what changed in the MCP specification to make each step possible, how local and directory (SSO) users fit in, and how to migrate a client such as Antigravity (`agy`) or Claude Code. Everything here is checked against Vigil 1.3.0. The receipts are at the end.
+This post walks through how Vigil answered that question three times: first with per-user bearer tokens, then with OAuth 2.1 that starts every MCP connection from a live sign-in, single sign-on included, and then, in Vigil 1.3.0, by moving how clients identify themselves from Dynamic Client Registration to Client ID Metadata Documents. We cover what changed in the MCP specification to make each step possible, how local and directory (SSO) users fit in, and how to migrate a client such as Antigravity (`agy`) or Claude Code. Everything here is checked against Vigil 1.3.0. The receipts are at the end.
 
 ---
 
@@ -47,7 +47,7 @@ Per-user tokens attribute correctly, but they leave real gaps for human analysts
 3. **Hosted connectors can't hold a pasted secret.** Clients such as claude.ai or ChatGPT connectors expect to discover an authorization server and sign the user in. A static header doesn't fit.
 4. **No consent moment.** Nobody is asked, at connect time, "do you want *this* app to act as you?"
 
-OAuth closes those gaps. It became practical for MCP once the spec grew a real authorization model.
+OAuth closes the last three gaps and narrows the first; section 5 says exactly what still reaches a connection after it is approved. It became practical for MCP once the spec grew a real authorization model.
 
 ---
 
@@ -77,6 +77,8 @@ While it's off, every OAuth path returns 404 and `/mcp` sends a bare `WWW-Authen
 HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Bearer resource_metadata="https://vigil.example.com/.well-known/oauth-protected-resource/mcp", scope="mcp"
 ```
+
+`mcp` is the only scope Vigil issues, and it is coarse: it opens the MCP surface and nothing finer. What an agent can do through it is whatever the approving person's Vigil role allows at the moment of each call, checked tool by tool. There are no per-tool OAuth scopes.
 
 Every URL Vigil advertises comes from `VIGIL_FRONTEND_URL`, never from the request's `Host` header. A forged host therefore can't redirect discovery.
 
@@ -127,7 +129,7 @@ The address check is the one that matters most. Vigil resolves the name once and
 
 ### Who you trust
 
-The redirect rule is the same for both kinds of client: loopback, or on the operator's allowlist. CIMD adds a second option for hosted clients. Put a `client_id` URL on **Trusted client IDs** (`mcp.oauth_client_id_allowlist`) and Vigil accepts that document's `https` redirect URIs without listing each one. That is a real trust decision: you are trusting whoever controls that URL, and any callback they add to it later. Open the document and check it belongs to the client you mean before you click **Trust**.
+The redirect rule is the same for both kinds of client: loopback, or on the operator's allowlist. CIMD adds a second option for hosted clients. Put a `client_id` URL on **Trusted client IDs** (`mcp.oauth_client_id_allowlist`) and Vigil accepts that document's `https` redirect URIs without listing each one. That is a real trust decision: you are trusting whoever controls that URL, and any callback they add to it later. If that URL is ever compromised, or its publisher lets its own customers add callbacks, your trust grows with it. Open the document and check it belongs to the client you mean before you click **Trust**.
 
 The consent page carries the identity through to the person approving. For a metadata-document client it reads "Identity published by" and the host. When every redirect URI is loopback, it warns: "This app runs on your computer. Approve only if you started it just now." Any program on a laptop can claim to be a local client, so approve only a sign-in you started.
 
@@ -159,6 +161,16 @@ The **Require single sign-on** setting turns domain sign-in from an option into 
 
 ![Diagram of how an MCP grant in Vigil traces back to a live sign-in. In the browser, the person signs in through the identity provider with its MFA or a password, confirms it's them (at the IdP if SSO-only; service accounts can't approve), and approves the app on a consent page that names it and where it returns. Then the client redeems a code that works once within 60 seconds and only while that sign-in is open, receives a one-hour access token and a rotating refresh token under a grant of at most 90 days, and every /mcp call checks the holder is still active and uses their current role. A grant ends on revocation, deactivation, refresh-token reuse, expiry or disuse. Break-glass accounts sign in at the console only and hold no API tokens.](/assets/blog/2026-12-11-securing-mcp-servers-from-bearer-tokens-to-oauth/consent-chain.svg)
 
+### After approval: what still reaches a grant
+
+Approval is the last time the identity provider is asked. A refresh and every `/mcp` call check Vigil's own records: the grant must be unrevoked and unexpired, and the person's Vigil account must still be active. The one-hour access token limits how long a copied token works, but a refresh doesn't send the person back through SSO or MFA, and signing out of the console doesn't end a grant. Changes at the IdP reach a grant through the account:
+
+- **Disabled at the IdP.** With directory sync on, the push deactivates the Vigil account, which ends every grant and API token it holds and every open sign-in. Without directory sync, deactivate the account in Vigil, or the grant runs until it expires or goes unused.
+- **Group changes.** With directory sync, a group push changes the person's role, and the next tool call uses it. Without it, the role follows the groups at the person's next SSO sign-in.
+- **MFA changes.** These apply at the next sign-in, not to a grant already issued.
+
+If you rely on the IdP to cut people off, turn on directory sync.
+
 ### Break-glass is not a bearer token
 
 It is tempting to keep a static token "in case SSO is down". Vigil deliberately does not allow that. A **break-glass account** is a local account marked at the host (`reset_password.py --mark-break-glass <user>`). Under Require SSO it signs in to the console with its password, one recovery code from the safe, and a written reason. Every use is on the audit trail as `auth.break_glass_used`, and every account manager is told.
@@ -177,7 +189,7 @@ Both paths coexist on the same install, by design:
 | **How identity is established** | Consent from a live sign-in (SSO under Require SSO) and a step-up confirmation | Minted by or for a person or service account |
 | **Secret handling** | Nothing to paste. The client caches rotating tokens | A long-lived string you store and rotate |
 | **Lifetime** | 1-hour access tokens, rotating refresh, grant ≤ 90 days | 90 days by default, 365 at most |
-| **Acts as** | The approving person, with their current role | A machine caller: no step-up, no auth routes, no minting |
+| **Acts as** | The approving person, with their current role | Its holder, with their current role and no consent prompt; treated as a machine caller (no step-up, no auth routes, no minting) |
 | **Revocation** | Tokens list, `/revoke`, deactivation, refresh reuse | Tokens list, rotation, deactivation, unused-token rule |
 | **Emergency access** | n/a | n/a: break-glass is a console sign-in, not a token |
 
