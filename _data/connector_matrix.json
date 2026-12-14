@@ -1,7 +1,7 @@
 {
-  "ran_at": "2026-12-07T17:45:07Z",
-  "commit": "6c2fb62",
-  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/47881964511",
+  "ran_at": "2026-12-14T23:44:53Z",
+  "commit": "8619de9",
+  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/49421913871",
   "connectors": [
     {
       "server": "agentgateway",
@@ -76,7 +76,7 @@
     {
       "server": "firecrawl",
       "status": "pass",
-      "version": "firecrawl-mcp@3.42.0"
+      "version": "firecrawl-mcp@3.43.1"
     },
     {
       "server": "gcp-scc",
@@ -186,7 +186,7 @@
     {
       "server": "shodan",
       "status": "pass",
-      "version": "mcp-shodan@1.0.41"
+      "version": "mcp-shodan@1.0.42"
     },
     {
       "server": "slack",
@@ -211,7 +211,7 @@
     {
       "server": "virustotal",
       "status": "not-configured",
-      "version": "mcp-virustotal@1.0.40"
+      "version": "mcp-virustotal@1.0.41"
     },
     {
       "server": "vstrike",
