@@ -55,7 +55,7 @@ Note: a newly created policy defaults to `business_hours_only: true` unless you 
 
 ## Manual SLA Assignment
 
-If you need to override the automatic assignment:
+To assign an SLA to a case that has none (manual assignment does not replace an existing SLA; the existing one is returned unchanged):
 
 ### Via API
 
@@ -175,7 +175,7 @@ The system automatically calculates health status:
 - **🟢 healthy**: < 75% of time elapsed
 - **🟡 warning**: 75-89% of time elapsed
 - **🟠 critical**: 90-99% of time elapsed
-- **🔴 breached**: the case is breached — the effective (pause-adjusted) deadline has passed. Percent-elapsed values are capped at 100 and frozen while paused or completed, so breached is a deadline test, not a "100%+ elapsed" reading
+- **🔴 breached**: the case is breached — the effective (pause-adjusted) deadline has passed. Percent-elapsed values are capped at 100 while running; while paused or after completion they return 0.0 and remaining seconds return null, so breached is a deadline test, not a "100%+ elapsed" reading, so breached is a deadline test, not a "100%+ elapsed" reading
 
 ## Pausing and Resuming SLA
 
@@ -330,7 +330,9 @@ const caseResponse = await casesApi.create({
 
 const caseId = caseResponse.data.case_id
 
-// 2. Override with VIP SLA policy (REST endpoint; no casesApi helper)
+// 2. Assign the VIP SLA policy (REST endpoint; no casesApi helper).
+// Note: if creation already auto-assigned a default SLA, this returns
+// the existing SLA unchanged and does not replace it.
 await fetch(`/api/cases/${caseId}/sla`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },

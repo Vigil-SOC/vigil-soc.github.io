@@ -41,7 +41,7 @@ Vigil can be deployed in several configurations:
 3. **Docker Compose**: Container-based deployment using
    `infra/docker/docker-compose.yml`
 4. **Kubernetes**: Via the Helm chart in `infra/helm/vigil/`
-   (chart version 1.2.0, `appVersion` 1.2.0, requires Kubernetes
+   (chart version 1.3.0, `appVersion` 1.3.0, requires Kubernetes
    `>=1.25.0-0`). See [Helm Values](/docs/helm/).
 
 This guide focuses on **VM deployment with Docker Compose**.
@@ -53,7 +53,7 @@ This guide focuses on **VM deployment with Docker Compose**.
 > **Operator guidance only.** The sizing and multi-VM topology in this
 > section are generic guidance. No sizing, load-balancer, or Postgres
 > replication setup is defined in the Compose file, the Helm values, or
-> the README at release 1.2.0. Adapt them to your own measurements.
+> the README at release 1.3.0. Adapt them to your own measurements.
 > Note that the SOC daemon is a singleton, profile-gated service
 > (`soc-daemon` runs only with the Compose `daemon` profile); it is not
 > a free-standing tier in the documented stacks.
@@ -252,13 +252,13 @@ The core published images are `ghcr.io/vigil-soc/vigil-backend` (FastAPI API
 (`vigil-medic`, `vigil-medic-gateway`, `vigil-medic-dockerproxy`) and the
 `vigil-release` image are published alongside them.
 
-For example, for release 1.2.0:
+For example, for release 1.3.0:
 
 ```bash
-docker pull ghcr.io/vigil-soc/vigil-backend:1.2.0
-docker pull ghcr.io/vigil-soc/vigil-daemon:1.2.0
-docker pull ghcr.io/vigil-soc/vigil-agent:1.2.0
-docker pull ghcr.io/vigil-soc/vigil-mcp-runner:1.2.0
+docker pull ghcr.io/vigil-soc/vigil-backend:1.3.0
+docker pull ghcr.io/vigil-soc/vigil-daemon:1.3.0
+docker pull ghcr.io/vigil-soc/vigil-agent:1.3.0
+docker pull ghcr.io/vigil-soc/vigil-mcp-runner:1.3.0
 ```
 
 Publishing an image does not deploy it. Pulling or referencing a new
@@ -304,10 +304,11 @@ manager of choice.
 # POSTGRESQL_CONNECTION_STRING first, then POSTGRES_*). It never reads
 # DATABASE_URL; only the TypeScript agent reads DATABASE_URL first,
 # and env.example says to leave it unset.
-# Three passwords are required (use a distinct value for each):
-POSTGRES_PASSWORD=owner_password_change_me          # owner role: deeptempo
-POSTGRES_APP_PASSWORD=app_password_change_me        # app role: vigil_app (backend, daemon, workers)
-POSTGRES_AGENT_PASSWORD=agent_password_change_me    # agent role: vigil_agent (agent-serve, agent-worker)
+# Three database passwords, all different, none of them in this file.
+# Each lives in an owner-only file in ~/.vigil (postgres_password,
+# postgres_app_password, postgres_agent_password). For Compose without
+# start.sh, ./start.sh secrets prints the export lines that hand the
+# files' values to docker compose.
 # DATABASE_URL=  # leave unset (agent-only override)
 
 # Backend — there is no SECRET_KEY setting. Unset JWT_SECRET_KEY means
@@ -320,7 +321,7 @@ BIFROST_URL=http://bifrost:8080
 
 # Monitoring
 SENTRY_DSN=https://your-sentry-dsn
-RELEASE_VERSION=v1.2.0
+RELEASE_VERSION=v1.3.0
 ```
 
 ### Docker Compose Configuration
@@ -329,7 +330,7 @@ Use the Compose file shipped in the repository:
 `infra/docker/docker-compose.yml`. There is no Compose file at the
 repository root, and the shipped file has no `version:` key.
 
-It defines around 30 services, including `postgres` (`postgres:16-alpine`,
+It defines 34 services, including `postgres` (`postgres:16-alpine`, pinned by digest,
 database `deeptempo_soc`, owner user `deeptempo`), `upgrade`, `redis`,
 `backend`, `backup`, `soc-daemon` (profile `daemon`), `llm-worker`,
 `agent-worker`, `agent-serve`, `medic`, `medic-gateway`,
@@ -448,8 +449,8 @@ Daemon metrics are exposed on the loopback-only port 9090 described
 above. The backend also serves its metrics registry at `GET /metrics`
 on port 6987.
 
-**Grafana**: Compose already ships Grafana (`grafana/grafana:10.4.0`)
-on host port `3001` (container port `3000`) under the `observability`
+**Grafana**: Compose already ships Grafana (`grafana/grafana:13.3.2`)
+on loopback host port `127.0.0.1:3001` (container port `3000`) under the `observability`
 profile, with provisioned datasources and dashboards. Do not run a
 separate ad-hoc Grafana container:
 

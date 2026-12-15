@@ -17,8 +17,8 @@ through carriers declared as bindings (`core/integrations/bindings.yaml`),
 not through an in-process import of a slice `tool.py`.
 
 The slices whose `tool.py` makes direct `httpx` calls are:
-`alienvault_otx`, `anyrun`, `azure_ad`, `cape_sandbox`, `carbon_black`,
-`cloudflare`, `hybrid_analysis`, `ip_geolocation`, `microsoft_defender`,
+`agentgateway`, `alienvault_otx`, `anyrun`, `azure_ad`, `cape_sandbox`, `carbon_black`,
+`cloudflare`, `hybrid_analysis`, `internetdata`, `ip_geolocation`, `microsoft_defender`,
 `microsoft_teams`, `misp`, `palo_alto`, `slack`. The remaining slices —
 `amazon_security_lake`, `atomic_red_team`, `elastic`, `opencti`, `opensearch`,
 `splunk`, `url_analysis`, `vstrike`, `wazuh` — make no `httpx` call inside
@@ -36,8 +36,7 @@ server reads its own config; `missing(config, 'url', 'api_key')` is the
 never sees secret fields, because `split_secrets` strips them before anything is
 persisted.
 
-`resolve()` returns **every** declared field, present-but-`None` when unset, so
-`config.get('verify_ssl', True)` never fires its default. Write it out:
+`resolve()` returns **every** declared field; an unset field is present-but-`None` unless its descriptor declares a default (some `verify_ssl` fields declare `default=True`), so `config.get('verify_ssl', True)` never fires its default. Write it out:
 
 ```python
 verify = True if config.get('verify_ssl') is None else config.get('verify_ssl')

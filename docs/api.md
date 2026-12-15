@@ -28,7 +28,7 @@ below.
 
 The `/api/v1` HTTP contract is **frozen within a major version**:
 every path, operation and shape in
-`core/api/v1/contract.snapshot.json` (47 paths at 1.1.4) is held
+`core/api/v1/contract.snapshot.json` (49 paths at 1.3.0) is held
 stable, and within a major it changes only additively — new routes,
 new optional fields. A removal or an incompatible shape change is a
 major-version change. The full statement of what is frozen is
@@ -43,13 +43,13 @@ delete), and entity facts (`/api/v1/entity-facts`).
 | Resource | Paths |
 |---|---|
 | Findings | `/api/v1/findings`, `/api/v1/findings/stats/summary`, `/api/v1/findings/{finding_id}` |
-| Approvals | `/api/v1/approvals`, `/api/v1/approvals/needs-you`, `/api/v1/approvals/pending`, `/api/v1/approvals/{action_id}`, `…/{action_id}/approve`, `…/{action_id}/reject` |
+| Approvals | `/api/v1/approvals`, `/api/v1/approvals/needs-you`, `/api/v1/approvals/pending`, `/api/v1/approvals/{action_id}`, `…/{action_id}/approve`, `…/{action_id}/reject`, `…/{action_id}/undo` |
 | Cases | `/api/v1/cases`, `/api/v1/cases/search`, `/api/v1/cases/owners`, `/api/v1/cases/stats/summary`, `/api/v1/cases/{case_id}` and its `/close`, `/evidence`, `/findings/{finding_id}`, `/iocs` (incl. `/bulk`, `/export`, `/false-positive`), `/merge`, `/rules` sub-paths |
 | Case metrics | `/api/v1/cases/metrics/summary`, `/by-priority`, `/by-status`, `/breached`, `/mttd`, `/mttr` |
 | Workflows | `/api/v1/workflows`, `/api/v1/workflows/{workflow_id}` |
 | Agent runs | `/api/v1/agent-runs`, `/api/v1/agent-runs/{run_id}`, `/api/v1/agent-runs/{run_id}/directives` |
 | Audit trail | `/api/v1/audit/entries`, `/api/v1/audit/export`, `/api/v1/audit/poll`, `/api/v1/audit/verify` |
-| Autonomy | `/api/v1/autonomy`, `/api/v1/autonomy/tools`, `/api/v1/autonomy/tools/{name}`, `/api/v1/autonomy/resume`, `/api/v1/autonomy/held/release`, `/api/v1/autonomy/held/{action_id}/release` |
+| Autonomy | `/api/v1/autonomy`, `/api/v1/autonomy/capabilities`, `/api/v1/autonomy/tools`, `/api/v1/autonomy/tools/{name}`, `/api/v1/autonomy/resume`, `/api/v1/autonomy/held/release`, `/api/v1/autonomy/held/{action_id}/release` |
 | Operator agents | `/api/v1/agents`, `/api/v1/agents/{agent_id}` |
 | Entity facts | `/api/v1/entity-facts` |
 
@@ -118,7 +118,7 @@ the [MCP OAuth](/docs/mcp-oauth/) page.
 
 ### Which tools are frozen
 
-The server serves 76 tools. Of those, **25 are frozen**: the name
+The server serves 94 tools. Of those, **26 are frozen**: the name
 and input schema of every tool in `FROZEN_TOOLS`
 (`tools/mcp/vigil.py`), as held by
 `tools/mcp/frozen_tools.snapshot.json`. A tool is frozen when the
@@ -327,7 +327,7 @@ Adding a finding to an existing case is a separate tool, not part of
 
 ### `create_approval_action`
 
-`action_type`, `title`, `description`, `target`, and `reason` are all required; only `evidence` is optional. `action_type` is one of `isolate_host`, `block_ip`, `block_domain`, `quarantine_file`, `disable_user`, `revoke_session`, or `custom`.
+`action_type`, `title`, `description`, `target`, and `reason` are all required; only `evidence` is optional. `action_type` is one of `isolate_host`, `block_ip`, `block_domain`, `quarantine_file`, `disable_user`, `revoke_session`, `block_agent`, or `custom`. For `block_agent` the target is the declared agent key, `agent:<name>`, with no `*`.
 
 The action is created with `human_only=True`. A run no person started proposes each act once, and the act is carried out at once when the autonomy ceiling lets that run take it; otherwise the row waits in the queue for a person.
 
@@ -337,7 +337,6 @@ The action is created with `human_only=True`. A run no person started proposes e
   "title": "Isolate compromised host",
   "description": "Isolate the host pending investigation",
   "target": "192.168.1.100",
-  "confidence": 0.85,
   "reason": "Confirmed ransomware activity",
   "evidence": ["f-xxx"]
 }

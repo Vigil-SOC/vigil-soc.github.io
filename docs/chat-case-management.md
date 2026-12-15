@@ -127,8 +127,8 @@ The Vigil chat assistant (the configured LLM) has access to these comprehensive 
 - `create_case_from_killchain(title, finding_ids, killchain_stages, ...)` - Create structured kill chain case
 
 ### Case Access
-- `restrict_case(case_id, readers, reader_teams)` - Restrict a case to the listed readers
-- `change_case_readers(case_id, remove, add, remove_teams, add_teams)` - Update the readers of a restricted case
+- `restrict_case(case_id, readers, reader_teams)` - Restrict an open case to the listed readers; naming teams through this tool is refused (a person's act in the console)
+- `change_case_readers(case_id, remove, add, remove_teams, add_teams)` - Remove readers or reader teams from a restricted case (the list may not end empty); adding either through this tool is refused
 
 ### Activity Logging
 - `add_case_activity(case_id, activity_type, description, details)` - Log investigation activities
@@ -179,7 +179,7 @@ The Vigil chat assistant (the configured LLM) has access to these comprehensive 
   - **Autonomy hold:** an agent/model close is first checked against the autonomy ceiling. Where the ceiling does not let a model close cases on its own, the close is held: nothing is written, the case stays open, a "Left open for a person" activity is logged on the case, and the tool returns that as an error result — it is not a success and not a tool failure. A re-close of an already-closed case is held the same way, except no "Left open for a person" activity is logged for it. The same gate applies to closing through `create_case(..., status="closed")` and `update_case(..., status="closed")`.
 
 ### Case Retrieval
-- `list_cases(status, severity, priority, limit)` - List all cases
+- `list_cases(status, severity, priority, limit, offset)` - List cases as a page of compact rows (limit at most 100; page on `next_offset` while `has_more`)
 - `get_case(case_id)` - Get full case details with findings
 
 ## Best Practices

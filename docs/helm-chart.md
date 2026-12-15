@@ -125,8 +125,9 @@ When the agent Deployments are enabled (the default), also set:
 
 - `secrets.agentInternalToken` — generate with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. It is the whole gate on the seam between the backend and the agent layer since ADR 0014, and it fails closed: leave it unset and every `/internal` call answers 503 (a wrong or missing token against a set secret answers 401), so no run gets past resolving its playbook.
 
-On install and on every upgrade you must also set the upgrade
-acknowledgement (see [Upgrades](#upgrades)):
+On install and on every upgrade with backups off you must also set the upgrade
+acknowledgement (see [Upgrades](#upgrades)). With backups on
+(`backups.destination.repo` set) no acknowledgement is needed:
 
 - `upgrade.acknowledgeVersion` — this release's version: the chart `appVersion` of the checkout you are installing from
 - `upgrade.acknowledgeReason` — why you are upgrading without a Vigil restore point
@@ -189,9 +190,10 @@ the new pods. The release is down from the scale-down until Helm has rolled
 out the new pods, and source events are not queued meanwhile: plan a
 maintenance window, and set `--timeout` to cover it.
 
-Helm takes no Vigil backup. The acknowledgement below stands in for the
+With backups off, Helm takes no Vigil backup and the acknowledgement below stands in for the
 restore point, so both values are required on install and on every upgrade;
-the upgrade Jobs refuse to run without them. Re-derive `ACK_VERSION`
+the upgrade Jobs refuse to run without them. With backups on, the apply Job
+takes a Vigil restore point and no acknowledgement is needed. Re-derive `ACK_VERSION`
 from the new checkout (see TL;DR): `--reuse-values` otherwise carries
 the previous release's version forward, which refuses by design:
 
@@ -254,7 +256,7 @@ See the chart's [README.md](https://github.com/Vigil-SOC/vigil/blob/main/infra/h
 
 ```bash
 # Lint
-helm lint infra/helm/vigil --set secrets.postgresPassword=test-password,secrets.vigilAppPassword=test-app-password
+helm lint infra/helm/vigil --set secrets.postgresPassword=test-password,secrets.vigilAppPassword=test-app-password,upgrade.acknowledgeVersion=1.3.0,upgrade.acknowledgeReason=lint
 helm lint infra/helm/vigil -f infra/helm/vigil/values-dev.yaml
 
 # Render without applying

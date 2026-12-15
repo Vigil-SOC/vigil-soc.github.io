@@ -9,14 +9,14 @@ permalink: /docs/bifrost/
 
 ## How Vigil uses Bifrost
 
-There are two Bifrost entry points, used by different call paths:
+There is one Bifrost entry point for LLM calls:
 
 - **LLMRouter** (`core/llm/router/router.py`) routes **all** providers — including Anthropic — via Bifrost's OpenAI-format `/v1` surface, through `_dispatch_bifrost_openai` with `base_url` set to `{BIFROST_URL}/v1`. Anthropic used to take Bifrost's `/anthropic` passthrough to keep extended thinking and `cache_control`; both were traded away (ADR 0011), and by #632 nothing asked for either.
-- **The Anthropic SDK client factory** (`core/llm/providers/clients.py`) is where the `/anthropic` passthrough survives: `create_anthropic_client` / `create_async_anthropic_client` point the regular Anthropic SDK at Bifrost's Anthropic-compatible passthrough at `{BIFROST_URL}/anthropic` by default.
+- **One-shot completions** (`core/llm/oneshot.py`) resolve the assigned provider and send the call through `LLMRouter`, so they take the same Bifrost `/v1` surface.
 
-The single source of truth for Anthropic client construction is `core/llm/providers/clients.py` — the repo's real `Anthropic(...)` / `AsyncAnthropic(...)` constructions are in that module. Its docstring names `services/api/routers/llm_providers.py` as a key-validation exception, but at 1.1.2 that router contains no direct `Anthropic(` call and no upstream key-validation call — only shape validation and CRUD handlers that schedule a catalog resync.
+There is no `core/llm/providers/clients.py` Anthropic client factory at 1.3.0. `services/api/routers/llm_providers.py` contains no direct `Anthropic(` call, only shape validation and CRUD handlers that schedule a catalog resync.
 
-There is a bypass: when `ANTHROPIC_BASE_URL` is set, `clients.py` points the SDK straight at that override, bypassing Bifrost for Anthropic traffic (for deployments where Bifrost cannot reach the Anthropic upstream and an internal Anthropic-compatible proxy must be used instead).
+There is no `ANTHROPIC_BASE_URL` bypass in the router: Anthropic traffic goes through Bifrost's `/v1` surface like every other provider.
 
 ## Starting Bifrost
 
@@ -143,14 +143,7 @@ estimates, not measurements from this repository.
 | Anthropic native prompt caching (GH #84 PR-C) | Request prefix (system prompt + tool schemas) | Most calls within a session | ~90% on cached input tokens (estimate) | Anthropic |
 | Bifrost semantic cache (optional) | Full responses, keyed on embedding similarity | Only semantically similar retries | 100% on hit (estimate) | Bifrost + Redis vector store |
 
-**Anthropic prefix caching.** On the SDK client path, `clients.py`
-describes Bifrost's `/anthropic` passthrough as preserving
-`cache_control` blocks and the cache-token usage counters. No
-prompt-cache enable env var, Settings kill-switch, or marker-adding
-function exists in the code for this:
-`core/llm/harness/claude.py` only accounts `cache_read_tokens` /
-`cache_creation_tokens`. On the LLMRouter `/v1` path, `cache_control`
-was traded away (see "How Vigil uses Bifrost" above).
+**Anthropic prefix caching.** There is no SDK client path: `core/llm/providers/clients.py` and `core/llm/harness/claude.py` do not exist at 1.3.0. On the LLMRouter `/v1` path, `cache_control` was traded away (see "How Vigil uses Bifrost" above); the router accounts `cache_read_tokens` from usage and leaves `cache_creation_tokens` at 0.
 
 **Bifrost's semantic cache** is opt-in and configured through the Bifrost UI at http://localhost:8080 (not via `infra/docker/bifrost/config.json`). The pinned Bifrost version is v2.2.1. Enabling it requires:
 
@@ -225,7 +218,7 @@ through your secrets manager of choice.
 
 | Provider | Basic chat | Tool calling | Streaming | Thinking / caching |
 |---|---|---|---|---|
-| Anthropic via Bifrost (`/v1` via LLMRouter; `/anthropic` via SDK client) | ✅ | ✅ | ✅ | `cache_control` traded away on the `/v1` path |
+| Anthropic via Bifrost (`/v1` via LLMRouter) | ✅ | ✅ | ✅ | `cache_control` traded away on the `/v1` path |
 | OpenAI via Bifrost `/v1` | ✅ | ✅ | ✅ | n/a |
 | Ollama via Bifrost `/v1` | ✅ | ⚠️ model-dependent (Llama 3.1+, Mistral) | ✅ | n/a |
 {% endraw %}

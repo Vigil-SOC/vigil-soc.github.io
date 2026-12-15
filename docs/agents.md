@@ -151,10 +151,9 @@ workflows service initialises. There is no reload endpoint.
 - Cloudflare context: cites `finding.enrichment.threat_indicators` (Cloudforce One STIX hits) as ground-truth edge-observed indicators; quotes `finding.evidence.cloudy_summary` verbatim with provenance when present. MCP tools: `cf_lookup_ip_threat`, `cf_lookup_domain_threat`.
 
 ### Compliance Agent
-- NIST CSF, ISO 27001, CIS Controls, PCI-DSS, HIPAA, GDPR, SOC 2
-- Policy validation
-- Control assessment
-- Audit preparation
+- Checks cases and findings against the organisation's own security policy
+- Policy violation identification with cited evidence
+- Policy improvement recommendations
 
 ### Malware Analyst Agent
 - Static/dynamic analysis

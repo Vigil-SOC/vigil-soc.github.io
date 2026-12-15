@@ -13,10 +13,9 @@ layer through `core/agents/tool_registry.py` — described in that module as
 "the built-in backend tools, and the one place they are executed". A tool name
 absent from the registry manifest is not a backend tool.
 
-There is no Claude Agent SDK tool path: the `claude-agent-sdk` dependency was
-dropped (see the project changelog), and `ClaudeService.chat()` performs a
-single completion only — in its own docstring, "No tools and no loop — both
-live in the agent layer."
+There is no Claude Agent SDK tool path. One-shot completions go through
+`core/llm/oneshot.py` (`complete`), which returns text only and runs no tools;
+tool-calling work runs in the agent layer.
 
 ## Architecture
 
@@ -36,7 +35,7 @@ Database / Detection Rules / Services
 ## Available Tools
 
 The lists below are the tool groups defined in `core/llm/tool_schemas.py` at
-v1.2.0. Treat the schema file, not this page, as the canonical inventory.
+v1.3.0. Treat the schema file, not this page, as the canonical inventory.
 
 ### Security Detection Tools
 
@@ -122,18 +121,15 @@ are included in the tool registry's manifest alongside it:
 
 ## Usage
 
-Tool-driven work goes through the agent layer, not through `ClaudeService`
-directly. `ClaudeService` (in `core/llm/harness/claude.py`) takes a single
-optional constructor argument, `provider_api_key_ref`, and its `chat()`
-method returns one completion with no tool execution:
+Tool-driven work goes through the agent layer. For a single completion with
+no tool execution, use `complete` from `core/llm/oneshot.py`:
 
 ```python
-from core.llm.harness.claude import ClaudeService
+from core.llm.oneshot import complete
 
-claude = ClaudeService()
-response = claude.chat(
+response = await complete(
     message="Summarize the current state of the platform",
-    max_tokens=2048
+    max_tokens=2048,
 )
 ```
 

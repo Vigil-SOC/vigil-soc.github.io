@@ -54,7 +54,7 @@ the repo also ships an Electron desktop shell (`clients/desktop`).
 ┌─────────────────────┐
 │  LLM Providers      │
 │  (default model:    │
-│   claude-sonnet-4-6)│
+│   none by default)│
 └──────┬──────────────┘
        │ tool calls dispatched by the loop
        ↓
@@ -224,7 +224,7 @@ server at the **host root** (discovery at
 `VIGIL_CONTEXT_PATH`), with a console consent page, and accepts the
 resulting OAuth bearer tokens alongside `vgl_api_` tokens. OAuth
 has its own switch (`vigil_mcp_oauth_enabled`,
-`core/config.py:246`; `core/auth/oauth_server.py`,
+`core/config.py:248`; `core/auth/oauth_server.py`,
 `core/integrations/mcp/surface.py`). See
 [MCP OAuth](/docs/mcp-oauth/).
 
@@ -306,17 +306,14 @@ Together they own the budget (in `budget.ts`), the approval gate, the
 prompt-injection scan (in `security.ts`) and the turn cap, so anything that reasons with tools gets
 all four by construction rather than by remembering to.
 
-Python holds **no** loop. `ClaudeService.chat()` is a one-shot completion for
-callers that want a single answer and no tools:
+Python holds **no** loop. `core/llm/oneshot.py` provides one-shot completions
+for callers that want a single answer and no tools:
 
 ```python
-from core.llm.harness.claude import ClaudeService
+from core.llm.oneshot import complete
 
-answer = ClaudeService().chat(message="...", system_prompt="...")
+answer = await complete(message="...", system_prompt="...")
 ```
-
-Most one-shot callers now go through `core/llm/oneshot.py` rather than
-constructing `ClaudeService` directly.
 
 Work that needs tools is enqueued as a run and the worker drives it:
 
@@ -505,7 +502,7 @@ echo $POSTGRESQL_CONNECTION_STRING
 ### Running Tests
 
 ```bash
-# Test suite (tests/ contains live/, medic_compose/ and medic_eval/)
+# Test suite (tests/ contains unit/, live/, scale/, http_feed/, medic_compose/ and medic_eval/)
 pytest tests/
 ```
 

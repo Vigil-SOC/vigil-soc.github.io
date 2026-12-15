@@ -21,7 +21,7 @@ Complete guide to the CI/CD pipeline for Vigil.
 ## Overview
 
 Vigil uses **GitHub Actions** for CI/CD. The `.github/workflows/` directory
-contains 21 workflow files at the current release:
+contains 24 workflow files at the current release:
 
 1. **ci-cd.yml**: Main pipeline for PRs and pushes
 2. **release.yml**: Publishes release images on version tags
@@ -38,15 +38,14 @@ contains 21 workflow files at the current release:
 11. **beta-cleanup.yml**: Deletes beta images older than 14 days
 12. **build-images.yml**: Reusable image build used by `release.yml` and `beta.yml`
 13. **release-branch.yml**: Cuts `release/X.Y.x` at each minor tag
-14. **release-guard.yml**: Guards fix releases (no schema change, ≤300 lines)
+14. **release-guard.yml**: Guards fix releases (no schema change, at most 300 lines, no added conflict markers)
 15. **scale-weekly.yml**: Weekly scale-limit run
 
 Image publishing also happens outside `release.yml`: `beta.yml` runs
 daily at 06:00 UTC, builds via `build-images.yml` (channel `beta`),
 cosign-signs, and tags `<next-minor>.0-beta.<date>.<run>` plus a moving
 `beta` tag (never `latest`/`stable`/`sha-`); `beta-cleanup.yml` deletes
-beta images older than 14 days. The stable channel's tags include a
-`stable` tag alongside the version, `X.Y`, `sha-…` and `latest` tags.
+beta images older than 14 days. The stable channel's tags include the version, `X.Y` and `sha-…` tags, plus `latest` and `stable` only when that version is the highest `vX.Y.Z` tag.
 
 This page covers the three workflows most contributors interact with —
 `ci-cd.yml`, `release.yml` (with `release-please.yml`), and `nightly.yml`.
@@ -134,7 +133,7 @@ to a staging or production VM.
 **Jobs**:
 1. `version` - Resolve the `vX.Y.Z` version from the pushed tag
 2. `build` - Build & push all seven images via the reusable `build-images.yml` (channel `stable`; the smoke test runs inside it), and publish the Helm chart and the release list
-3. `sign` - Keyless cosign signing of the published images
+3. `sign` - Keyless cosign signing of the published images, the Helm chart and the release list, plus a check that every image carries a signed SPDX SBOM for amd64 and arm64
 4. `update-release` - Append the image digests to the GitHub Release notes, and build and attach the support tarball
 
 > **No deployment runs here.** `release.yml` publishes images only; it does
@@ -171,10 +170,12 @@ errors and the job used to pass on that silence.
 - black: Code formatting          (gates)
 - isort: Import sorting           (gates)
 - import-linter: Layering         (gates)
-- mypy: Type checking             (advisory)
+- one-loop, Claude Code client, schema head,
+  tool-description and actionlint checks (gate)
+- mypy and comment-style gate     (advisory)
 ```
 
-Versions are pinned in `requirements-dev.txt`; `.pre-commit-config.yaml` pins the same tools, but black (26.10.0 vs 26.10.1) and flake8 (7.4.1 vs 7.5.0) currently differ, so a local `pre-commit run` and CI can disagree on those two.
+Versions are pinned in `requirements-dev.txt`; `.pre-commit-config.yaml` pins the same tools, but black (26.10.0 vs 26.12.0) and flake8 (7.4.1 vs 7.5.0) currently differ, so a local `pre-commit run` and CI can disagree on those two.
 
 **Frontend Linting**:
 ```yaml
@@ -303,8 +304,7 @@ per-image build job in `ci-cd.yml`, via
 >
 > The old manual deploy script, `scripts/deploy_to_vm.sh`, has been
 > **deleted** from the repo — do not use it or any instructions based on
-> it. The current local tooling is `scripts/vigil-compose.sh` (which wraps
-> `infra/docker/docker-compose.yml`) and `scripts/vigil-upgrade.sh`;
+> it. The current local tooling is `scripts/vigil-compose.sh` (backup, restore and list for a Compose deployment) and `scripts/vigil-upgrade.sh`;
 > neither is a VM SSH deployer.
 
 **Exit Criteria** (for a manual rollout of published images):
@@ -330,7 +330,7 @@ GITHUB_TOKEN            # Auto-provided by GitHub Actions
 vars.RELEASE_PLEASE_APP_ID          # GitHub App ID used by release-please.yml
 secrets.RELEASE_PLEASE_PRIVATE_KEY  # GitHub App private key for release-please.yml
 ```
-These are also used by `connectors-live.yml`, `medic-pack-refresh.yml`,
+These are also used by `connectors-live.yml`, `kev-refresh.yml`, `medic-pack-refresh.yml`,
 and `medic-pack-release.yml`. The App token is also minted by
 `backport.yml` and `release-branch.yml`.
 
@@ -407,8 +407,8 @@ docker images | grep vigil
 
 # Roll back to the previous version (image tags are pushed without the
 # v prefix; git tags still use v)
-export IMAGE_TAG=1.2.2  # Previous version
-scripts/vigil-compose.sh up -d
+export VIGIL_BACKEND_IMAGE=ghcr.io/vigil-soc/vigil-backend:1.2.2  # Previous version; set the other VIGIL_*_IMAGE variables the same way
+docker compose -f infra/docker/docker-compose.yml up -d
 ```
 
 `scripts/vigil-compose.sh` drives the Compose file at
@@ -547,10 +547,10 @@ Actions → Failed workflow → <job name> → Logs
 **Local Stack Failures**:
 ```bash
 # Check logs through the local compose tooling
-scripts/vigil-compose.sh logs --tail=100
+docker compose -f infra/docker/docker-compose.yml logs --tail=100
 
 # Check service status
-scripts/vigil-compose.sh ps
+docker compose -f infra/docker/docker-compose.yml ps
 ```
 
 ### Common Issues

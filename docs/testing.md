@@ -5,7 +5,7 @@ permalink: /docs/testing/
 ---
 
 {% raw %}
-Guide to the test suites that exist in the Vigil repository at 1.2.0.
+Guide to the test suites that exist in the Vigil repository at 1.3.0.
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@ Guide to the test suites that exist in the Vigil repository at 1.2.0.
 
 ## Overview
 
-There is no `tests/integration/` tree in the repository. A small `tests/unit/` tree exists (`tests/unit/llm/test_bifrost_catalogue_chat_filter.py`), and the web UI has no test suite. The suites that exist are all under `tests/`
+There is no `tests/integration/` tree in the repository. A small `tests/unit/` tree exists (`tests/unit/llm/test_bifrost_catalogue_chat_filter.py` and `tests/unit/test_hybrid_analysis_hash_search.py`), and the web UI has no test suite. The suites that exist are all under `tests/`
 and are mostly live or evaluation suites that exercise a real stack:
 
 - **Live connector tests** (`tests/live/`): each connector run against a real
@@ -50,7 +50,7 @@ no targets, not a pull-request gate.
 **Backend**: pytest, configured by `tests/pytest.ini`, with the shared
 fixtures in `tests/conftest.py`.
 **Frontend**: `clients/web` has no test framework, no test scripts and no
-test files at 1.1.4 — its `package.json` scripts are only `dev`, `build`,
+test files at 1.3.0: its `package.json` scripts are only `dev`, `build`,
 `lint`, `preview` and `generate:api`.
 
 ---
@@ -129,12 +129,13 @@ See `tests/live/ACCOUNTS.md` for the accounts the probes expect.
 
 ### Medic Tests
 
-The Medic Compose tests are live Compose tests. CI runs a single file with
+The Medic Compose tests are live Compose tests. CI runs a single file through uv with `VIGIL_MEDIC_COMPOSE_LIVE=1`, with
 the repository conftest and default addopts disabled, because
 `tests/conftest.py` imports the backend's settings:
 
 ```bash
-python -m pytest --noconftest -o addopts= -p no:cacheprovider -rs \
+VIGIL_MEDIC_COMPOSE_LIVE=1 uv run --no-project --python 3.12 --with pytest --with pyyaml \
+  python -m pytest --noconftest -o addopts= -p no:cacheprovider -rs \
   tests/medic_compose/test_compose_live.py
 ```
 
@@ -290,15 +291,15 @@ lifespan does run and populates `app.state`; overrides still win.
 ### Overriding elsewhere
 
 Outside a request there is no `Depends`, so pass the instance in — using the
-constructors as they actually are at 1.1.4:
+constructors as they actually are at 1.3.0:
 
 ```python
 # core/workflows/workflows_service.py: __init__(workflows_dir=None,
 #   custom_workflows=None, workflow_runs=None) — there is no approvals argument.
 svc = WorkflowsService(workflow_runs=WorkflowRunService())
 
-# core/llm/harness/claude.py: __init__(provider_api_key_ref=None) only.
-claude = ClaudeService()
+# core/llm/oneshot.py: complete(message=..., system_prompt=...) is the
+# one-shot completion entry point; there is no ClaudeService constructor.
 ```
 
 ### The one exception: MCPClient
@@ -315,7 +316,7 @@ enumerated. There are three, and two of them own a client:
 |---|---|
 | API (`services/api/main.py` lifespan) | yes |
 | Daemon (`services/daemon/main.py` `_init_components`) | yes |
-| ARQ llm-worker (`python -m services.worker`) | **no** — it constructs `ClaudeService()` directly in `services/worker/jobs.py` and installs no process MCP client |
+| ARQ llm-worker (`python -m services.worker`) | **no** — it runs LLMGateway jobs through LLMRouter dispatch in `services/worker/jobs.py` and installs no process MCP client |
 
 Before any owner starts — which is the case in a plain test — it returns
 `None`, so importing the harness never spawns child processes. To supply a fake, override `provide_mcp_client`; only reach for `set_process_mcp_client` when the code under test resolves the process slot directly.
@@ -329,9 +330,7 @@ through a dependency override or a constructor argument, as above.
 
 Where a stub cannot be injected, patch with the standard library's
 `unittest.mock` at the place the name is looked up, and patch a method that
-exists. For example, `ClaudeService` (`core/llm/harness/claude.py`) exposes
-`chat(...)`; there is no `enrich_finding` method and no
-`core.llm.harness.claude.anthropic` submodule to patch.
+exists. For example, one-shot completions go through `complete(...)` in `core/llm/oneshot.py`; there is no `ClaudeService`, no `enrich_finding` method and no `core.llm.harness.claude` module to patch.
 
 There is no installed HTTP-mocking library (`responses` is not a
 dependency), so do not write examples that depend on one.
@@ -473,7 +472,7 @@ def test_complex_logic():
 
 ## CI/CD Integration
 
-Test execution in GitHub Actions at 1.1.4 is split by suite, not run as a
+Test execution in GitHub Actions at 1.3.0 is split by suite, not run as a
 single unit-plus-integration job:
 
 - `.github/workflows/ci-cd.yml` runs lint, generated-types, Docker,
@@ -482,8 +481,7 @@ single unit-plus-integration job:
   e.g. `pytest tests/live/test_search_backends.py --no-cov`,
   `pytest tests/live/test_local.py --no-cov` and
   `pytest tests/live/test_free_tier.py --no-cov`.
-- `.github/workflows/medic.yml` and `.github/workflows/medic-nightly.yml`
-  run the Medic Compose tests under `tests/medic_compose/`.
+- `.github/workflows/medic-nightly.yml` runs three Medic Compose test files nightly, and `.github/workflows/medic.yml` runs `test_compose_live.py` on manual dispatch only.
 - `.github/workflows/nightly.yml` is a security audit only (`pip-audit`)
   plus a Slack notification; it runs no test suite and no performance tests.
 - `.github/workflows/scale-weekly.yml` runs the scale suite

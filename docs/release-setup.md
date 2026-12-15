@@ -36,7 +36,7 @@ Grant only these **Repository permissions** — leave everything else at
 | Workflows      | Read and write | In case the release PR ever touches `.github/workflows/`  |
 
 Uncheck "Active" under Webhooks (not needed). Restrict installation to
-"Only on this account". Install the App on the `vigil` repo only.
+"Only on this account". Install the App on the `vigil` repo, and on `vigil-soc.github.io` so `connectors-live.yml` can publish the connector matrix there.
 
 ## Add the App as a ruleset bypass actor
 
@@ -72,8 +72,8 @@ into them.
 
 ## Wire it into the repo
 
-`.github/workflows/release-please.yml` references two repo-level
-configuration items by exact name. Set both at
+`.github/workflows/release-please.yml` references three repo-level
+configuration items by exact name. The third, `vars.FACTORY_GH_APP_SLUG`, names the factory GitHub App bot for release-notes attribution and may be left unset if there is no factory App. Set both at
 [Settings → Secrets and variables → Actions](https://github.com/Vigil-SOC/vigil/settings/secrets/actions):
 
 | Name                         | Tab           | Value                                                                                                                       |

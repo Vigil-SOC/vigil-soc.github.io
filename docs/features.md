@@ -68,9 +68,8 @@ are routing / prompt bands only.
 
 | Confidence | Routing band |
 |------------|--------------|
-| >= 0.90 | Requires approval |
-| 0.85-0.89 | Quick review — requires approval |
-| 0.70-0.84 | Human review — requires approval |
+| >= 0.85 | Offered for review: requires approval |
+| 0.70-0.84 | Human review: requires approval |
 | < 0.70 | Monitor only |
 
 ### Force Manual Approval
@@ -90,6 +89,8 @@ Use when:
 - `block_domain` - Block malicious domain
 - `quarantine_file` - Quarantine malicious file
 - `disable_user` - Disable compromised account
+- `revoke_session` - End an account's sessions
+- `block_agent` - Deny a declared agent at agentgateway
 - `execute_spl_query` - Run Splunk query
 - `workflow_phase` - Workflow phase with approval required
 - `promote_rule` - Promote a rule from shadow to live

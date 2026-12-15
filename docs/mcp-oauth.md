@@ -14,8 +14,9 @@ client reaches it in one of two ways, and both stay supported:
   for headless and CLI callers: scripts, CI, the Claude Code plugin's
   own server entry, and anything with no browser.
 - **OAuth.** The client starts from the URL alone. It discovers
-  Vigil's authorization server, registers itself, and sends a person
-  to Vigil's consent page. When the person approves, the client
+  Vigil's authorization server, identifies itself with a client ID
+  metadata document or registers itself, and sends a person to
+  Vigil's consent page. When the person approves, the client
   receives tokens. Use this for hosted connectors, which cannot hold
   a pasted token, and for interactive clients that would rather sign
   in.
@@ -94,8 +95,8 @@ Under a context path, `/mcp` and `/api` move under it (`/vigil/mcp`,
 
 ## Redirect URIs: the allowlist
 
-A client registers the redirect URIs it will use, and Vigil accepts
-only two kinds:
+A client registers the redirect URIs it will use, or lists them in
+its client ID metadata document, and Vigil accepts only three kinds:
 
 - **Loopback**: `http` or `https` on `localhost`, `127.0.0.1` or
   `::1`, on any port. Desktop and CLI clients use these, and they
@@ -141,10 +142,10 @@ loopback, so they need no entry.
 1. The client calls `/mcp` and receives a 401 whose header names the
    protected-resource document. That document names the issuer, and
    the issuer's metadata names the endpoints.
-2. The client registers at `/register`. Every client is public:
-   Vigil issues no client secret and requires PKCE (S256). Vigil
-   holds at most 1,000 clients, and each client may register at most
-   10 redirect URIs.
+2. The client identifies itself, either with a client ID metadata document at its https `client_id` URL or by registering at `/register` while dynamic registration (`mcp.oauth_dynamic_registration`, on by default) is enabled. Every client is public:
+   Vigil issues no client secret and requires PKCE (S256). Vigil holds at most 1,000 dynamically registered clients and 1,000
+   cached metadata documents, counted apart, and each client may
+   register at most 10 redirect URIs.
 3. The client sends the person's browser to `/authorize`, which
    forwards it to the console's consent page. The person signs in if
    they need to, then sees the client's name and where it returns

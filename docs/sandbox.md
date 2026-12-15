@@ -92,8 +92,8 @@ SANDBOX_POLL_INTERVAL=60       # seconds between poller passes
 - **Opt-in**: the master `SANDBOX_AUTO_SUBMIT` switch defaults to `false`.
 - **Hash-only (daemon)**: the daemon never uploads binary bytes. Submission is via hash
   search against the sandbox's own cache. A sandbox returning "unknown"
-  means a human operator (or the agent, via the MCP tool) must upload the
-  sample manually. Note the CAPE MCP tool also offers a file upload
+  means a human operator must upload the sample manually; no submit tool
+  is bound to the agent (its sandbox bindings are reads only). Note the CAPE MCP tool also offers a file upload
   (`cape_submit_file`) outside the daemon path.
 - **Allowlist + size cap**: safety gating lives in
   `services/daemon/sandbox_submitter.py::is_hash_safe_to_submit`.

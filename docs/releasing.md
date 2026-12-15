@@ -48,7 +48,7 @@ API-contract version `"1"`, not the application version.
 Releases are driven by [release-please](https://github.com/googleapis/release-please)
 from two kinds of branch. Maintainers do not hand-bump versions or
 hand-tag releases — both are automated. `.github/workflows/release.yml`
-builds, signs and publishes the seven GHCR images for any `vX.Y.Z` tag, whichever branch it was cut from.
+builds, signs and publishes the seven GHCR images, the Helm chart and the `vigil-release` list for any `vX.Y.Z` tag, whichever branch it was cut from, checks each image's signed SPDX SBOMs, and attaches a support tarball to the Release.
 
 | Branch | Releases | How |
 |---|---|---|
@@ -61,15 +61,15 @@ separate path (see "Daily beta images" below).
 The release-please config (`.github/release-please-config.json`)
 sets `"versioning": "always-bump-minor"`, so commit prefixes do not
 decide the bump. The workflow (`.github/workflows/release-please.yml`)
-runs on push to `main` and `release/**` and itself adds an empty
-`Release-As:` commit to the branch: on `main` it forces the next
+runs on push to `main` and `release/**` and, when no release PR is already open on the branch, adds an empty
+`Release-As:` commit to it: on `main` it forces the next
 minor; on a release branch it pins the next patch (see "Fix
 releases").
 
 ### A minor release, by hand
 
 `main` always has one open release PR, titled for the next minor
-(`chore(main): release 1.3.0`). It collects the changelog as PRs
+(`chore(main): release 1.4.0` at the current 1.3.0). It collects the changelog as PRs
 merge and stays open until a maintainer decides it is time. The PR
 bumps every file listed under "What Gets Versioned" above and
 updates `CHANGELOG.md`. Because the config sets
@@ -152,7 +152,9 @@ by hand or leave it on `main`.
   `core/upgrade/head_schema.json` (no migration or schema change
   in a fix release), or
 - changes more than 300 lines, added plus deleted (too big to be
-  a fix).
+  a fix), or
+- adds a line starting with a conflict marker (an unresolved
+  backport copy).
 
 Release PRs go through the same check; they only touch the
 manifest and changelog.
@@ -169,12 +171,15 @@ only: no git tag, no GitHub Release, and never the `latest`,
 may include database migrations, which have no downgrade.
 
 `.github/workflows/beta-cleanup.yml` deletes beta images older
-than 14 days, weekly. It never deletes the image the `beta` tag
-points to, and never touches stable images.
+than 14 days, weekly, across the seven images, the chart and
+`vigil-release`. It never deletes the image the `beta` tag
+points to, the newest beta of a package with no `beta` tag, a
+version carrying a non-beta tag, or stable images.
 
 Stable-channel tags (from the shared
-`.github/workflows/build-images.yml`) are `<version>`, `X.Y`,
-`sha-<short>`, `latest` and `stable`; the beta channel gets only
+`.github/workflows/build-images.yml`) are `<version>`, `X.Y` and
+`sha-<short>`, plus `latest` and `stable` only when that version
+is the highest `vX.Y.Z` tag; the beta channel gets only
 `<version>` and `beta`.
 
 ## Forcing a specific version
@@ -284,7 +289,7 @@ minor.
    git tag -s v1.1.0 -m "Release v1.1.0"
    git push origin v1.1.0
    ```
-4. The tag push triggers `release.yml` (build and publish the seven GHCR images, smoke-test, update the Release notes).
+4. The tag push triggers `release.yml` (build and publish the seven GHCR images, the Helm chart and the release list, sign them, check the SBOMs, smoke-test, and update the Release notes with digests and the support tarball).
 5. **Set the GitHub Release body**: the tag push already created the Release for the tag (release.yml creates it if none exists, and appends the image digests), so open the Release for the tag you just pushed and replace its body with the `CHANGELOG.md` section you wrote.
 
 ## Future Improvements

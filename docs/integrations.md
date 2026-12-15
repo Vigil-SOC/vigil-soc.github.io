@@ -190,8 +190,8 @@ in a pipe stage or a subsearch — is refused, including `delete`,
 `outputlookup`, `outputcsv`, `outputtext`, `outputtelemetry`,
 `sendemail`, `sendalert`, `script`, `run`, `runshellscript`, `dump`,
 `map`, `fit`, `dbxoutput` and `dbxquery`. The refusal reads:
-"Refused: '<command>' can change Splunk or send data out; searches here
-only read". This applies to both `splunk_execute` and `splunk_nl_search`.
+"Refused: '<command>' is not a read-only Splunk search command; searches
+here only read". This applies to both `splunk_execute` and `splunk_nl_search`.
 
 ## Elastic Security
 
@@ -521,13 +521,14 @@ listed in the web UI integrations catalog.
 
 ### GCP Security Command Center
 
-MCP server `gcp-scc`. MCP-only connector: no in-repo descriptor
-directory and no web UI catalog entry.
+MCP server `gcp-scc`. Descriptor only in `core/integrations/gcp_scc/`
+(no `tool.py`); the descriptor declares an optional service-account key.
 
 ### GCP Security Operations
 
-MCP server `gcp-secops`. No in-repo descriptor directory or slice; also
-listed in the web UI integrations catalog as `gcp-secops`.
+MCP server `gcp-secops`. Descriptor only in
+`core/integrations/gcp_secops/` (no `tool.py`); also listed in the web
+UI integrations catalog as `gcp-secops`.
 
 ### GCP Threat Intelligence
 
@@ -668,8 +669,8 @@ MCP tools (`core/integrations/vstrike/tool.py`):
 
 | Tool | Input | Behavior |
 |------|-------|----------|
-| `vstrike_network_graph_get` | `networkId` (optional) | Returns `{label, nodes, edges, bbox}` for the active (or specified) network. Useful for blast-radius, path-finding, and layout reasoning beyond single-asset lookups. |
-| `vstrike_ui_legend_apply` | `legendId` (required, value from `legend-run-list`), `networkId` (optional) | Applies the selected legend run inside the active VStrike iframe session. |
+| `vstrike_network_graph_get` | `network_id` (optional) | Returns `{label, nodes, edges, bbox}` for the active (or specified) network. Useful for blast-radius, path-finding, and layout reasoning beyond single-asset lookups. |
+| `vstrike_ui_legend_apply` | `legend_run_id` (required, value from `vstrike_legend_run_list`), `network_id` (optional) | Applies the selected legend run inside the active VStrike iframe session. |
 | `vstrike_ui_rightpanel_focus` | none | Opens the VStrike iframe's right-hand details panel for whatever node is currently selected. |
 
 These are MCP tools only; there are no corresponding Vigil REST routes

@@ -117,7 +117,7 @@ vigil/
 ├── services/        # Deployables only: agent, api (FastAPI), daemon
 │                    #   (headless autonomous SOC), mcp_runner, medic,
 │                    #   medic_dockerproxy, medic_gateway, worker (ARQ llm-worker)
-├── clients/web/     # React web client
+├── clients/         # web/ React client, desktop/ app, claude-code/ plugin
 ├── tools/           # MCP servers and related tooling
 ├── scripts/         # Setup, startup and maintenance scripts
 ├── infra/           # Docker Compose, Helm chart, DB init SQL
@@ -135,7 +135,7 @@ pinned toolchain and the hook that matches it once:
 pip install -r requirements-dev.txt && pre-commit install
 ```
 
-Pass the tools no arguments: the tools read `setup.cfg` for their configuration. Note that `.pre-commit-config.yaml` currently pins black 26.10.0 and flake8 7.4.1 while `requirements-dev.txt` pins black 26.10.1 and flake8 7.5.0, so local formatting can differ from CI on those two tools until the pins are aligned. `./setup_dev.sh` does both steps for you.
+Pass the tools no arguments: the tools read `setup.cfg` for their configuration. Note that `.pre-commit-config.yaml` currently pins black 26.10.0 and flake8 7.4.1 while `requirements-dev.txt` pins black 26.12.0 and flake8 7.5.0, so local formatting can differ from CI on those two tools until the pins are aligned. `./setup_dev.sh` does both steps for you.
 
 - Python: follow existing patterns in `core/`. Use type hints. `core/` must not
   import `services/`, and `core/storage` + `core/platform` must not import a

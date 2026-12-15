@@ -39,7 +39,7 @@ POST /api/auth/bootstrap
 ```
 
 This endpoint creates the first admin account and is only ever available
-on an empty instance. It is gated in two ways:
+while no human user exists (a service account does not close it). It is gated in two ways:
 
 - **Empty instance only.** Bootstrap closes permanently as soon as a human
   user exists (the `has_human_user` check). Once a human user exists, the

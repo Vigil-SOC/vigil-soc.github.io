@@ -60,7 +60,7 @@ New runtime config should go here — not into `.env`.
 the DB is reachable. Nothing sensitive should live here.
 
 Safe to put in `.env`:
-- `DATABASE_URL`, `REDIS_URL`
+- `REDIS_URL` (leave `DATABASE_URL` unset unless pointing at a different database; Python never reads it and the agent password lives in `~/.vigil/postgres_agent_password`)
 - `BIND_HOST`, port numbers
 - `DEV_MODE`, `SECRETS_BACKEND`, `ENABLE_KEYRING`
 - `SENTRY_DSN` (non-secret in practice)
@@ -83,7 +83,7 @@ is migrated (use `--dry-run` to keep the dotenv copy).
 
 ## `~/.vigil/general_config.json`
 
-Kept for two flags: `enable_keyring` and `demo_mode` (read as a fallback when the demo_mode setting is unset). You can also set `enable_keyring` via the `ENABLE_KEYRING` env var in `.env`. This file is benign and will likely be folded into `system_config` in a future cleanup.
+Kept for `enable_keyring` and `demo_mode` (read as a fallback when the demo_mode setting is unset), and mirrored with `show_notifications` when general settings are saved. You can also set `enable_keyring` via the `ENABLE_KEYRING` env var in `.env`. This file is benign and will likely be folded into `system_config` in a future cleanup.
 
 ## Pointers (DB → secret store)
 
@@ -139,7 +139,7 @@ The core volumes are:
   config store and `logs.db` at `/app/data`.
 - `prometheus_data` — Prometheus data.
 
-The compose file declares 23 named volumes in total; the others include
+The compose file declares 24 named volumes in total; the others include
 `vigil_home`, `vigil_investigations`, `detection_rules`, `medic_data`,
 `grafana_data`, `elastic_data`, `kafka_data`, `backup_repo` and
 `upgrade_state`.

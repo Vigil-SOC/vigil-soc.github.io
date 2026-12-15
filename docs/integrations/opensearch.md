@@ -15,7 +15,7 @@ default).
 
 | Tool | Purpose |
 |---|---|
-| `opensearch_search_logs` | Search OpenSearch logs with a custom query DSL body, against a target index (default: all non-system indices) and a relative time range such as `24h` or `7d`. |
+| `opensearch_search_logs` | Search OpenSearch logs with a custom query DSL body or a Lucene query string, against a target index (default: all non-system indices) and a relative time range such as `24h` or `7d`. |
 | `opensearch_search_by_ioc` | Search OpenSearch for events matching an IOC (IP, hash, username, hostname). |
 | `opensearch_get_indices` | List available OpenSearch indices. |
 | `opensearch_get_findings` | Fetch recent Security Analytics findings, optionally filtered by detector name. |
