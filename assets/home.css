@@ -24,8 +24,8 @@
   padding-top: 56px; padding-bottom: 72px;
 }
 .vh-hero-top { display: flex; flex-direction: column; gap: 20px; }
-/* Video column and install column. wrap-reverse puts the install column first once they stack. */
-.vh-hero-cols { display: flex; flex-wrap: wrap-reverse; gap: 32px 24px; align-items: stretch; }
+/* Video column and install column. Once they stack, the video leads (see the 1007px query below). */
+.vh-hero-cols { display: flex; flex-wrap: wrap; gap: 32px 24px; align-items: stretch; }
 .vh-hero-main { flex: 1.4 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
 .vh-pills { display: flex; gap: 10px; flex-wrap: wrap; }
 .vh-pill {
@@ -247,7 +247,14 @@ a.vh-pill:hover { background: rgba(54,76,22,.08); text-decoration: none; }
 
 /* Focus and motion */
 .vh-tab:focus-visible, .vh-video-toggle:focus-visible, .vh-chip:focus-visible, .vh-copy:focus-visible, .vh-more summary:focus-visible { outline: 2px solid var(--forest-mid); outline-offset: 3px; }
-@media (max-width: 1007px) { .vh-install { padding-bottom: 0; } }
+/* Stacked hero: video first, then the install box, then the lead. */
+@media (max-width: 1007px) {
+  .vh-hero-cols { flex-direction: column; flex-wrap: nowrap; }
+  .vh-hero-main { display: contents; }
+  .vh-video { order: 1; }
+  .vh-install { order: 2; flex: none; padding-bottom: 0; }
+  .vh-hero-lead { order: 3; }
+}
 @media (max-width: 480px) { .vh-video-meta { display: none; } }
 @media (max-width: 860px) { .vh-charts { position: static; } }
 @media (prefers-reduced-motion: reduce) { .vh-cursor { animation: none; } }
