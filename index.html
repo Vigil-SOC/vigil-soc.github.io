@@ -53,33 +53,7 @@
 <!-- ══════════════════════════════════════════════════════
      NAV
 ═══════════════════════════════════════════════════════ -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">
-      <img src="assets/logo-black.svg" alt="VIGIL" />
-    </a>
-    <div class="nav-links">
-      <a href="#start" class="nav-link">Quick start</a>
-      <a href="#usecases" class="nav-link">Use cases</a>
-      <a href="#history" class="nav-link">History</a>
-      <a href="#access" class="nav-link">Access</a>
-      <a href="#architecture" class="nav-link">Architecture</a>
-      <a href="docs/" class="nav-link">Docs</a>
-      <a href="community/" class="nav-link">Community</a>
-      <a href="blog/" class="nav-link">Blog</a>
-      <div style="display:flex; align-items:center; height:40px; gap:4px;">
-        <a href="https://github.com/Vigil-SOC/vigil" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="Vigil on GitHub">
-          <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.225-22.23-5.378-22.23-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/></svg>
-        </a>
-        <div style="display:flex; align-items:center; line-height:1;">
-          <a class="github-button" href="https://github.com/Vigil-SOC/vigil"
-             data-icon="octicon-star" data-size="large" data-show-count="true"
-             aria-label="Star Vigil-SOC/vigil on GitHub">Star</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  </nav>
+{% include nav.html star=true %}
 
 <main>
 
@@ -126,13 +100,13 @@
           <button type="button" role="tab" class="vh-tab" id="tab-desktop" aria-controls="panel-desktop" aria-selected="false" tabindex="-1">Desktop app</button>
         </div>
         <div class="vh-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;./start.sh">
-          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+          <pre tabindex="0"><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
 <span class="p">$</span> cd vigil
 <span class="p">$</span> ./start.sh<span class="vh-cursor" aria-hidden="true"></span></pre>
           <p>The script provisions Python, starts PostgreSQL, Redis and the LLM gateway in Docker, and launches the API, the agent layer and the console. The first run takes a few minutes.</p>
         </div>
         <div class="vh-panel" id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;./setup_dev.sh&#10;docker compose --env-file .env -f infra/docker/docker-compose.yml up -d" hidden>
-          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+          <pre tabindex="0"><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
 <span class="p">$</span> cd vigil
 <span class="p">$</span> ./setup_dev.sh   <span class="c"># once: writes the database passwords into .env</span>
 <span class="p">$</span> docker compose --env-file .env \
@@ -140,7 +114,7 @@
           <p>The default set runs the database, cache, gateway, backup, API and agent layer. Set JWT_SECRET_KEY in .env first. Add <code>--profile daemon</code> for unattended monitoring.</p>
         </div>
         <div class="vh-panel" id="panel-helm" role="tabpanel" aria-labelledby="tab-helm" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;helm install vigil ./infra/helm/vigil \&#10;  --namespace vigil --create-namespace \&#10;  --set secrets.anthropicApiKey=&quot;$ANTHROPIC_API_KEY&quot; \&#10;  --set secrets.postgresPassword=&quot;$(openssl rand -hex 24)&quot; \&#10;  --set secrets.vigilAppPassword=&quot;$(openssl rand -hex 24)&quot; \&#10;  --set secrets.jwtSecretKey=&quot;$(python -c &#x27;import secrets; print(secrets.token_urlsafe(64))&#x27;)&quot;" hidden>
-          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+          <pre tabindex="0"><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
 <span class="p">$</span> cd vigil
 <span class="p">$</span> helm install vigil ./infra/helm/vigil \
     --namespace vigil --create-namespace \
@@ -151,7 +125,7 @@
           <p>The <a href="/docs/helm/">Helm guide</a> covers values, external Postgres and Redis, ingress and troubleshooting.</p>
         </div>
         <div class="vh-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" data-copy="git clone https://github.com/Vigil-SOC/vigil.git&#10;cd vigil&#10;bash clients/desktop/scripts/bundle-image.sh linux/arm64&#10;cd clients/desktop &amp;&amp; npm run dist" hidden>
-          <pre><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
+          <pre tabindex="0"><span class="p">$</span> git clone https://github.com/Vigil-SOC/vigil.git
 <span class="p">$</span> cd vigil
 <span class="p">$</span> bash clients/desktop/scripts/bundle-image.sh linux/arm64
 <span class="p">$</span> cd clients/desktop &amp;&amp; npm run dist</pre>
@@ -160,6 +134,7 @@
         <div class="vh-term-foot">
           <span>Then open <a href="http://localhost:6988">http://localhost:6988</a></span>
           <button type="button" class="vh-copy">Copy commands</button>
+          <span class="vh-sr" role="status" id="copy-status"></span>
         </div>
       </div>
       <div class="vh-actions">
@@ -445,7 +420,6 @@
 <section class="vh-section" id="history">
   <div class="vh-wrap">
     <div class="vh-head">
-      <span class="vh-kicker">2026</span>
       <h2 class="vh-h2">History</h2>
       <p class="vh-lede">What has shipped, and who has joined, since the first commit in March 2026.</p>
     </div>
@@ -609,14 +583,12 @@
           <img src="assets/blog/2026-11-20-making-vigil-yours-part-2/build-a-skill.png" width="1440" height="900" loading="lazy" alt="The Vigil console, Agents and workflows screen, with the Build a skill panel open" />
           <figcaption>The console: building a skill</figcaption>
         </figure>
-        <span class="vh-kicker">GUI</span>
         <h3>The Vigil console</h3>
         <p>Analysts see the queue, follow a run as it unfolds and approve each proposed action, with the evidence beside it.</p>
         <ul class="vh-list"><li>Findings, cases, approvals and workflows</li><li>Chat-driven case management</li><li>Detection coverage on the ATT&amp;CK map</li></ul>
         <a class="vh-card-link" href="docs/">Read the docs</a>
       </div>
       <div class="vh-card">
-        <span class="vh-kicker">Claude</span>
         <h3>Your SOC inside Claude Code</h3>
         <p>Cases, hunts, memory and the audit trail remain in Vigil, shared with colleagues. Analysts start runs from the session, steer them and read cited conclusions under their own role.</p>
         <div class="vh-code" aria-label="Claude Code commands">
@@ -629,7 +601,6 @@
         <a class="vh-card-link" href="https://github.com/Vigil-SOC/vigil/tree/main/clients/claude-code">Install the Claude Code client</a>
       </div>
       <div class="vh-card">
-        <span class="vh-kicker">Agent</span>
         <h3>Headless over MCP</h3>
         <p>Agents, scripts and service accounts start, steer and read runs through Vigil's MCP surface and the HTTP API, with no console in the loop. Each call lands on the audit trail.</p>
         <ul class="vh-list"><li>OAuth sign-in for MCP clients</li><li>Service accounts with scoped, expiring tokens</li><li>Stable tool names and schemas across releases</li><li>OpenTelemetry traces and metrics to your own collector</li></ul>
@@ -677,7 +648,6 @@
 <section class="vh-section vh-optional" id="optional">
   <div class="vh-wrap">
     <div class="vh-head">
-      <span class="vh-kicker">Optional components</span>
       <h2 class="vh-h2">Batteries included, not required</h2>
       <p class="vh-lede">The install above yields a working SOC. Add these components as your needs grow.</p>
     </div>
@@ -755,32 +725,26 @@
     <p class="vh-mission">Security operations shouldn't be a black box you buy. It should be a capability you build, together.</p>
     <div class="vh-pillars">
       <div class="vh-pillar">
-        <span class="vh-kicker">License</span>
         <h3>Apache 2.0, in full</h3>
         <p>Vigil is 100% open source. The upstream project has no open core, no license key and no call-home telemetry. OpenTelemetry export stays off until you point it at your own collector.</p>
       </div>
       <div class="vh-pillar">
-        <span class="vh-kicker">Principle</span>
         <h3>Human on the loop</h3>
         <p>The system can only demote its own autonomy; only people promote it. Proposed actions wait for a person unless your autonomy setting lets the run act.</p>
       </div>
       <div class="vh-pillar">
-        <span class="vh-kicker">Team</span>
-        <h3>Built by an AI-native cyber team</h3>
+        <h3>Built by an <span style="white-space: nowrap;">AI-native</span> cyber team</h3>
         <p>The people behind Vigil come from StackStorm, Dragos, Palo Alto Networks and the Allen Institute for AI, among others. They build Vigil with agents in the loop, the way they expect security teams to work.</p>
       </div>
       <div class="vh-pillar">
-        <span class="vh-kicker">Community</span>
         <h3>Built in the open</h3>
         <p>Contributions are welcome under the DCO: bug fixes, integrations, agent prompts, workflows and new agents. Contributors coordinate on <a href="https://discord.gg/SBtSHzMYFZ">Discord</a>.</p>
       </div>
       <div class="vh-pillar">
-        <span class="vh-kicker">Numbers</span>
         <h3>Numbers you can check</h3>
         <p>Daily views, clones, stars, forks and contributor history are published unaltered in the <a href="https://github.com/Vigil-SOC/metrics">Vigil-SOC/metrics</a> repository.</p>
       </div>
       <div class="vh-pillar">
-        <span class="vh-kicker">Sponsor</span>
         <h3>DeepTempo</h3>
         <p>Vigil is sponsored by <a href="https://deeptempo.ai">DeepTempo</a>. LogLM (optional) connects over MCP as a detection layer, and <a href="https://www.deeptempo.ai/vigil-assured">Vigil Assured</a> offers commercial support.</p>
       </div>
@@ -800,7 +764,7 @@
   <div class="vh-wrap vh-footer-inner">
     <div class="vh-footer-cols">
       <div class="vh-footer-brand">
-        <img src="assets/logo-white.svg" alt="VIGIL" />
+        <img src="assets/logo-white.svg" alt="Vigil" width="80" height="44" />
         <span>The open source AI SOC.<br />Apache 2.0.</span>
       </div>
       <div><h4>Product</h4><ul><li><a href="#start">Quick start</a></li><li><a href="#usecases">Use cases</a></li><li><a href="#history">History</a></li><li><a href="#access">Access</a></li><li><a href="#optional">Optional components</a></li><li><a href="https://github.com/Vigil-SOC/vigil/releases/latest">Releases</a></li></ul></div>
