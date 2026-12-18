@@ -24,7 +24,9 @@ not do yet.
 - A working container registry pull path. Release images are published to
   `ghcr.io/vigil-soc/vigil-backend`, `ghcr.io/vigil-soc/vigil-daemon`,
   `ghcr.io/vigil-soc/vigil-agent`, and
-  `ghcr.io/vigil-soc/vigil-mcp-runner` by the `release.yml` workflow on
+  `ghcr.io/vigil-soc/vigil-mcp-runner`, `ghcr.io/vigil-soc/vigil-medic`,
+  `ghcr.io/vigil-soc/vigil-medic-gateway`, and
+  `ghcr.io/vigil-soc/vigil-medic-dockerproxy` by the `release.yml` workflow on
   `vX.Y.Z` tags pushed by release-please, for both `linux/amd64` and
   `linux/arm64`. A default install also pulls third-party images — see
   the image list on the [Helm Chart](/docs/helm-chart/) page before
@@ -98,7 +100,7 @@ kubectl get nodes
 
 ## Quick install
 
-Every install must set the upgrade acknowledgement values (see
+Every install with backups off must set the upgrade acknowledgement values (see
 "How schema upgrades work" below) as well as the required secrets.
 Do **not** use `--wait`: app pods fail their schema check until the
 post-install upgrade Job finishes, and Helm waits for pods to become
@@ -121,6 +123,7 @@ helm install vigil ./infra/helm/vigil \
   --set secrets.postgresPassword="$(openssl rand -hex 24)" \
   --set secrets.vigilAppPassword="$(openssl rand -hex 24)" \
   --set secrets.jwtSecretKey="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')" \
+  --set secrets.agentInternalToken="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" \
   --set upgrade.acknowledgeVersion="$ACK_VERSION" \
   --set upgrade.acknowledgeReason="initial install" \
   --timeout 10m
@@ -366,9 +369,10 @@ With `upgrade.enabled: true` (the default), the chart runs hook Jobs:
   the pods to go, ends leftover `vigil_app` sessions, and applies the
   upgrade.
 
-Helm takes no Vigil backup. The acknowledgement stands in for the
+With backups off, Helm takes no Vigil backup and the acknowledgement stands in for the
 restore point, so both values are required on install and on every
-upgrade:
+upgrade. With backups on (`backups.destination.repo` set), the apply Job
+takes a Vigil restore point and no acknowledgement is needed:
 
 - `upgrade.acknowledgeVersion` — must equal the chart `appVersion`
   (a value left over from an earlier upgrade refuses, as does an
@@ -443,10 +447,12 @@ the explicit names shown by `kubectl get pvc`.
 ## NetworkPolicies
 
 Flip `networkPolicies.enabled=true` to lock down inter-pod traffic. The chart
-emits a default-deny policy plus per-component allow rules:
+emits a default-deny policy plus per-component allow rules. Some policies
+render regardless of the flag: Bifrost's (whenever Bifrost is enabled), the
+agent shell's, and the MCP runner's:
 
 - Postgres: accepts only from backend, daemon, llm-worker, agent-worker,
-  and agent-serve
+  agent-serve, and the backup pod when backups are on
 - Redis: accepts only from backend, daemon, llm-worker, and agent-worker
 - The upgrade Jobs get their own hook NetworkPolicy in the upgrade
   template, separate from the per-component policies above
@@ -638,10 +644,11 @@ Not yet implemented; contributions welcome:
 
 ## Troubleshooting
 
-**Upgrade Job refuses to run** — check the acknowledgement values:
+**Upgrade Job refuses to run**: with backups off, check the acknowledgement values:
 `upgrade.acknowledgeVersion` must equal the chart `appVersion` and
 `upgrade.acknowledgeReason` must be non-empty, on install and on every
-upgrade. If an upgrade failed after a revision ran, workloads stay
+upgrade. With backups on, no acknowledgement is needed and a valid pair
+skips the restore point. If an upgrade failed after a revision ran, workloads stay
 scaled to 0 — restore your own database backup and run
 `helm rollback`.
 

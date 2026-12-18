@@ -545,7 +545,9 @@ The system will:
 3. Automatically assign that policy to the case
 4. Calculate response and resolution deadlines
 
-### Manual SLA Override
+### Manual SLA Assignment
+
+Assigning a policy to a case that already has an SLA does not replace it: the existing SLA is returned unchanged. This endpoint assigns an SLA only to a case that has none.
 
 To assign a specific SLA policy to a case:
 

@@ -31,7 +31,7 @@ overhead you don't need.
 | JSON messages                                        | Avro, Protobuf                        |
 | One consumer group                                   | Confluent Schema Registry             |
 | Redis-backed durable dedup                           | Dead-letter topic                     |
-| PLAINTEXT / SSL / SASL_SSL                           | Grafana                               |
+| PLAINTEXT / SASL_PLAINTEXT / SSL / SASL_SSL         | Grafana                               |
 | Per-partition lag metrics                            | Topic → normalizer mapping            |
 | Settings UI config + env-var fallback                |                                       |
 
@@ -58,14 +58,12 @@ Broker listens on `localhost:9092` (host) and `kafka:29092` (inside the
 
 ### 2. Create a topic (optional)
 
-Auto-create is enabled in the bundled broker, so producers can publish
-to new topics on first write. To pre-create one:
+Auto-create is disabled in the bundled broker, so create each topic before producers publish to it:
 
 ```bash
 docker exec deeptempo-kafka /opt/kafka/bin/kafka-topics.sh \
-  --bootstrap-server localhost:9092 \
-  --create --if-not-exists --topic security.findings \
-  --partitions 1 --replication-factor 1
+  --bootstrap-server kafka:29092 --command-config /tmp/admin.properties \
+  --create --topic security.findings
 ```
 
 ### 3. Enable Kafka in Vigil
@@ -93,7 +91,9 @@ curl -X PUT http://localhost:6987/api/kafka/config \
     "consumer_group": "vigil-soc",
     "topics": ["security.findings"],
     "auto_offset_reset": "latest",
-    "security_protocol": "PLAINTEXT",
+    "security_protocol": "SASL_PLAINTEXT",
+    "sasl_mechanism": "PLAIN",
+    "sasl_username": "vigil",
     "max_poll_records": 500,
     "session_timeout_ms": 30000
   }'
@@ -108,6 +108,10 @@ Set these before starting the daemon; they're the fallback when no
 export KAFKA_ENABLED=true
 export KAFKA_BOOTSTRAP_SERVERS=localhost:9092
 export KAFKA_TOPICS=security.findings
+export KAFKA_SECURITY_PROTOCOL=SASL_PLAINTEXT
+export KAFKA_SASL_MECHANISM=PLAIN
+export KAFKA_SASL_USERNAME=vigil
+export KAFKA_SASL_PASSWORD=<vigil login from .env>
 ```
 
 ### 4. Publish a message
@@ -123,7 +127,13 @@ import asyncio, json
 from aiokafka import AIOKafkaProducer
 
 async def main():
-    p = AIOKafkaProducer(bootstrap_servers="localhost:9092")
+    p = AIOKafkaProducer(
+        bootstrap_servers="localhost:9092",
+        security_protocol="SASL_PLAINTEXT",
+        sasl_mechanism="PLAIN",
+        sasl_plain_username="producer",
+        sasl_plain_password=os.environ["KAFKA_PRODUCER_PASSWORD"],
+    )
     await p.start()
     try:
         finding = {
@@ -226,9 +236,9 @@ All env vars, with their defaults:
 | `KAFKA_CONSUMER_GROUP` | `vigil-soc` | Consumer group id |
 | `KAFKA_TOPICS` | _(empty)_ | Comma-separated list |
 | `KAFKA_AUTO_OFFSET_RESET` | `latest` | `latest` or `earliest` |
-| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | `PLAINTEXT`\|`SSL`\|`SASL_SSL` |
-| `KAFKA_SASL_MECHANISM` | _(empty)_ | `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512` |
-| `KAFKA_SASL_USERNAME` | _(empty)_ | |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` (compose: `SASL_PLAINTEXT`) | `PLAINTEXT`\|`SASL_PLAINTEXT`\|`SSL`\|`SASL_SSL` |
+| `KAFKA_SASL_MECHANISM` | _(empty)_ (compose: `PLAIN`) | `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512` |
+| `KAFKA_SASL_USERNAME` | _(empty)_ (compose: `vigil`) | Vigil login for the bundled broker |
 | `KAFKA_SASL_PASSWORD` | _(empty)_ | **env-only — never stored in DB** |
 | `KAFKA_SSL_CA_LOCATION` | _(empty)_ | Path to CA cert — **env-only** |
 | `KAFKA_MAX_POLL_RECORDS` | `500` | Per-poll batch size |

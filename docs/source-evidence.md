@@ -25,8 +25,7 @@ envelope metadata with `payload_included: false`;
   "truncated": true,
   "records": [],
   "raw_text": "optional source-native text",
-  "raw_text_truncated": false,
-  "payload_included": true
+  "raw_text_truncated": false
 }
 ```
 

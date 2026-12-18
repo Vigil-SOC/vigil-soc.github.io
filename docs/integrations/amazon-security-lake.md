@@ -56,13 +56,14 @@ test says the server cannot use them and runs no discovery. On Helm a shared con
 
 - **Allowed regions gate what Vigil receives, not what runs.** A region not
   listed in Regions Returning Rows still runs each query and answers with
-  its query id, row count and bytes scanned — and no rows.
+  a pointer only: its query id, region, range and source names, and no
+  rows, row count, bytes scanned or outcome.
 - **Athena writes every query's results** to the workgroup's output location
   in each region. That location, its lifecycle and the workgroup's
   data-scan limit are the operator's; the scan limit is the only cap on
   Athena spend.
-- **Result rows are returned as Athena returns them, with no credential
-  redaction applied.** A secret under any name, for example an SSM
+- **Result rows pass the credential redaction every tool result gets,
+  which masks known credential field names and token shapes only.** A secret under any name, for example an SSM
   parameter value or EC2 user data inside CloudTrail
   `requestParameters` or `responseElements`, can reach a run.
 {% endraw %}

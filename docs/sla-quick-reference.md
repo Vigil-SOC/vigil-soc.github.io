@@ -187,7 +187,8 @@ curl http://localhost:6987/api/sla-policies/ \
 **SLA not assigned?**
 ```bash
 # Check default policies exist
-curl http://localhost:6987/api/sla-policies/?default_only=true
+curl http://localhost:6987/api/sla-policies/?default_only=true \
+  -H "Authorization: Bearer <token>"
 ```
 
 **Check logs:**

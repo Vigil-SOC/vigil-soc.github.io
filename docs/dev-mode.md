@@ -161,7 +161,7 @@ open http://localhost:6988
 
 - `GET /metrics` still requires its metrics token: an unset token refuses everyone, including DEV_MODE.
 - `/internal` endpoints are not affected: they stay shared-secret only and have no dev-mode branch.
-- Person-only permissions (`audit.forward`, `audit.manage`) are still refused for a non-person principal, before the DEV_MODE branch is reached.
+- Person-only permissions (`audit.forward`, `audit.manage`, `ledgers.erase`) are still refused for a non-person principal, before the DEV_MODE branch is reached.
 
 DEV_MODE also opens or relaxes other gates:
 
@@ -524,7 +524,7 @@ If you encounter issues with DEV_MODE:
 DEV_MODE is a powerful tool for rapid development, but use it responsibly:
 
 - ✅ **Faster Iteration**: No login required
-- ✅ **Full Access**: All permissions granted
+- ✅ **Full Access**: Built-in Admin catalog permissions granted (person-only permissions still refused for a non-person principal)
 - ⚠️ **Local Only**: Never in production
 - ⚠️ **No Security**: Session authentication bypassed (with the exceptions noted above)
 

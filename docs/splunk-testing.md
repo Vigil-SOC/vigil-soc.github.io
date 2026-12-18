@@ -244,9 +244,8 @@ index=main sourcetype=json | head 100
 ```bash
 # Check API key
 python -c "
-from core.llm.harness.claude import ClaudeService
-claude = ClaudeService()
-if claude.has_api_key():
+from core.secrets import get_secret
+if get_secret("ANTHROPIC_API_KEY") or get_secret("CLAUDE_API_KEY"):
     print('✓ API key configured')
 else:
     print('✗ API key missing')

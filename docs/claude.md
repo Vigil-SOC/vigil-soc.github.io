@@ -68,7 +68,7 @@ vigil/
 │   └── database/init/    # PostgreSQL init SQL
 ├── scripts/              # Init and utility shell scripts
 ├── mcp-config.json       # MCP server definitions (+ `_comment_*` separator keys)
-└── env.example           # Template for environment variables (175 assignments at 1.2.0)
+└── env.example           # Template for environment variables (171 assignments at 1.3.0)
 ```
 
 > **Layering:** `core/` is a library and must never import `services/`, and the
@@ -175,7 +175,7 @@ encrypted at `~/.vigil/secrets.enc` — see [docs/STATE.md](/docs/state/).
 | Variable | Purpose | Default |
 |----------|---------|---------|
 | `DEV_MODE` | Bypass all authentication | `false` when unset; `env.example` ships `false` |
-| `DATABASE_URL` | PostgreSQL connection | auto-set by docker-compose |
+| `DATABASE_URL` | TypeScript agent database connection (optional) | unset; leave unset, the agent falls back to POSTGRES_* |
 | `REDIS_URL` | ARQ job queue | `redis://localhost:6379/0` |
 | `BIFROST_URL` | LLM gateway address | `http://localhost:8080` in code (`http://bifrost:8080` is the compose-internal value) |
 | `SECRETS_BACKEND` | Where new secrets are written | `encrypted` |
@@ -243,7 +243,7 @@ error; add new ones to `tests/pytest.ini`.
 
 ### Frontend
 
-The frontend has no test runner configured at 1.1.4:
+The frontend has no test runner configured at 1.3.0:
 `clients/web/package.json` defines no test script and ships no vitest
 dependency.
 
@@ -446,7 +446,7 @@ No registration step — discovery mounts every module that exports a `router` a
 ### New Agent
 
 1. Add the agent record in `core/agents/builtins.py` (prompt text lives in `core/agents/prompts.py`)
-2. Wire agent invocation in the agent layer (`core/agents/`, `services/agent/`) — not in `core/llm/harness/claude.py`, which is the one-shot completion service with no tools and no loop
+2. Wire agent invocation in the agent layer (`core/agents/`, `services/agent/`), not in `core/llm/oneshot.py`, which is the one-shot completion module with no tools and no loop
 3. Expose via `services/api/routers/agents.py`
 4. Document in the site's agents documentation
 
@@ -485,7 +485,7 @@ GitHub Actions workflows in `.github/workflows/`:
 | `nightly.yml` | Daily 2 AM UTC | Comprehensive security & performance audits |
 
 The table above lists the principal workflows; `.github/workflows/`
-holds 21 workflow files at 1.1.4, also including `backport.yml`,
+holds 24 workflow files at 1.3.0, also including `backport.yml`,
 `beta.yml`, `beta-cleanup.yml`, `build-images.yml`,
 `connectors-live.yml`, `erasure-nightly.yml`, the `medic*.yml` family,
 `release-branch.yml`, `release-guard.yml` and `scale-weekly.yml`.
@@ -510,7 +510,7 @@ section above.
 | `services/api/main.py` | FastAPI app entry, middleware wiring, startup/shutdown |
 | `services/api/discovery.py` | Router auto-discovery — scans `core/**/*_router.py` + `services/api/routers/` |
 | `core/routing.py` | `Auth` + `RouterMeta` — the declarative mount metadata every router exports |
-| `core/llm/harness/claude.py` | One-shot Anthropic completions (`ClaudeService`) — no tools, no loop |
+| `core/llm/oneshot.py` | One-shot completions (`complete`) on the assigned provider, no tools, no loop |
 | `services/worker/jobs.py` | ARQ llm-worker jobs — the `arq:llm` queue consumer (`python -m services.worker`) |
 | `core/agents/` | Agent records (`builtins.py`), prompt assembly (`prompts.py`), runtime manager (`manager.py`) |
 | `infra/database/init/` | Schema SQL — see Database section for the add/modify checklist |
@@ -538,7 +538,7 @@ latter's servers are vendored at `tools/mcp/`.
 
 - Never commit secrets or API keys — use `.env` (gitignored)
 - `DEV_MODE=true` disables all auth — **never enable in production**
-- PostgreSQL has no default password in `docker-compose.yml`: `POSTGRES_PASSWORD` is required from `.env`, and `./start.sh` sets it there on first run
+- PostgreSQL has no default password in `docker-compose.yml`: passwords live in owner-only files in `~/.vigil` and reach compose as `POSTGRES_PASSWORD_FILE` secrets, never in `.env`
 - Bandit runs in CI to catch common Python security issues
 - MCP tool calls that perform actions (host isolation, firewall rules) require approval workflow by default — see `core/response/approval_service.py`
 {% endraw %}

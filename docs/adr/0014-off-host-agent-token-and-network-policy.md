@@ -41,7 +41,7 @@ it, and the loopback predicate is written twice — `core/agents/internal_auth.p
   findings, checkpoints, decisions)
 - Python → Agent: `POST /chat/stream`, `GET /runs/<id>/projection`, and the
   other non-health agent-serve routes (plugin check, distil, narrate,
-  replay, verify, events, tool call, investigation replay)
+  replay, verify, events, tool call, investigation replay, spend, scenarios, calls, frames)
 
 Both directions currently 403 across a pod boundary, so the parked
 `agent-worker` Deployment would start, dequeue a job and fail to resolve a

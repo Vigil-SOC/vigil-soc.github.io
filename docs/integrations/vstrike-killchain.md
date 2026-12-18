@@ -10,10 +10,10 @@ permalink: /docs/integrations/vstrike-killchain/
 > for a new MCP tool, `ui-killchain-replay`, that would let Vigil drive
 > kill-chain replays through the VStrike UI. The tool definition, step
 > schema, and defaults below are the proposed VStrike-side specification;
-> they are not a description of behaviour shipped in Vigil 1.2.0. The
+> they are not a description of behaviour shipped in Vigil 1.3.0. The
 > shipped status is stated in the next section.
 
-## Shipped status at Vigil 1.2.0
+## Shipped status at Vigil 1.3.0
 
 What exists on the Vigil side:
 

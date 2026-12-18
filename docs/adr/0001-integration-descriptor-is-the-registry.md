@@ -32,8 +32,7 @@ resolves to a real `mcp-config.json` key, but that test was deleted with the
 unit suites in #3435, so the check is no longer run in CI.
 
 The server field is a tuple rather than a single name because one vendor can
-back several servers: Splunk has both an official `npx` server and the
-self-hosted one Vigil ships. The same reasoning settles field-name mismatches —
+back several servers: Splunk now splits this across two descriptors: `splunk` for the self-hosted server Vigil ships (`splunk-selfhosted`) and `splunk-mcp` for the official remote MCP server (`splunk`). The same reasoning settles field-name mismatches —
 where a server and the catalog disagree (Carbon Black's `api_token` against
 the catalog's `api_id`/`api_key`, Palo Alto's `url`
 against `hostname`), the catalog wins and the server adapts, because catalog

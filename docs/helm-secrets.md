@@ -95,7 +95,8 @@ brew install kubeseal   # or download from github.com/bitnami-labs/sealed-secret
      SLACK_BOT_TOKEN: xoxb-...
    ```
 
-   All three Postgres passwords must differ. Add `MCP_RUNNER_TOKEN` as
+   All three Postgres passwords must differ. Add `AGENT_INTERNAL_TOKEN`
+   (required with the agent Deployments) and `MCP_RUNNER_TOKEN` as
    well if the MCP runner is enabled — the runner's own reference to it
    is required for the runner to become ready.
 
@@ -118,7 +119,9 @@ brew install kubeseal   # or download from github.com/bitnami-labs/sealed-secret
 
    helm install vigil ./infra/helm/vigil \
      -n vigil --create-namespace \
-     --set secrets.existingSecret=vigil-secrets
+     --set secrets.existingSecret=vigil-secrets \
+     --set upgrade.acknowledgeVersion="$(awk '/^appVersion:/ {print $2}' ./infra/helm/vigil/Chart.yaml)" \
+     --set upgrade.acknowledgeReason="initial install"
    ```
 
 4. To rotate: re-run step 1 with new values, re-seal, re-apply. The chart
@@ -197,7 +200,9 @@ creation_rules:
 
    helm install vigil ./infra/helm/vigil \
      -n vigil --create-namespace \
-     --set secrets.existingSecret=vigil-secrets
+     --set secrets.existingSecret=vigil-secrets \
+     --set upgrade.acknowledgeVersion="$(awk '/^appVersion:/ {print $2}' ./infra/helm/vigil/Chart.yaml)" \
+     --set upgrade.acknowledgeReason="initial install"
    ```
 
 4. Rotation: edit the encrypted file directly with `sops secrets/vigil-secrets.yaml`
@@ -221,7 +226,9 @@ sops -e -i infra/helm/vigil/values-prod-secrets.yaml
 # Install
 helm secrets install vigil ./infra/helm/vigil \
   -n vigil --create-namespace \
-  -f infra/helm/vigil/values-prod-secrets.yaml
+  -f infra/helm/vigil/values-prod-secrets.yaml \
+  --set upgrade.acknowledgeVersion="$(awk '/^appVersion:/ {print $2}' ./infra/helm/vigil/Chart.yaml)" \
+  --set upgrade.acknowledgeReason="initial install"
 ```
 
 This lets you use `secrets.anthropicApiKey: ...` directly (not `existingSecret`)

@@ -107,7 +107,6 @@ Helm chart values, including `secrets.anthropicApiKey`.
 
 ```bash
 kubectl create secret generic vigil-secrets \
-  --from-literal=DATABASE_URL="postgres://<user>:<password>@<host>:5432/<db>" \
   --from-literal=POSTGRES_HOST="<host>" \
   --from-literal=POSTGRES_PORT="5432" \
   --from-literal=POSTGRES_DB="<db>" \
@@ -136,11 +135,7 @@ Most integrations are configured via **Settings > Integrations** in the web UI:
 
 ## PostgreSQL Setup
 
-Default connection (matches `infra/docker/docker-compose.yml`):
-
-```
-postgresql://deeptempo:deeptempo_secure_password_change_me@localhost:5432/deeptempo_soc
-```
+Compose passes the owner password only as a secret file (`POSTGRES_PASSWORD_FILE`); there is no default password. The three database passwords live in owner-only files in `~/.vigil` (`postgres_password`, `postgres_app_password`, `postgres_agent_password`), never in `.env`.
 
 Start database:
 
