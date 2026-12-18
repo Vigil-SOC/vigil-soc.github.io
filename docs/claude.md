@@ -68,7 +68,7 @@ vigil/
 │   └── database/init/    # PostgreSQL init SQL
 ├── scripts/              # Init and utility shell scripts
 ├── mcp-config.json       # MCP server definitions (+ `_comment_*` separator keys)
-└── env.example           # Template for environment variables (171 assignments at 1.3.0)
+└── env.example           # Template for environment variables (171 assignments at 1.4.1)
 ```
 
 > **Layering:** `core/` is a library and must never import `services/`, and the
@@ -243,7 +243,7 @@ error; add new ones to `tests/pytest.ini`.
 
 ### Frontend
 
-The frontend has no test runner configured at 1.3.0:
+The frontend has no test runner configured at 1.4.1:
 `clients/web/package.json` defines no test script and ships no vitest
 dependency.
 
@@ -332,7 +332,7 @@ Agents access external tools through the MCP protocol. Tool definitions live in 
   in `core/storage/connection.py`
 - Schema is applied by the upgrade one-shot, not by mounting
   `infra/database/init/` in docker-compose and not by a chart dbInit Job.
-  There is no `dbInit.sqlFiles` list in the chart at 1.1.4.
+  There is no `dbInit.sqlFiles` list in the chart at 1.4.1.
 - No pgvector extension: the pgvector embedding store was LogLM's and is gone.
   The schema creates only uuid-ossp and pg_trgm.
 - Use `core/storage/database_data_service.py` for data access — do not query the DB directly from API handlers
@@ -355,7 +355,7 @@ Agents access external tools through the MCP protocol. Tool definitions live in 
 
 **When adding or modifying an init SQL file under `infra/database/init/`:** the
 chart carries no database-init copy and `values.yaml` has no `dbInit.sqlFiles`
-list at 1.1.4, so this checklist does not apply. Verify how the upgrade
+list at 1.4.1, so this checklist does not apply. Verify how the upgrade
 one-shot picks up the new file instead.
 
 ### Authentication
@@ -485,10 +485,12 @@ GitHub Actions workflows in `.github/workflows/`:
 | `nightly.yml` | Daily 2 AM UTC | Comprehensive security & performance audits |
 
 The table above lists the principal workflows; `.github/workflows/`
-holds 24 workflow files at 1.3.0, also including `backport.yml`,
+holds 26 workflow files at 1.4.1, also including `backport.yml`,
 `beta.yml`, `beta-cleanup.yml`, `build-images.yml`,
 `connectors-live.yml`, `erasure-nightly.yml`, the `medic*.yml` family,
-`release-branch.yml`, `release-guard.yml` and `scale-weekly.yml`.
+`release-approvals.yml`, `release-branch.yml`, `release-guard.yml`,
+`run-endings-nightly.yml`, `scale-weekly.yml` and
+`use-case-check-nightly.yml`.
 
 CI runs:
 - `black --check` + `flake8` + `isort --check` + `mypy` (Python)
@@ -526,7 +528,7 @@ section above.
 
 ## Submodules
 
-The repo has no Git submodules at 1.1.4 (there is no `.gitmodules` file).
+The repo has no Git submodules at 1.4.1 (there is no `.gitmodules` file).
 
 Historically, `deeptempo-core` and `mcp-servers` were submodules until they
 were dropped: the former had **no production importer** in this repo, and the

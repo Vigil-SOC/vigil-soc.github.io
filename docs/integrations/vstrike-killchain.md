@@ -10,10 +10,10 @@ permalink: /docs/integrations/vstrike-killchain/
 > for a new MCP tool, `ui-killchain-replay`, that would let Vigil drive
 > kill-chain replays through the VStrike UI. The tool definition, step
 > schema, and defaults below are the proposed VStrike-side specification;
-> they are not a description of behaviour shipped in Vigil 1.3.0. The
+> they are not a description of behaviour shipped in Vigil 1.4.1. The
 > shipped status is stated in the next section.
 
-## Shipped status at Vigil 1.3.0
+## Shipped status at Vigil 1.4.1
 
 What exists on the Vigil side:
 
@@ -32,7 +32,7 @@ What exists on the Vigil side:
   (`core/integrations/vstrike/client.py:618-622`, on a `-32601` /
   "method not found" / "tool not found" / "unknown tool" error.)
 
-What does **not** exist at 1.2.0:
+What does **not** exist at 1.4.1:
 
 - No Vigil REST route for kill-chain replay — see the complete REST
   route list below.

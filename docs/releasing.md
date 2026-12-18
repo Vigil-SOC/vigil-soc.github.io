@@ -77,11 +77,11 @@ updates `CHANGELOG.md`. Because the config sets
 Changed" list of PR titles and authors, with no per-type sections
 and no "Other" section.
 
-To release, merge the release PR. That tags `v1.3.0`, which:
+To release, merge the release PR. That tags `v1.4.0`, which:
 
 1. runs `release.yml` to build and publish the images, and
 2. runs `.github/workflows/release-branch.yml`, which creates
-   `release/1.3.x` at the tag's commit and deletes every other
+   `release/1.4.x` at the tag's commit and deletes every other
    `release/*` branch.
 
 There is exactly one release branch at a time, so the previous line

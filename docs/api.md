@@ -28,7 +28,7 @@ below.
 
 The `/api/v1` HTTP contract is **frozen within a major version**:
 every path, operation and shape in
-`core/api/v1/contract.snapshot.json` (49 paths at 1.3.0) is held
+`core/api/v1/contract.snapshot.json` (49 paths at 1.4.1) is held
 stable, and within a major it changes only additively — new routes,
 new optional fields. A removal or an incompatible shape change is a
 major-version change. The full statement of what is frozen is

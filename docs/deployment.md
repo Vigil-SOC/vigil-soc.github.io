@@ -41,7 +41,7 @@ Vigil can be deployed in several configurations:
 3. **Docker Compose**: Container-based deployment using
    `infra/docker/docker-compose.yml`
 4. **Kubernetes**: Via the Helm chart in `infra/helm/vigil/`
-   (chart version 1.3.0, `appVersion` 1.3.0, requires Kubernetes
+   (chart version 1.4.1, `appVersion` 1.4.1, requires Kubernetes
    `>=1.25.0-0`). See [Helm Values](/docs/helm/).
 
 This guide focuses on **VM deployment with Docker Compose**.
@@ -53,7 +53,7 @@ This guide focuses on **VM deployment with Docker Compose**.
 > **Operator guidance only.** The sizing and multi-VM topology in this
 > section are generic guidance. No sizing, load-balancer, or Postgres
 > replication setup is defined in the Compose file, the Helm values, or
-> the README at release 1.3.0. Adapt them to your own measurements.
+> the README at release 1.4.1. Adapt them to your own measurements.
 > Note that the SOC daemon is a singleton, profile-gated service
 > (`soc-daemon` runs only with the Compose `daemon` profile); it is not
 > a free-standing tier in the documented stacks.
@@ -252,13 +252,13 @@ The core published images are `ghcr.io/vigil-soc/vigil-backend` (FastAPI API
 (`vigil-medic`, `vigil-medic-gateway`, `vigil-medic-dockerproxy`) and the
 `vigil-release` image are published alongside them.
 
-For example, for release 1.3.0:
+For example, for release 1.4.1:
 
 ```bash
-docker pull ghcr.io/vigil-soc/vigil-backend:1.3.0
-docker pull ghcr.io/vigil-soc/vigil-daemon:1.3.0
-docker pull ghcr.io/vigil-soc/vigil-agent:1.3.0
-docker pull ghcr.io/vigil-soc/vigil-mcp-runner:1.3.0
+docker pull ghcr.io/vigil-soc/vigil-backend:1.4.1
+docker pull ghcr.io/vigil-soc/vigil-daemon:1.4.1
+docker pull ghcr.io/vigil-soc/vigil-agent:1.4.1
+docker pull ghcr.io/vigil-soc/vigil-mcp-runner:1.4.1
 ```
 
 Publishing an image does not deploy it. Pulling or referencing a new
@@ -321,7 +321,7 @@ BIFROST_URL=http://bifrost:8080
 
 # Monitoring
 SENTRY_DSN=https://your-sentry-dsn
-RELEASE_VERSION=v1.3.0
+RELEASE_VERSION=v1.4.1
 ```
 
 ### Docker Compose Configuration
@@ -629,8 +629,8 @@ fail2ban for SSH protection.
 ## Rollback Procedures
 
 Image tags are pushed without the `v` prefix (git tags still use
-`v`). For example, release `v1.2.0` publishes image tag `1.2.0`, and
-the previous release example below is `1.1.4`.
+`v`). For example, release `v1.4.1` publishes image tag `1.4.1`, and
+the previous release example below is `1.4.0`.
 
 ### Quick Rollback
 
@@ -641,10 +641,10 @@ stack builds local images and does not pull the published ones.
 
 ```bash
 # Published-image deployments: select the previous version
-export IMAGE_TAG=1.1.4  # image tags are pushed without the v prefix (git tags still use v)
+export IMAGE_TAG=1.4.0  # image tags are pushed without the v prefix (git tags still use v)
 
 # Compose deployments: check out the previous release and recreate
-git checkout v1.1.4
+git checkout v1.4.0
 docker compose --env-file .env -f infra/docker/docker-compose.yml up -d --build
 
 # Verify
@@ -662,7 +662,7 @@ because the stack is stopped.
 scripts/vigil-compose.sh restore --test
 
 # 2. Revert code to the previous release
-git checkout v1.1.4
+git checkout v1.4.0
 
 # 3. Restore the snapshot (the tool stops the app services itself,
 #    keeps Postgres and Redis up, and takes a safety dump first)

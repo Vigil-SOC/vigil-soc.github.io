@@ -35,7 +35,7 @@ Database / Detection Rules / Services
 ## Available Tools
 
 The lists below are the tool groups defined in `core/llm/tool_schemas.py` at
-v1.3.0. Treat the schema file, not this page, as the canonical inventory.
+v1.4.1. Treat the schema file, not this page, as the canonical inventory.
 
 ### Security Detection Tools
 
