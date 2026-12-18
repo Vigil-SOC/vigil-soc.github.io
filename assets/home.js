@@ -18,8 +18,13 @@
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { selectTab(t); });
     t.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      var next;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i + tabs.length - 1) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      else return;
+      e.preventDefault();
       selectTab(next); next.focus();
     });
   });
@@ -28,8 +33,15 @@
       var active = document.querySelector('.vh-tab[aria-selected="true"]');
       var panel = active && document.getElementById(active.getAttribute('aria-controls'));
       var text = panel && panel.getAttribute('data-copy');
-      if (!text || !navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = 'Copied'; }, function () {});
+      var status = document.getElementById('copy-status');
+      var report = function (msg) {
+        copyBtn.textContent = msg;
+        if (status) status.textContent = msg;
+      };
+      if (!text) return;
+      if (!navigator.clipboard) { report('Select the commands to copy'); return; }
+      navigator.clipboard.writeText(text).then(function () { report('Copied'); },
+        function () { report('Copy blocked: select the commands'); });
     });
   }
 

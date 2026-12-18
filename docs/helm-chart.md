@@ -256,7 +256,7 @@ See the chart's [README.md](https://github.com/Vigil-SOC/vigil/blob/main/infra/h
 
 ```bash
 # Lint
-helm lint infra/helm/vigil --set secrets.postgresPassword=test-password,secrets.vigilAppPassword=test-app-password,upgrade.acknowledgeVersion=1.3.0,upgrade.acknowledgeReason=lint
+helm lint infra/helm/vigil --set secrets.postgresPassword=test-password,secrets.vigilAppPassword=test-app-password,upgrade.acknowledgeVersion=1.4.1,upgrade.acknowledgeReason=lint
 helm lint infra/helm/vigil -f infra/helm/vigil/values-dev.yaml
 
 # Render without applying

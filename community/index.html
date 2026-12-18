@@ -58,28 +58,7 @@
 <!-- ══════════════════════════════════════════════════════
      NAV
 ═══════════════════════════════════════════════════════ -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="../" class="nav-logo">
-      <img src="../assets/logo-black.svg" alt="VIGIL" />
-    </a>
-    <div class="nav-links">
-      <a href="../#start" class="nav-link">Quick start</a>
-      <a href="../#usecases" class="nav-link">Use cases</a>
-      <a href="../#history" class="nav-link">History</a>
-      <a href="../#access" class="nav-link">Access</a>
-      <a href="../#architecture" class="nav-link">Architecture</a>
-      <a href="../docs/" class="nav-link">Docs</a>
-      <a href="./" class="nav-link active">Community</a>
-      <a href="../blog/" class="nav-link">Blog</a>
-      <div style="display:flex; align-items:center; height:40px; gap:4px;">
-        <a href="https://github.com/Vigil-SOC/vigil" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="Vigil on GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</nav>
+{% include nav.html %}
 
 <!-- ══════════════════════════════════════════════════════
      PAGE HERO
@@ -87,7 +66,6 @@
 <section class="hero page-hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="hero-eyebrow">Community</span>
       <h1>Open <span class="accent">together.</span></h1>
       <p class="lead">
         Vigil is built by the people who run SOCs. Workshops, working sessions, contributions
@@ -103,7 +81,6 @@
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="tag">Events</span>
       <h2>Upcoming Workshops</h2>
       <p class="lead">Hands-on sessions, AMAs, and detection exercises. Hosted on Luma — RSVP from the calendar below.</p>
     </div>
@@ -127,7 +104,6 @@
 <section class="section section-alt" id="contribute">
   <div class="container">
     <div class="section-header">
-      <span class="tag">Contribute</span>
       <h2>Built to Be Extended</h2>
       <p class="lead">Vigil is a platform, not a product. Here's what you can build, with no vendor permission required.</p>
     </div>
@@ -135,28 +111,28 @@
     <div class="grid-2" style="gap: 40px;">
       <div>
         <div class="contrib-item">
-          <div class="contrib-num" style="background:var(--forest);">📝</div>
+          <div class="contrib-num"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
           <div class="contrib-body">
             <h3>Write a New Workflow</h3>
             <p>Workflows are markdown files defining multi-agent playbooks. Phishing triage, cloud incident response, insider threat: encode any process and share it with the community. No code required.</p>
           </div>
         </div>
         <div class="contrib-item">
-          <div class="contrib-num" style="background:var(--forest);">🔌</div>
+          <div class="contrib-num"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></div>
           <div class="contrib-body">
             <h3>Build an MCP Integration</h3>
             <p>If your security tool has an API, wrap it in an MCP server and Vigil connects to it. SIEM, threat intel, firewalls, identity providers: all welcome.</p>
           </div>
         </div>
         <div class="contrib-item">
-          <div class="contrib-num" style="background:var(--forest);">🛡️</div>
+          <div class="contrib-num"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <div class="contrib-body">
             <h3>Add Detection Rules</h3>
             <p>Contribute rules in Sigma, Splunk SPL, Elastic KQL, or any format. Every new rule improves detection coverage for every Vigil deployment.</p>
           </div>
         </div>
         <div class="contrib-item" style="border:none;">
-          <div class="contrib-num" style="background:var(--forest);">🤖</div>
+          <div class="contrib-num"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></div>
           <div class="contrib-body">
             <h3>Improve an Agent</h3>
             <p>Each agent's behavior is readable Python. Better MITRE mapping, tighter forensic chain-of-custody formatting, sharper triage scoring: open a PR.</p>
@@ -166,7 +142,6 @@
       <div>
         <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <div class="card-icon">🗺️</div>
             <h3>Roadmap</h3>
             <div style="margin-top: 16px;">
               <div class="roadmap-item">
@@ -206,23 +181,23 @@
 ═══════════════════════════════════════════════════════ -->
 <section class="community">
   <div class="container">
-    <img src="../assets/logo-black.svg" alt="VIGIL" style="width:160px; height:auto; margin: 0 auto 28px;" />
+    <img src="/assets/logo-black.svg" alt="" width="160" height="88" style="width:160px; height:auto; margin: 0 auto 28px;" />
     <h2>Join the Community</h2>
     <p>
-      VigilSOC 1.1.4 is live — the current release of the open source AI SOC.
+      <a href="https://github.com/Vigil-SOC/vigil/releases/latest">The latest Vigil release</a> is live: the open source AI SOC.
       What we need now is the community: people who run SOCs, build integrations, write detections,
       and know what's broken in their security operations today.
       <br><br>
       The agents are transparent. The workflows are text files. The integrations are open standard.
-      <strong style="color: var(--forest); font-weight: 600;">Everything is designed for you to make it yours.</strong>
+      <strong style="color: var(--forest-dark); font-weight: 600;">Everything is designed for you to make it yours.</strong>
     </p>
     <div class="community-links">
-      <a href="https://github.com/Vigil-SOC/vigil" target="_blank" class="community-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      <a href="https://github.com/Vigil-SOC/vigil" target="_blank" rel="noopener noreferrer" class="community-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         Star the Repo
       </a>
-      <a href="https://discord.gg/SBtSHzMYFZ" target="_blank" class="community-link alt">
-        Join the Discord →
+      <a href="https://discord.gg/SBtSHzMYFZ" target="_blank" rel="noopener noreferrer" class="community-link alt">
+        Join the Discord
       </a>
     </div>
   </div>
@@ -234,13 +209,13 @@
 <footer class="site-footer">
   <div>
     <strong style="color:rgba(255,255,255,.6);">VIGIL</strong> · Open Source AI SOC &nbsp;|&nbsp;
-    <a href="https://github.com/Vigil-SOC/vigil" target="_blank">github.com/Vigil-SOC/vigil</a> &nbsp;|&nbsp;
+    <a href="https://github.com/Vigil-SOC/vigil" target="_blank" rel="noopener noreferrer">github.com/Vigil-SOC/vigil</a> &nbsp;|&nbsp;
     Apache 2.0 License &nbsp;|&nbsp;
-    Sponsored by <a href="https://deeptempo.ai" target="_blank">DeepTempo</a>
+    Sponsored by <a href="https://deeptempo.ai" target="_blank" rel="noopener noreferrer">DeepTempo</a>
   </div>
   <div style="margin-top: 8px;">
-    Built with <a href="https://github.com/maximhq/bifrost" target="_blank">Bifrost</a> &amp;
-    <a href="https://modelcontextprotocol.io" target="_blank">Model Context Protocol</a>
+    Built with <a href="https://github.com/maximhq/bifrost" target="_blank" rel="noopener noreferrer">Bifrost</a> &amp;
+    <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">Model Context Protocol</a>
   </div>
 </footer>
 

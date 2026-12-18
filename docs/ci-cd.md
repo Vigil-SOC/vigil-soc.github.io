@@ -407,7 +407,7 @@ docker images | grep vigil
 
 # Roll back to the previous version (image tags are pushed without the
 # v prefix; git tags still use v)
-export VIGIL_BACKEND_IMAGE=ghcr.io/vigil-soc/vigil-backend:1.2.2  # Previous version; set the other VIGIL_*_IMAGE variables the same way
+export VIGIL_BACKEND_IMAGE=ghcr.io/vigil-soc/vigil-backend:1.4.0  # Previous version; set the other VIGIL_*_IMAGE variables the same way
 docker compose -f infra/docker/docker-compose.yml up -d
 ```
 
