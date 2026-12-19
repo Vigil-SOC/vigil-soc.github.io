@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Making Vigil Yours, Part 3: Build Your Own Cyber Agent"
-date: 2026-12-19
+date: 2026-12-18
 author: "Mayank Kumar"
 category: "Tutorial"
 tags: [agents, skills, customization, routing, mcp, claude-code, release-1.4.0]
@@ -34,7 +34,7 @@ For now, a new agent forks from `investigate` or from one of your saved custom a
 
 You can build an agent in the Vigil console, Claude Code, any MCP client, or the API. They all do the same thing, and they all run the same check before a save. Pick the one that fits how your team works.
 
-![Four ways in, one pipeline: the console, Claude Code, an MCP client or the REST API all draft an agent, run the same check and try it, then save a versioned agent at the assist tier and a route that is saved off.](/assets/blog/2026-12-19-making-vigil-yours-part-3/build-paths.svg)
+![Four ways in, one pipeline: the console, Claude Code, an MCP client or the REST API all draft an agent, run the same check and try it, then save a versioned agent at the assist tier and a route that is saved off.](/assets/blog/2026-12-18-making-vigil-yours-part-3/build-paths.svg)
 
 ## In the console
 
@@ -44,31 +44,31 @@ Open **Agents & workflows** and start a new agent. The builder is one page with 
 
 **1. Base and intent.** Choose `investigate` as the base. The new agent is a copy taken when you make it. After that it is your own file, and later changes to the base do not reach it. Describe what you want in plain words: *“Handle user-reported phishing. Follow the phishing-close-out skill. Close spam and marketing mail as harmless. Escalate credential phishing.”* Select **Draft**, and Vigil drafts the changes into the agent file and tells you what it changed. Then give the agent a name and an id, here `custom-reported-phish`. Nothing is saved yet.
 
-![Base and intent step: investigate as the base, the intent drafted, name Reported phishing, id custom-reported-phish](/assets/blog/2026-12-19-making-vigil-yours-part-3/base-and-intent.png)
+![Base and intent step: investigate as the base, the intent drafted, name Reported phishing, id custom-reported-phish](/assets/blog/2026-12-18-making-vigil-yours-part-3/base-and-intent.png)
 
 **2. Route.** Set the rules for which alerts come to this agent: source, attack technique, severity and title words. All set fields must match, and sub-techniques are included. For our agent: source `email`, technique `T1566.002`, title words “User-reported phishing”. The preview shows what the route would have taken over the last 30 days (the Days field starts at 7; set it to 30). In our demo, it matched 10 alerts. Custom routes are checked before built-in routing, and the first match wins.
 
-![Route step: source email, technique T1566.002, title words User-reported phishing; the preview matched 10 alerts in 30 days](/assets/blog/2026-12-19-making-vigil-yours-part-3/route.png)
+![Route step: source email, technique T1566.002, title words User-reported phishing; the preview matched 10 alerts in 30 days](/assets/blog/2026-12-18-making-vigil-yours-part-3/route.png)
 
 **3. Steps and skills.** Review the drafted instructions, then pick skills from the library. `investigate` brings two bundled skills. Tick `phishing-close-out` to add the third.
 
-![Steps and skills step: phishing-close-out ticked beside the two bundled skills](/assets/blog/2026-12-19-making-vigil-yours-part-3/steps-and-skills.png)
+![Steps and skills step: phishing-close-out ticked beside the two bundled skills](/assets/blog/2026-12-18-making-vigil-yours-part-3/steps-and-skills.png)
 
 **4. Tools.** Our agent keeps the same 11 tools as `investigate`. Mark each tool Required or Optional: this sets what the agent does if the tool is missing. A tool that is not connected on your install is a note, not an error.
 
-![Tools step: the same 11 tools as investigate, each marked Required or Optional](/assets/blog/2026-12-19-making-vigil-yours-part-3/tools.png)
+![Tools step: the same 11 tools as investigate, each marked Required or Optional](/assets/blog/2026-12-18-making-vigil-yours-part-3/tools.png)
 
 **5. Harmless bar.** Set the evidence the agent needs before it may return a harmless verdict: the minimum number of independent sources, the evidence that never counts, the verdicts that go to a reviewer agent first, and what happens if the bar is not met. A higher bar means fewer false closes and more work for the agent. We kept the bar the same as `investigate`: two sources, and a person reviews the case if the bar is not met.
 
-![Harmless bar step: the same bar as investigate, two sources, hold for a person to review](/assets/blog/2026-12-19-making-vigil-yours-part-3/harmless-bar.png)
+![Harmless bar step: the same bar as investigate, two sources, hold for a person to review](/assets/blog/2026-12-18-making-vigil-yours-part-3/harmless-bar.png)
 
 **6. Check, try, save.** Vigil checks the agent and shows each note. When the check passes for a new agent, it notes: *“It’s a new agent, so it will start at the assist tier.”* Then try the draft beside `investigate` on a past case or alert. The try is read-only and files nothing on the case. On our demo alert, the new agent said **Malicious**, with high confidence, in about a minute for $0.088. `investigate` said **Needs review**, in 59.6 seconds for $0.072. With the skill, it reached a verdict where `investigate` stopped at review.
 
-![Check, try, save step: the assist tier note, the try beside investigate, and the Save assist button](/assets/blog/2026-12-19-making-vigil-yours-part-3/check-try-save.png)
+![Check, try, save step: the assist tier note, the try beside investigate, and the Save assist button](/assets/blog/2026-12-18-making-vigil-yours-part-3/check-try-save.png)
 
 Select **Save · assist**. Vigil saves version 1 at the assist tier, records `investigate` as its base, and saves the route off. The Versions tab shows who saved each version and from where: here, from the console.
 
-![Saved agent: v1, assist tier, route off, saved from console](/assets/blog/2026-12-19-making-vigil-yours-part-3/saved-agent.png)
+![Saved agent: v1, assist tier, route off, saved from console](/assets/blog/2026-12-18-making-vigil-yours-part-3/saved-agent.png)
 
 ## The same agent from Claude Code
 
