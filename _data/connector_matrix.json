@@ -1,7 +1,7 @@
 {
-  "ran_at": "2026-12-14T23:44:53Z",
-  "commit": "8619de9",
-  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/49421913871",
+  "ran_at": "2026-12-21T13:43:12Z",
+  "commit": "7b54cdc",
+  "run": "https://github.com/Vigil-SOC/vigil/actions/runs/50813341299",
   "connectors": [
     {
       "server": "agentgateway",
@@ -39,11 +39,6 @@
       "version": "in-repo"
     },
     {
-      "server": "azure-sentinel",
-      "status": "no live check",
-      "version": "hosted"
-    },
-    {
       "server": "cape-sandbox",
       "status": "no live check",
       "version": "in-repo"
@@ -76,12 +71,12 @@
     {
       "server": "firecrawl",
       "status": "pass",
-      "version": "firecrawl-mcp@3.43.1"
+      "version": "firecrawl-mcp@3.45.0"
     },
     {
       "server": "gcp-scc",
       "status": "not-configured",
-      "version": "scc-mcp==0.1.1"
+      "version": "unpinned"
     },
     {
       "server": "gcp-secops",
@@ -186,7 +181,7 @@
     {
       "server": "shodan",
       "status": "pass",
-      "version": "mcp-shodan@1.0.42"
+      "version": "mcp-shodan@1.0.43"
     },
     {
       "server": "slack",
@@ -211,7 +206,7 @@
     {
       "server": "virustotal",
       "status": "not-configured",
-      "version": "mcp-virustotal@1.0.41"
+      "version": "mcp-virustotal@1.0.42"
     },
     {
       "server": "vstrike",
@@ -222,6 +217,11 @@
       "server": "wazuh",
       "status": "no live check",
       "version": "in-repo"
+    },
+    {
+      "server": "wiz",
+      "status": "no live check",
+      "version": "hosted"
     }
   ]
 }
