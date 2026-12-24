@@ -170,7 +170,7 @@ mkdir -p logs evidence backups
 Only the API is published on all interfaces by the Compose file in the
 default set (6987:6987); the daemon webhook (8081:8081) is published on all
 interfaces only with the daemon profile, and opt-in profiles publish
-additional ports on all interfaces. The daemon metrics and health ports are bound to
+additional ports on loopback only. The daemon metrics and health ports are bound to
 loopback in Compose and must stay host-local — do not open them in the
 firewall.
 
@@ -330,7 +330,7 @@ Use the Compose file shipped in the repository:
 `infra/docker/docker-compose.yml`. There is no Compose file at the
 repository root, and the shipped file has no `version:` key.
 
-It defines 34 services, including `postgres` (`postgres:16-alpine`, pinned by digest,
+It defines 36 services, including `postgres` (`postgres:19-alpine`, pinned by digest,
 database `deeptempo_soc`, owner user `deeptempo`), `upgrade`, `redis`,
 `backend`, `backup`, `soc-daemon` (profile `daemon`), `llm-worker`,
 `agent-worker`, `agent-serve`, `medic`, `medic-gateway`,

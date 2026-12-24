@@ -20,7 +20,7 @@ curl -X POST http://localhost:6987/api/cases \
 
 ## 📋 Example Policies
 
-No default policies are seeded or shipped pre-configured; policies are created through the API. The values below are an example set you can start from:
+Four default policies are seeded by the baseline migration, one per priority; the values below are the seeded set, and further policies are created through the API. The values below are an example set you can start from:
 
 | Priority | Response | Resolution | Coverage |
 |----------|----------|------------|----------|
@@ -42,7 +42,7 @@ POST /api/cases/{case_id}/sla
 {"sla_policy_id": "sla-high-default"}  # or {} for default
 ```
 
-Re-POSTing does not replace an existing SLA: if the case already has an SLA assigned, the existing SLA is returned unchanged. The policy ID must be one that exists (one an operator created — no policies are seeded); an unknown ID returns 404.
+Re-POSTing does not replace an existing SLA: if the case already has an SLA assigned, the existing SLA is returned unchanged. The policy ID must be one that exists (one of the baseline defaults, or one an operator created); an unknown ID returns 404.
 
 ### Pause SLA
 ```bash

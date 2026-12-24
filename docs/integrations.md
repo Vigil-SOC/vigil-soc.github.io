@@ -434,9 +434,9 @@ SLACK_BOT_TOKEN="xoxb-..."
 SLACK_DEFAULT_CHANNEL="#soc-alerts"
 ```
 
-The in-repo server (`core/integrations/slack/tool.py`) exposes two tools:
+The in-repo server (`core/integrations/slack/tool.py`) exposes three tools:
 
-Tools: `slack_auth_test`, `slack_send_alert`
+Tools: `slack_auth_test`, `slack_send_alert`, `slack_thread_replies`
 
 ### Jira
 
@@ -504,7 +504,7 @@ catalog.
 
 ### Azure Sentinel
 
-MCP server `azure-sentinel` (hosted). Descriptor only in
+No MCP server. Descriptor only in
 `core/integrations/azure_sentinel/` — no `tool.py`. Also listed in the
 web UI integrations catalog.
 

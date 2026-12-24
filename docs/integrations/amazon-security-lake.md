@@ -26,12 +26,12 @@ Configure in **Settings → Integrations → Amazon Security Lake**:
 
 | Field | Notes |
 |---|---|
-| Role ARN | Optional. A role to assume for querying, from the default AWS credentials of the host the server runs on. |
+| Role ARN | Optional. In IAM Role mode, a role to assume for querying from the default AWS credentials of the host the server runs on. In IAM Roles Anywhere mode, the role whose credentials the saved certificate and key are exchanged for. |
 | External ID | Optional. Sent when assuming the role above, if its trust policy requires one. |
 | Athena Workgroup | Default `primary`. The workgroup each query runs in, by the same name in every region, with a query result output location set. |
 | Regions Returning Rows | Comma-separated region codes whose result rows Vigil receives. Empty means none. |
 
-There is no access-key field: credentials come from the default AWS chain
+There is no access-key field: in IAM Role mode credentials come from the default AWS chain, and in IAM Roles Anywhere mode a saved certificate and key are exchanged for the Role ARN's credentials.
 of the process the server runs in — an instance role, ECS task role, IRSA
 or Pod Identity, or a mounted shared config named by `AWS_CONFIG_FILE` /
 `AWS_SHARED_CREDENTIALS_FILE` with `AWS_PROFILE`. Under the MCP runner each

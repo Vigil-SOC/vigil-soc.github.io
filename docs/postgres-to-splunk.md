@@ -41,7 +41,7 @@ First, you need to enable HEC in Splunk:
 
 ### 2. Connection Settings Are CLI Arguments Only
 
-The script does not read environment variables or a `.env` file. Pass the HEC URL, token, and index as command-line arguments (`--hec-url`, `--hec-token`, `--index`) on every run. The token value you pass must match the HEC token configured in Splunk.
+The script does not read HEC settings from environment variables or a `.env` file; its database connection uses the usual `POSTGRES_*` settings. Pass the HEC URL, token, and index as command-line arguments (`--hec-url`, `--hec-token`, `--index`) on every run. The token value you pass must match the HEC token configured in Splunk.
 
 ### 3. Ensure Database is Running
 

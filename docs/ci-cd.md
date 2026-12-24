@@ -21,7 +21,7 @@ Complete guide to the CI/CD pipeline for Vigil.
 ## Overview
 
 Vigil uses **GitHub Actions** for CI/CD. The `.github/workflows/` directory
-contains 24 workflow files at the current release:
+contains 26 workflow files at the current release:
 
 1. **ci-cd.yml**: Main pipeline for PRs and pushes
 2. **release.yml**: Publishes release images on version tags
@@ -121,6 +121,9 @@ to a staging or production VM.
 13. `security-scan-python` - Bandit SAST scanning (gates, see Stage 4)
 14. `security-scan-npm` - NPM audit (gates, see Stage 4)
 15. `build-frontend` - Build frontend static assets
+16. `check-shared-facts` - Shared facts agreement check
+17. `check-subject-agreement` - Subject agreement check
+18. `check-case-shell-agreement` - Case shell agreement check
 
 ### Release Workflow
 
@@ -151,7 +154,8 @@ to a staging or production VM.
 
 **Jobs**:
 1. `security-audit` - pip-audit vulnerability scan
-2. `notify` - Slack notification, on failure only (see Monitoring & Alerts)
+2. `egress` - Runs the stack with no route out and fails on any call out
+3. `notify` - Slack notification, on failure only (see Monitoring & Alerts)
 
 `security-audit` audits `requirements.lock`, not `requirements.txt`, so it sees
 the versions that actually install. Findings are reported, not fatal — but a
@@ -258,8 +262,7 @@ daemon, and MCP runner. Images are built locally on the runner
 happen only in release.yml and beta.yml.
 
 **Backend Image** (`infra/docker/Dockerfile.backend`):
-- Multi-stage build on `python:3.12-slim` (the version comes from
-  `.python-version` / the `PYTHON_VERSION` build arg)
+- Multi-stage build on `python:3.12-slim` pinned by digest (there is no `PYTHON_VERSION` build arg)
 - Entrypoint:
 ```dockerfile
 CMD ["python", "-m", "uvicorn", "services.api.main:app", "..."]
@@ -423,16 +426,16 @@ docker compose -f infra/docker/docker-compose.yml up -d
 **Docker Layer Caching**:
 ```yaml
 - name: Build and push
-  uses: docker/build-push-action@v7
+  uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
   with:
-    cache-from: type=gha
-    cache-to: type=gha,mode=max
+    cache-from: type=registry,ref=ghcr.io/vigil-soc/vigil-backend:buildcache
+    cache-to: type=registry,ref=ghcr.io/vigil-soc/vigil-backend:buildcache,mode=max
 ```
 
 **NPM Caching**:
 ```yaml
 - name: Setup Node.js
-  uses: actions/setup-node@v7
+  uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
   with:
     cache: 'npm'
     cache-dependency-path: clients/web/package-lock.json
@@ -463,7 +466,7 @@ notifications, because there are no deployments.
 **Slack Integration** (as used in `nightly.yml`):
 ```yaml
 - name: Notify Slack
-  uses: slackapi/slack-github-action@v4
+  uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4
   with:
     webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
     webhook-type: incoming-webhook

@@ -95,7 +95,7 @@ All seven Vigil images are published for both `linux/amd64` and
 
 If you mirror images into a private registry or run air-gapped, mirror all
 seven Vigil images, plus the third-party images the chart pulls by default:
-`postgres:16-alpine`, `redis:7-alpine`, and `maximhq/bifrost:v2.2.1` (all
+`postgres:19-alpine` (plus `postgres:16-alpine` as `postgresql.previousImage` for the in-chart major-version migration), `redis:7-alpine`, and `maximhq/bifrost:v2.2.1` (all
 three pinned by digest in `values.yaml`). The `helm test` pod runs from the
 backend image, which ships curl, so no separate curl image is needed. To
 upgrade without the agent Deployments, set `agentWorker.enabled=false`,

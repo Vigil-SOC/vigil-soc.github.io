@@ -42,7 +42,7 @@ curl -X POST "http://localhost:6987/api/cases/" \
 
 ## Example SLA Policies
 
-Vigil does not ship with pre-configured SLA policies. Create one default policy per priority; the values below are an example set you can start from:
+Vigil ships with pre-configured SLA policies: the baseline migration seeds one active default per priority, with the values below. Edit them or create your own through the API.
 
 | Priority | Response Time | Resolution Time | Coverage |
 |----------|---------------|-----------------|----------|

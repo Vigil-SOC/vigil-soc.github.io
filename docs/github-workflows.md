@@ -47,7 +47,7 @@ Note: `ci-cd.yml` does not run unit or integration test suites.
 
 ### 4. `nightly.yml` - Scheduled Security Audit
 - **Triggers**: Daily at 2 AM UTC, manual dispatch
-- **Purpose**: Run a pip-audit security audit and notify on failure
+- **Purpose**: Run a pip-audit security audit, run the latest beta with no route out and fail on any call out, and notify on failure
 - **Deployment**: None
 
 ### 5. `connectors-live.yml` - Live Connector Checks
@@ -92,12 +92,12 @@ Note: `ci-cd.yml` does not run unit or integration test suites.
 
 ### 13. `medic-pack-refresh.yml` - Medic Pack Refresh
 - **Triggers**: Daily at 6:17 AM UTC, manual dispatch
-- **Purpose**: When the bundled medic-core pack is within 75 days of expiring, open a PR refreshing its `pack.yaml` expiry
+- **Purpose**: Daily, run `medic-pack-release.yml`; a bundled pack within 75 days of expiry counts as at least a PATCH and opens or updates the rolling medic-core release PR
 - **Deployment**: None (opens a PR; it never pushes to `main`)
 
 ### 14. `medic-pack-release.yml` - Medic Pack Release
 - **Triggers**: Push to main changing files under services/medic/packs/medic-core/**, manual dispatch
-- **Purpose**: Build the pack, tag it `medic-core-v<version>`, publish a GitHub Release carrying the file and its SHA-256, and open a PR committing the file to the bundled pack directory
+- **Purpose**: Release medic-core through one rolling release PR; merging it is the release, after which this workflow tags it `medic-core-v<version>` and publishes a GitHub Release carrying the file and its SHA-256
 - **Deployment**: None (publishes a GitHub Release and opens a PR; it never pushes to `main`)
 
 ### 15. `backport.yml` - Backport Fixes to the Release Branch
@@ -139,9 +139,9 @@ Note: `ci-cd.yml` does not run unit or integration test suites.
 
 Most workflows need no configured secrets, and none use `SSH_PRIVATE_KEY`, VM host variables, or `SENTRY_DSN`. But `GITHUB_TOKEN` is not the only credential in play:
 
-- release-please.yml, connectors-live.yml, kev-refresh.yml, medic-pack-refresh.yml and medic-pack-release.yml mint a GitHub App token from vars.RELEASE_PLEASE_APP_ID and secrets.RELEASE_PLEASE_PRIVATE_KEY (the latter also to publish the connector matrix to this docs site). backport.yml and release-branch.yml also mint the App token.
+- release-please.yml, connectors-live.yml, kev-refresh.yml, medic-pack-refresh.yml, medic-pack-release.yml and release.yml use a GitHub App token from vars.RELEASE_PLEASE_APP_ID and secrets.RELEASE_PLEASE_PRIVATE_KEY (connectors-live also to publish the connector matrix to this docs site). backport.yml and release-branch.yml also mint the App token.
 - `connectors-live.yml` reads `LIVE_*` repository secrets for vendor-tier probes (e.g. `LIVE_SHODAN_API_KEY`, `LIVE_OKTA_API_TOKEN`).
-- `nightly.yml` and `connectors-live.yml` read `SLACK_WEBHOOK_URL` to notify on failure, when it is configured; `scale-weekly.yml` also reads `SLACK_WEBHOOK_URL` for its notification.
+- `nightly.yml`, `connectors-live.yml` and `run-endings-nightly.yml` read `SLACK_WEBHOOK_URL` to notify on failure, when it is configured; `scale-weekly.yml` also reads `SLACK_WEBHOOK_URL` for its notification.
 
 `GITHUB_TOKEN` itself is **automatically provided** by GitHub Actions.
 

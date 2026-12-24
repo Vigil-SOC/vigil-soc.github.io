@@ -219,9 +219,9 @@ If Redis is unreachable, the consumer falls back to an in-memory set
 (identical behaviour to the pre-Kafka poller). A warning is logged
 and the dedup set is lost on daemon restart.
 
-The same `RedisDedupSet` class also backs the REST poller
-(`services/daemon/poller.py`, with separate per-source namespaces), so
-poller restarts no longer re-process findings.
+The same `RedisDedupSet` class also backs the webhook path in
+`services/daemon/poller.py` (namespace `poller:webhook`), so webhook
+restarts no longer re-process findings.
 
 ---
 

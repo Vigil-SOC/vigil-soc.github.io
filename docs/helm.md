@@ -37,8 +37,7 @@ not do yet.
 
 ## Get the chart
 
-No packaged chart (Helm repository or OCI) is published; install from a
-checkout of the code repository. Check out the release tag you intend
+A packaged chart is published to `oci://ghcr.io/vigil-soc/charts/vigil` per release (and beta); you can also install from a checkout of the code repository. Check out the release tag you intend
 to install — `main` can be ahead of the latest release, and the chart's
 default image tag comes from the chart `appVersion`, so installing from
 `main` can mix unreleased templates with release images:

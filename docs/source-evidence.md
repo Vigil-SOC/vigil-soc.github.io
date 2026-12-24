@@ -88,8 +88,7 @@ The built-in tables recognize these v1 field names:
   `response_code`, `ttl`.
 
 These lists are renderer display conventions, not a validated canonical
-schema: validation requires only the minimal fields — `timestamp`,
-`source_ip`, and `destination_ip` for NetFlow, and `query` for DNS.
+schema: validation requires no per-record fields: records are kept as supplied, so a NetFlow or DNS record missing `timestamp`, `source_ip`, `destination_ip`, or `query` still validates.
 
 HTTP-session and generic-log records render as ordered, expandable key/value
 records so source fields remain visible without inventing a universal schema.

@@ -173,8 +173,8 @@ workflows service initialises. There is no reload endpoint.
 - Confidence-based automation
 - Approval workflow integration
 - Autonomous containment
-- Human oversight for all actions (the approval gate requires a human decision at every confidence)
-- Approved containment runs through act carriers declared in `core/integrations/bindings.yaml` (Cloudflare WAF, Gateway, and Access carry `block_ip`, `block_domain`, and `revoke_session`); the agent proposes acts and the approval gate requires a human decision.
+- Human oversight by default; a run no person started may carry out an act at once only where the autonomy ceiling lets it (confidence alone never releases an action)
+- Approved containment runs through act carriers declared in `core/integrations/bindings.yaml` (Cloudflare WAF, Gateway, and Access carry `block_ip`, `block_domain`, and `revoke_session`; agentgateway carries `block_agent`, `slow_agent`, and `block_tool`; Entra carries `revoke_grant`); the agent proposes acts and a person decides unless the autonomy ceiling lets an unattended run carry the act out at once.
 
 ## Approval Workflow Integration
 
@@ -182,8 +182,7 @@ Agents granted `create_approval_action` can submit actions to the approval queue
 defined in `core/response/config.py` (`review_threshold` 0.85,
 `monitor_threshold` 0.70) and are rendered into
 agent prompts as routing guidance. They do not release an action: the
-approval gate (`approval_requirement` in `core/response/config.py`) requires
-a human decision for every approval row, whatever its confidence.
+approval gate requires a human decision for every approval row whatever its confidence, except that a run no person started may carry out a carried act at once where the autonomy ceiling lets that run take it.
 
 | Confidence | Behavior |
 |------------|----------|
@@ -193,7 +192,7 @@ a human decision for every approval row, whatever its confidence.
 ## Tools Granted by Agent
 
 Each agent's tools are the `needs:` list in its manifest under
-`core/agents/manifests/`. The lists mix backend tools (the 42 in
+`core/agents/manifests/`. The lists mix backend tools (the 44 in
 `ALL_TOOLS`) with capability tools granted by manifest `needs:` (for
 example `topology_legend`, `sandbox_hash_lookup`, `indicator_lookup`,
 `emulation`), which resolve to vendor tools through
@@ -209,7 +208,7 @@ example `topology_legend`, `sandbox_hash_lookup`, `indicator_lookup`,
 | Reporter | `list_cases`, `list_findings`, `search_findings`, `recall_entity`, `read_skill`, `list_learning_episodes`, `export_learning_episodes`, `shell` |
 | MITRE Analyst | `list_findings`, `search_findings`, `get_finding`, `list_cases`, `update_case`, `get_technique_rollup`, `analyze_coverage`, `identify_gaps`, `search_detections`, `check_detection_candidate`, `save_detection_rule`, `detection_rule_exception`, `reconstruct_run`, `emulation`, `emulate_next`, `telemetry_search`, `github_create_branch`, `github_create_or_update_file`, `github_create_pull_request`, `intel_entities`, `intel_relationships`, `recall_entity`, `read_skill`, `shell` |
 | Forensics | `get_finding`, `recall_entity`, `read_skill`, `shell` |
-| Threat Intel | `get_finding`, `list_findings`, `search_findings`, `indicator_lookup`, `check_hunt_coverage`, `propose_feed_hunts`, `recall_entity`, `read_skill`, `shell` |
+| Threat Intel | `get_finding`, `list_findings`, `search_findings`, `indicator_lookup`, `check_hunt_coverage`, `propose_feed_hunts`, `list_rss_entries`, `recall_entity`, `read_skill`, `shell` |
 | Compliance | `list_findings`, `search_findings`, `get_finding`, `list_cases`, `list_completed_hunts`, `recall_entity`, `read_skill`, `shell` |
 | Malware Analyst | `get_finding`, `shell`, `sandbox_hash_lookup`, `sandbox_report`, `recall_entity`, `read_skill` |
 | Network Analyst | `list_findings`, `search_findings`, `get_finding`, `indicator_lookup`, `topology_graph`, `topology_focus`, `recall_entity`, `read_skill`, `shell` |

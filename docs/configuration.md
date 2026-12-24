@@ -49,8 +49,8 @@ chmod 600 .env
 ### What does NOT go in `.env`
 
 - `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` — Settings → AI models (Ollama is configured by URL, not by an API key)
-- `SPLUNK_PASSWORD`, `FALCON_CLIENT_SECRET`, `VIRUSTOTAL_API_KEY`, etc. — Settings → Integrations (`CROWDSTRIKE_CLIENT_SECRET` is the env-file name; the Settings UI stores the CrowdStrike client secret as `FALCON_CLIENT_SECRET`)
-- Any password, token, or private key
+- `FALCON_CLIENT_SECRET`, `VIRUSTOTAL_API_KEY`, etc.: Settings → Integrations (`CROWDSTRIKE_CLIENT_SECRET` is the env-file name; the Settings UI stores the CrowdStrike client secret as `FALCON_CLIENT_SECRET`). Bundled-service passwords are the exception: `SPLUNK_PASSWORD` and `PGADMIN_PASSWORD` live in `.env`, are filled by `./start.sh` when empty, and the bundled Splunk/pgAdmin will not start without one.
+- Any other password, token, or private key (bundled-service passwords such as `PGADMIN_PASSWORD` and `SPLUNK_PASSWORD` are the `.env` exception above)
 
 A stale placeholder in a higher-priority source (such as the process
 environment) can shadow the real value in a lower-priority one; once a value

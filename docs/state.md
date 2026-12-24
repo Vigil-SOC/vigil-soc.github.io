@@ -139,7 +139,7 @@ The core volumes are:
   config store and `logs.db` at `/app/data`.
 - `prometheus_data` — Prometheus data.
 
-The compose file declares 24 named volumes in total; the others include
+The compose file declares 25 named volumes in total; the others include
 `vigil_home`, `vigil_investigations`, `detection_rules`, `medic_data`,
 `grafana_data`, `elastic_data`, `kafka_data`, `backup_repo` and
 `upgrade_state`.

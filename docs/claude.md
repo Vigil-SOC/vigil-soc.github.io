@@ -303,11 +303,7 @@ All LLM calls — including Anthropic — go through the **Bifrost** gateway
 (`BIFROST_URL`, code default `http://localhost:8080`), which layers on caching,
 centralized cost tracking, and budget enforcement.
 
-- **Never instantiate `Anthropic()` directly.** Import
-  `create_anthropic_client` / `create_async_anthropic_client` from
-  `core/llm/providers/clients.py` — the single source of truth for client
-  construction. The one exception is key-validation endpoints that must hit the
-  real upstream to verify a user-supplied credential.
+- **Never instantiate `Anthropic()` directly.** Do not construct provider clients directly: Anthropic-shaped messages are translated to OpenAI shape and dispatched through Bifrost `/v1` by `LLMRouter._dispatch_bifrost_openai` in `core/llm/router/router.py`.
 - Dispatch and retry live under `core/llm/router/` and
   `core/llm/gateway_retry.py`; `BudgetExceeded` is defined in
   `core/llm/cost/budget.py`.
@@ -327,7 +323,7 @@ Agents access external tools through the MCP protocol. Tool definitions live in 
 
 ### Database
 
-- PostgreSQL 16 via SQLAlchemy ORM — models in the `core/storage/models/`
+- PostgreSQL 19 via SQLAlchemy ORM — models in the `core/storage/models/`
   package, sessions via `get_db_manager()` / `get_db_session()` / `get_session()`
   in `core/storage/connection.py`
 - Schema is applied by the upgrade one-shot, not by mounting
@@ -480,9 +476,9 @@ GitHub Actions workflows in `.github/workflows/`:
 |----------|---------|------|
 | `ci-cd.yml` | Push/PR to main, `release/**` | Lint, Security Scan, and Docker Build, plus setup-path, typecheck, Helm schema, and generated-types checks. There is no unit-test or integration-test job in `ci-cd.yml`. |
 | `release-please.yml` | Push to `main` and `release/**`, manual | Maintains a standing release PR with bumped `VERSION` / `Chart.yaml` (`appVersion` + `version`, lockstep) / `clients/web/package.json` / `clients/web/package-lock.json` + `CHANGELOG.md`. Minors and majors are cut by hand from `main` by merging its release PR (manual dispatch offers minor/major only); fix releases come from the single `release/X.Y.x` branch, whose pushes force a patch bump. On merge, push `vX.Y.Z` tag and create the GitHub Release. See `RELEASING.md`. |
-| `release.yml` | Version tags (`v*.*.*`) | Build & push `vigil-backend` + `vigil-daemon` images to GHCR → Trivy scan → smoke-test that they start → annotate the GitHub Release with image digests. **Publishes images only — it does not deploy.** Does **not** create the GitHub Release object either (release-please owns that). |
+| `release.yml` | Version tags (`v*.*.*`) | Build & push seven images to GHCR via `build-images.yml`, publish the Helm chart and release list, sign them, smoke-test that they start, and annotate the GitHub Release with image digests. **Publishes images only — it does not deploy.** Does **not** create the GitHub Release object either (release-please owns that). |
 | `helm-chart.yml` | Push/PR touching `infra/helm/**`, `infra/database/init/**`, or the workflow file itself (branches main, `release/**`) | Verify Bifrost config matches Compose's → `helm lint`/`template` across default, dev, and Bitnami-subchart values → kubeconform → `ct lint` |
-| `nightly.yml` | Daily 2 AM UTC | Comprehensive security & performance audits |
+| `nightly.yml` | Daily 2 AM UTC | pip-audit security audit, no-egress beta check, and failure notification |
 
 The table above lists the principal workflows; `.github/workflows/`
 holds 26 workflow files at 1.4.1, also including `backport.yml`,

@@ -97,7 +97,7 @@ the repo also ships an Electron desktop shell (`clients/desktop`).
 - Port: 6987
 
 ### Database
-- PostgreSQL 16
+- PostgreSQL 19
 - Findings, cases, embeddings
 - Port: 5432
 
@@ -126,6 +126,7 @@ Access to the detection rule database:
 - `save_detection_rule` - Save a detection rule
 - `detection_rule_exception` - Manage per-copy rule exceptions
 - `reconstruct_run` - Reconstruct a run
+- `emulate_next` - Emulate the next unproven technique
 
 ### 2. Finding & Case Tools
 SOC investigation workflow:
@@ -161,10 +162,12 @@ Autonomous response workflow:
 
 ### 5. Threat Intel Tools
 - `lookup_indicators` - Look up observables in the threat-indicator database
+- `list_rss_entries` - Read subscribed RSS feeds' cached entries
 - `propose_feed_hunts` - Propose hunts for recently fed, unhunted indicators
 
 ### 6. Memory Tools
 - `recall_entity` - Recall what past investigations saw and concluded about an entity
+- `read_entity_facts` - Read held entity facts
 - `check_hunt_coverage` - Check whether a hunt already covers a report or entity
 
 ### 7. Skill Tools
@@ -224,7 +227,7 @@ server at the **host root** (discovery at
 `VIGIL_CONTEXT_PATH`), with a console consent page, and accepts the
 resulting OAuth bearer tokens alongside `vgl_api_` tokens. OAuth
 has its own switch (`vigil_mcp_oauth_enabled`,
-`core/config.py:248`; `core/auth/oauth_server.py`,
+`core/config.py:252`; `core/auth/oauth_server.py`,
 `core/integrations/mcp/surface.py`). See
 [MCP OAuth](/docs/mcp-oauth/).
 
@@ -257,7 +260,7 @@ matchers means the trigger is off.
 
 Triage enriches a finding's user/host entities before reasoning:
 one projection per source in `core/integrations/entity_facts.py`
-(Entra and Okta for users, Falcon and NetBox for hosts and addresses)
+(Entra and Okta for users, Falcon and NetBox for hosts, Elastic and Microsoft Defender for which host held an address at a time, and Security Hub failing controls per resource)
 fetches identity and EDR facts, held 24 hours by default so repeat findings reuse them.
 At run start the agent layer reads them via `read_entity_facts`
 (`core/agents/tool_registry.py`); the same held rows are exposed
@@ -409,7 +412,7 @@ docker logs -f <backend-container>  # Backend API logs
 - Gated write/dangerous operations exist (e.g. Cloudflare enforcement,
   detection-rule writes, case mutation, a `shell` grant); they are not
   ungated — response actions require approval
-- Approval required for response actions
+- Approval required for response actions, except an unattended run's carried act under the autonomy ceiling
 - Rate limiting on API endpoints
 - Authentication required (configurable)
 
