@@ -69,7 +69,7 @@ releases").
 ### A minor release, by hand
 
 `main` always has one open release PR, titled for the next minor
-(`chore(main): release 1.4.0` at the current 1.3.0). It collects the changelog as PRs
+(`chore(main): release 1.5.0` at the current 1.4.0). It collects the changelog as PRs
 merge and stays open until a maintainer decides it is time. The PR
 bumps every file listed under "What Gets Versioned" above and
 updates `CHANGELOG.md`. Because the config sets
@@ -77,11 +77,11 @@ updates `CHANGELOG.md`. Because the config sets
 Changed" list of PR titles and authors, with no per-type sections
 and no "Other" section.
 
-To release, merge the release PR. That tags `v1.4.0`, which:
+To release, merge the release PR. That tags `v1.5.0`, which:
 
 1. runs `release.yml` to build and publish the images, and
 2. runs `.github/workflows/release-branch.yml`, which creates
-   `release/1.4.x` at the tag's commit and deletes every other
+   `release/1.5.x` at the tag's commit and deletes every other
    `release/*` branch.
 
 There is exactly one release branch at a time, so the previous line
@@ -156,8 +156,8 @@ by hand or leave it on `main`.
 - adds a line starting with a conflict marker (an unresolved
   backport copy).
 
-Release PRs go through the same check; they only touch the
-manifest and changelog.
+Release PRs go through the same check; they touch the
+manifest, changelog, `VERSION`, and the versioned files listed above.
 
 ### Daily beta images
 

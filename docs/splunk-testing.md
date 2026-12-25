@@ -273,7 +273,7 @@ Each generated event has a consistent structure:
   "action": "failure",
   "rule_name": "Multiple Failed Logon Attempts",
   "rule_title": "Brute Force Attack Detected",
-  "rule_description": "Multiple failed logon attempts detected",
+  "rule_description": "Multiple failed logon attempts detected from 185.220.101.45",
   "category": "Authentication",
   "subcategory": "Brute Force",
   "mitre_tactic": "Credential Access",
@@ -311,7 +311,7 @@ The test data covers these MITRE ATT&CK tactics:
 3. **Clean Up Test Data**: Remove test cases after testing
    ```bash
    # Delete test cases via API or UI
-   curl -X DELETE http://localhost:6987/api/cases/<case_id>
+   curl -X DELETE -H "Authorization: Bearer <token>" http://localhost:6987/api/cases/<case_id>
    ```
 
 4. **Reuse Generated Data**: Reuse an existing generated JSON file instead of regenerating, and test with smaller datasets first.

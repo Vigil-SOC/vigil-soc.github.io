@@ -27,7 +27,7 @@ Configure in **Settings → Integrations → OpenSearch**:
 | Field | Notes |
 |---|---|
 | OpenSearch URL | Required. The OpenSearch REST endpoint. Security Analytics findings are read from the findings indices on this cluster. |
-| Username / Password | Basic auth; the security plugin authenticates with basic auth. Use a user holding a read role on the findings indices. |
+| Username / Password | Basic auth mode (the default); the security plugin authenticates with basic auth. Use a user holding a read role on the findings indices. In the IAM Role and IAM Roles Anywhere auth modes requests are instead SigV4-signed for a managed Amazon OpenSearch Service domain, and no basic login is sent. |
 | OpenSearch Dashboards URL | Optional. Used only to include the Dashboards version in the connection test. |
 | Findings Index Pattern | Default `.opensearch-sap-*-findings-*`. The index pattern the Security Analytics findings are read from. |
 | Verify SSL Certificate | Whether to verify the server certificate. Default on (unset verifies). |
@@ -42,9 +42,6 @@ The MCP server stays dormant until the OpenSearch URL resolves.
 
 ## Wazuh indexer
 
-This integration does **not** ingest Wazuh alerts: its ingestion is
-Security-Analytics-findings-shaped only. Wazuh alerts are ingested as
-findings by pointing the Elastic Security integration at the Wazuh
-indexer. The Wazuh manager itself is covered by the separate
+This integration also ingests Wazuh alerts and findings when its index pattern points at a Wazuh indexer (`wazuh-alerts-4.x-*` for 4.x, `wazuh-findings-v5-*` for 5.x): those documents are recognised by shape, as through the Elastic Security integration. The Wazuh manager itself is covered by the separate
 [Wazuh](/docs/integrations/wazuh/) integration.
 {% endraw %}

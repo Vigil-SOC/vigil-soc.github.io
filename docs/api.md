@@ -118,7 +118,7 @@ the [MCP OAuth](/docs/mcp-oauth/) page.
 
 ### Which tools are frozen
 
-The server serves 94 tools. Of those, **26 are frozen**: the name
+The server serves 100 tools. Of those, **26 are frozen**: the name
 and input schema of every tool in `FROZEN_TOOLS`
 (`tools/mcp/vigil.py`), as held by
 `tools/mcp/frozen_tools.snapshot.json`. A tool is frozen when the
@@ -327,7 +327,7 @@ Adding a finding to an existing case is a separate tool, not part of
 
 ### `create_approval_action`
 
-`action_type`, `title`, `description`, `target`, and `reason` are all required; only `evidence` is optional. `action_type` is one of `isolate_host`, `block_ip`, `block_domain`, `quarantine_file`, `disable_user`, `revoke_session`, `block_agent`, or `custom`. For `block_agent` the target is the declared agent key, `agent:<name>`, with no `*`.
+`action_type`, `title`, `description`, `target`, and `reason` are all required; `evidence`, `until`, and `fix` are optional. `action_type` is one of `isolate_host`, `block_ip`, `block_domain`, `quarantine_file`, `disable_user`, `revoke_session`, `block_agent`, `slow_agent`, `block_tool`, `revoke_grant`, `open_fix`, or `custom`. For `block_agent` the target is the declared agent key, `agent:<name>`, with no `*`.
 
 The action is created with `human_only=True`. A run no person started proposes each act once, and the act is carried out at once when the autonomy ceiling lets that run take it; otherwise the row waits in the queue for a person.
 
@@ -351,8 +351,7 @@ The action is created with `human_only=True`. A run no person started proposes e
 }
 ```
 
-`status` is one of `pending`, `approved`, `rejected`, `executed`, or
-`failed`.
+`status` is one of `pending`, `approved`, `rejected`, `executed`, `failed`, `accepted`, or `not_taken`.
 
 ### `get_approval_action`, `approve_action`, `reject_action`
 

@@ -31,7 +31,7 @@ thing that changes Vigil's database schema.
   `infra/helm/vigil/templates/upgrade.yaml` — a pre-upgrade check and
   apply, and a post-install Job that takes an empty database to head.
   There is no chart bundle copy of the init files, no `dbInit.sqlFiles`
-  value, and no `db-init` Job. `infra/helm/vigil/files/` holds only the
+  value, and no `db-init` Job. `infra/helm/vigil/files/` holds the
   Bifrost config and the Helm upgrade helper.
 
 ## What the init files are still for

@@ -15,7 +15,7 @@ or file location so it can be audited mechanically.
 
 | Switch | Env Variable | Default | Production Value | Notes |
 |--------|-------------|-------------|------------------|-------|
-| Dev Mode | `DEV_MODE` | `false` | `false` | Opens specific auth gates (see below). Never enable in prod; production refuses to start with it on. |
+| Dev Mode | `DEV_MODE` | `false` | `false` | Opens specific auth gates (see below). Never enable in prod; with `ENVIRONMENT=production` the backend refuses to start with it on. |
 | JWT Secret | `JWT_SECRET_KEY` | (empty) | 64+ char random string (recommended) | Required when `DEV_MODE=false`. `python -c "import secrets; print(secrets.token_urlsafe(64))"` |
 | CSRF Enforcement | `VIGIL_CSRF_REPORT_ONLY` | `false` | `false` | Must be `false` to reject forged requests. |
 | Access Token TTL | (fixed in code) | `30` min | `30` min | Fixed constant; the retired `JWT_ACCESS_EXPIRATION_MINUTES` setting is ignored. |
@@ -25,7 +25,7 @@ or file location so it can be audited mechanically.
 | PostgreSQL Passwords | `POSTGRES_PASSWORD`, `POSTGRES_APP_PASSWORD`, `POSTGRES_AGENT_PASSWORD` | Compose change-me placeholders | Strong random, all three different | Owner, app role, and agent role passwords respectively. Fail-closed: when `DEV_MODE=false` the backend refuses a shipped/published default password and refuses a missing password at startup. |
 | LLM Budget Unlimited | `LLM_BUDGET_UNLIMITED` | `false` | `false` | Keep cost guardrails active. |
 
-`JWT_SECRET_KEY` is the root secret for the auth key ring: per-purpose keys are stored wrapped (Fernet) under a key HKDF-derived from it. It must be set when `DEV_MODE=false`; only in `DEV_MODE` does the backend fall back to a predictable dev value and log a warning. For local installs, `setup_dev.sh` and `start.sh` mint one on first run and keep it at `~/.vigil/jwt_secret`.
+`JWT_SECRET_KEY` is the root secret for the auth key ring: per-purpose keys are stored wrapped (Fernet) under a key HKDF-derived from it. It must be set when `DEV_MODE=false`; only in `DEV_MODE` does the backend generate a random one into the secret store and log a warning. For local installs, `setup_dev.sh` and `start.sh` mint one on first run and keep it at `~/.vigil/jwt_secret`.
 
 `DEV_MODE` does not bypass all authentication. It opens only the gates listed
 in `DEV_MODE_OPEN_GATES`: session auth (every request runs as a mock admin)

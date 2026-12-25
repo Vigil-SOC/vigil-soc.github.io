@@ -106,6 +106,9 @@ its client ID metadata document, and Vigil accepts only three kinds:
   the Vigil MCP server panel. It starts empty, and no vendor's
   callback is built in. Each entry must be an absolute `https` URI
   with no fragment, and the list holds up to 50.
+- **Any https URI a trusted document client lists**: a client ID
+  metadata document client named on `mcp.oauth_client_id_allowlist`
+  may use any https redirect URI its document lists.
 
 A URI with a fragment is refused even on loopback. Vigil refuses any
 other registration with `invalid_client_metadata`. The refusal goes

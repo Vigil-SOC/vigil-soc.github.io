@@ -91,10 +91,14 @@ Use when:
 - `disable_user` - Disable compromised account
 - `revoke_session` - End an account's sessions
 - `block_agent` - Deny a declared agent at agentgateway
+- `slow_agent` - Slow a declared agent at agentgateway
+- `block_tool` - Deny one MCP tool or server
+- `revoke_grant` - Remove one grant an application identity holds
 - `execute_spl_query` - Run Splunk query
 - `workflow_phase` - Workflow phase with approval required
 - `promote_rule` - Promote a rule from shadow to live
 - `deploy_rule` - Open a live rule's deploy PR
+- `open_fix` - Open a cloud fix PR or ticket
 - `waf_block` - Cloudflare WAF IP Access Rule
 - `gateway_block` - Cloudflare Zero Trust Gateway DNS/HTTP rule
 - `access_revoke` - Cloudflare Zero Trust Access session revoke

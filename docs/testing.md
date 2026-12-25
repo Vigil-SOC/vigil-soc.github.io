@@ -5,7 +5,7 @@ permalink: /docs/testing/
 ---
 
 {% raw %}
-Guide to the test suites that exist in the Vigil repository at 1.3.0.
+Guide to the test suites that exist in the Vigil repository at 1.4.0.
 
 ## Table of Contents
 
@@ -50,7 +50,7 @@ no targets, not a pull-request gate.
 **Backend**: pytest, configured by `tests/pytest.ini`, with the shared
 fixtures in `tests/conftest.py`.
 **Frontend**: `clients/web` has no test framework, no test scripts and no
-test files at 1.3.0: its `package.json` scripts are only `dev`, `build`,
+test files at 1.4.0: its `package.json` scripts are only `dev`, `build`,
 `lint`, `preview` and `generate:api`.
 
 ---
@@ -290,8 +290,8 @@ lifespan does run and populates `app.state`; overrides still win.
 
 ### Overriding elsewhere
 
-Outside a request there is no `Depends`, so pass the instance in — using the
-constructors as they actually are at 1.3.0:
+Outside a request there is no `Depends`, so pass the instance in, using the
+constructors as they actually are at 1.4.0:
 
 ```python
 # core/workflows/workflows_service.py: __init__(workflows_dir=None,
@@ -472,18 +472,21 @@ def test_complex_logic():
 
 ## CI/CD Integration
 
-Test execution in GitHub Actions at 1.3.0 is split by suite, not run as a
+Test execution in GitHub Actions at 1.4.0 is split by suite, not run as a
 single unit-plus-integration job:
 
-- `.github/workflows/ci-cd.yml` runs lint, generated-types, Docker,
-  agent-image, setup-matrix and Helm checks — it contains no pytest test job.
+- `.github/workflows/ci-cd.yml` runs lint (including the zizmor
+  workflow-security gate), generated-types, shared-facts, Docker,
+  agent-image, setup-matrix, agreement, security-scan, frontend and Helm
+  checks; it contains no pytest test job.
 - `.github/workflows/connectors-live.yml` runs the live connector suite,
   e.g. `pytest tests/live/test_search_backends.py --no-cov`,
   `pytest tests/live/test_local.py --no-cov` and
   `pytest tests/live/test_free_tier.py --no-cov`.
 - `.github/workflows/medic-nightly.yml` runs three Medic Compose test files nightly, and `.github/workflows/medic.yml` runs `test_compose_live.py` on manual dispatch only.
-- `.github/workflows/nightly.yml` is a security audit only (`pip-audit`)
-  plus a Slack notification; it runs no test suite and no performance tests.
+- `.github/workflows/nightly.yml` runs a security audit (`pip-audit`),
+  a no-route-out egress check of the latest beta, and a Slack
+  notification; it runs no pytest test suite and no performance tests.
 - `.github/workflows/scale-weekly.yml` runs the scale suite
   (`tests/scale/`) weekly, on Mondays at 08:00 UTC.
 - `.github/workflows/erasure-nightly.yml` runs the parallel-erasure check

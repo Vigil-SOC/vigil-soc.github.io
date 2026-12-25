@@ -16,7 +16,7 @@ The SLA Policy Management API provides comprehensive CRUD operations for managin
 > examples below redirects to it; scripted callers should standardise on
 > one spelling (the trailing-slash form) to avoid the redirect.
 
-> Note: Policy IDs, names, and times shown in the examples on this page (for example `sla-critical-default` with 1h response / 4h resolution) are illustrative examples only. No default policies are seeded or shipped pre-configured; policies are created through this API.
+> Note: Policy IDs, names, and times shown in the examples on this page (for example `sla-critical-default` with 1h response / 4h resolution) are illustrative examples only. Four default policies are seeded by the baseline migration (`sla-critical-default`, `sla-high-default`, `sla-medium-default`, `sla-low-default`); further policies are created through this API.
 
 ## Authentication
 
