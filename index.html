@@ -168,7 +168,7 @@
     <div class="vh-grid">
       <article class="vh-uc" data-group="detect">
         <h3>Agentic attacks</h3>
-        <p>The FBI warns that threat actors use ARTEX, an agentic framework, to reach privileged access in under three hours. Hunt for such harnesses with detection rules and LogLM (optional).</p>
+        <p>Find an agentic intrusion in the hours you have, not the days a manual hunt takes. The FBI warns that threat actors use ARTEX, an agentic framework, to reach privileged access in under three hours. Hunt for such harnesses with detection rules and LogLM (optional).</p>
         <div class="vh-try"><span>Hunt hypothesis</span><code>An agentic harness such as ARTEX is active in our environment</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Detect</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
@@ -176,26 +176,41 @@
             <div><dt>Runs on</dt><dd>threat-hunt workflow, seeded from your TIP's advisories</dd></div>
             <div><dt>Detections</dt><dd>Rules for agentic attack behavior, proven on your SIEM's own events</dd></div>
             <div><dt>Optional</dt><dd>LogLM (optional) for compound behavioral detection</dd></div>
-            <div><dt>You get</dt><dd>A verdict per host and account</dd></div>
+            <div><dt>You get</dt><dd>A verdict per host and account, with the evidence cited</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="vh-uc" data-group="operate">
+        <h3>Earned autonomy</h3>
+        <p>Gain the speed to keep pace with agentic attack frameworks such as ARTEX, and keep control and security while you do. A person approves each act at the start. Vigil keeps each workflow's record of agreement with your analysts, shows where an agent and a person disagreed, and tells the SOC lead when it lowers a workflow. You raise autonomy on that evidence, up to a ceiling you set.</p>
+        <div class="vh-try"><span>Set in the console</span><code>Settings: Limits &amp; autonomy</code></div>
+        <details class="vh-more">
+          <summary><span class="vh-uc-group">Operate</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
+          <dl>
+            <div><dt>Runs on</dt><dd>The ledger of closes, reversals and approvals at your site</dd></div>
+            <div><dt>Models</dt><dd>Compare models on your own cases and use the best one for each job</dd></div>
+            <div><dt>Guardrail</dt><dd>You set the ceiling for each workflow</dd></div>
+            <div><dt>You get</dt><dd>A record that justifies each step toward autonomy</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="investigate">
         <h3>Alert triage</h3>
-        <p>Each new finding gets a verdict, a confidence score and context on its users and hosts before an analyst opens the queue.</p>
+        <p>Give analysts their hours back and keep sight of what AI dismissed. Each new finding gets a verdict, a confidence score and context before an analyst opens the queue. A person's correction counts the next time that kind of alert arrives, and Vigil holds back a sample of its own dismissals for a person to check.</p>
         <div class="vh-try"><span>Start the daemon</span><code>./start.sh -d</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Investigate</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Runs on</dt><dd>Triage agent and the SOC daemon</dd></div>
             <div><dt>Skills</dt><dd>phishing-triage, beaconing-review, rdp-lateral-movement, attack-mapping</dd></div>
+            <div><dt>Storms</dt><dd>One detection that fires across many hosts becomes one case</dd></div>
             <div><dt>You get</dt><dd>A queue ranked by severity and confidence</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="detect">
         <h3>OT and critical infrastructure</h3>
-        <p>Protect water, power and transportation networks with no new hardware. LogLM (optional) understands OT telemetry and flags concerning sequences; Vigil hunts, investigates and reports on them.</p>
+        <p>Gain AI-assisted defense for the plant with no new hardware and no change to operations. Protect water, power and transportation networks. LogLM (optional) understands OT telemetry and flags concerning sequences; Vigil hunts, investigates and reports on them. Operators see their zones by Purdue level on one map.</p>
         <div class="vh-try"><span>Hunt hypothesis</span><code>A PLC is receiving writes outside its maintenance window</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Detect</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
@@ -203,106 +218,89 @@
             <div><dt>Covers</dt><dd>Water plants, power grids, substations and transportation</dd></div>
             <div><dt>Detections</dt><dd>LogLM (optional) across OT protocols, beside the rules you run</dd></div>
             <div><dt>Proof</dt><dd>Validated on water-plant traffic at the TAC, the NSA-established OT cyber center</dd></div>
-            <div><dt>In build</dt><dd>OT baselines, prebuilt agents and standard views</dd></div>
+            <div><dt>Site profile</dt><dd>Declare the site as OT and Vigil starts with values that fit it</dd></div>
+            <div><dt>Map</dt><dd>Zones by Purdue level, the traffic between them and what is open in each</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="investigate">
-        <h3>Incident investigation</h3>
-        <p>From one alert to a disposition: triage, investigation, a containment plan and a report. Root cause analysis traces a compromise to its origin.</p>
+        <h3>Investigation and forensics</h3>
+        <p>Reach conclusions you can defend to an auditor or a board. From one alert to a disposition: triage, investigation, a containment plan and a report for the technical team, executives or the board. Each conclusion cites its evidence and declares its gaps, and evidence is preserved with chain of custody.</p>
         <div class="vh-try"><span>Say in chat</span><code>Run incident response on finding f-20260215-abc123</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Investigate</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
-            <div><dt>Runs on</dt><dd>incident-response, full-investigation and root-cause-analysis workflows</dd></div>
-            <div><dt>Agents</dt><dd>Investigator, Correlator, MITRE Analyst, Reporter</dd></div>
-            <div><dt>You get</dt><dd>A cited conclusion, a timeline and declared gaps</dd></div>
+            <div><dt>Runs on</dt><dd>incident-response, full-investigation, root-cause-analysis and forensic-analysis workflows</dd></div>
+            <div><dt>Agents</dt><dd>Investigator, Correlator, MITRE Analyst, Forensics, Malware Analyst, Reporter, Compliance</dd></div>
+            <div><dt>Root cause</dt><dd>Root cause analysis traces a compromise to its origin</dd></div>
+            <div><dt>Works in</dt><dd>Slack, Teams and Jira carry the case both ways; ask Vigil in the case's Slack thread</dd></div>
+            <div><dt>You get</dt><dd>A cited conclusion, a timeline, declared gaps and audit-ready documentation</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="hunt">
         <h3>Threat hunting</h3>
-        <p>Start from a hypothesis or an IOC. A lead agent dispatches workers, follows the evidence and records verdicts the next hunt recalls.</p>
+        <p>Hunt more than your team has hours for, and keep what each hunt learned at your site. Start from a hypothesis, an IOC or a new report in your threat intelligence platform. A lead agent dispatches workers, follows the evidence and records verdicts the next hunt recalls. Hunts search logs where they sit, and you read each hunt as a graph of its beliefs, evidence and moves.</p>
         <div class="vh-try"><span>Say in chat</span><code>Proactive hunt: look for lateral movement via RDP</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Hunt</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Runs on</dt><dd>threat-hunt workflow</dd></div>
             <div><dt>Agents</dt><dd>Threat Hunter leading Network Analyst, Malware Analyst and Threat Intel</dd></div>
+            <div><dt>Searches</dt><dd>Your SIEM, or Splunk federated search, Trino and Cribl Search</dd></div>
+            <div><dt>Intelligence</dt><dd>OpenCTI, MISP and AlienVault OTX; what a case confirms returns to OpenCTI as a sighting or a report, less the values you mark as not to share</dd></div>
             <div><dt>You get</dt><dd>A verdict per hypothesis, kept in memory</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="operate">
         <h3>Air-gapped operations</h3>
-        <p>Run the SOC with no route out: a local model, LogLM (optional) on your own hardware, and Medic watching the install's health.</p>
+        <p>Use AI for defense while your data stays inside the enclave. Run the SOC with no route out: a local model, LogLM (optional) on your own hardware, and Medic watching the install's health.</p>
         <div class="vh-try"><span>Serve a local model</span><code>scripts/local_model.sh</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Operate</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Runs on</dt><dd>Docker Compose or Kubernetes on your hardware, with no cloud dependency</dd></div>
             <div><dt>Trust</dt><dd>An internal certificate authority for the console</dd></div>
+            <div><dt>Site profile</dt><dd>Declare a site with no route out and Vigil starts with values that fit it</dd></div>
             <div><dt>In build</dt><dd>Offline release bundles, GitOps for declared state, one-way roll-up to a central SOC</dd></div>
             <div><dt>You get</dt><dd>A SOC that works where nothing leaves the enclave</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="hunt">
-        <h3>Threat intelligence to hunts</h3>
-        <p>New reports in your threat intelligence platform become hunt hypotheses for review, so a team can search its estate for an advisory the day it lands.</p>
-        <div class="vh-try"><span>Connect in Settings</span><code>Integrations: OpenCTI, MISP or AlienVault OTX</code></div>
+        <h3>Insider threat and deception</h3>
+        <p>Resolve sensitive cases without exposing the person or alerting an attacker. Hunt an account, not a person: benign explanations weighed first, cases restricted to named readers, identities shown as stable pseudonyms to roles you have not cleared. A decoy read starts a quiet hunt, and Vigil proposes the least visible response that protects the path.</p>
+        <div class="vh-try"><span>Hunt subject</span><code>user:&lt;name&gt;</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Hunt</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
-            <div><dt>Runs on</dt><dd>Threat Intel agent feeding the threat-hunt workflow</dd></div>
-            <div><dt>Connects to</dt><dd>OpenCTI, MISP and AlienVault OTX; VirusTotal and Shodan for enrichment</dd></div>
-            <div><dt>You get</dt><dd>Hypotheses with source and confidence</dd></div>
-          </dl>
-        </details>
-      </article>
-      <article class="vh-uc" data-group="investigate">
-        <h3>Forensics and reporting</h3>
-        <p>Preserve evidence with chain of custody, then report to the reader who needs it: the technical team, executives or the board.</p>
-        <div class="vh-try"><span>Say in chat</span><code>Post-incident forensics for case CASE-20260215-breach</code></div>
-        <details class="vh-more">
-          <summary><span class="vh-uc-group">Investigate</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
-          <dl>
-            <div><dt>Runs on</dt><dd>forensic-analysis workflow</dd></div>
-            <div><dt>Agents</dt><dd>Forensics, Malware Analyst, Reporter, Compliance</dd></div>
-            <div><dt>You get</dt><dd>Audit-ready documentation and an audit trail by principal</dd></div>
+            <div><dt>Runs on</dt><dd>threat-hunt workflow with the insider-threat skill</dd></div>
+            <div><dt>Connects to</dt><dd>Okta or Entra ID; the decoy or canary tool you run</dd></div>
+            <div><dt>Privacy</dt><dd>Stable pseudonyms for roles you have not cleared</dd></div>
+            <div><dt>You get</dt><dd>A conclusion on what the account did, and what each decoy yielded</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="hunt">
         <h3>AI agent defense</h3>
-        <p>See which AI agents act in your estate, which tools and MCP servers they call and as whom, then judge each for misuse.</p>
+        <p>Adopt AI agents knowing you can see what each one does and stop one without stopping the rest. See which AI agents act in your estate, which tools and MCP servers they call and as whom, then judge each for misuse. Stop one agent or one tool at the gateway you already run, and undo it with Unblock.</p>
         <p class="vh-uc-read"><a href="blog/2026/12/05/agents-hunting-agents/">Read: Agents Hunting Agents &rarr;</a></p>
         <div class="vh-try"><span>Hunt hypothesis</span><code>An AI agent is calling MCP tools outside its role</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Hunt</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Reads</dt><dd>OpenTelemetry GenAI and MCP spans in your SIEM</dd></div>
+            <div><dt>Acts</dt><dd>Block an agent at agentgateway; stop an MCP tool or server at your MCP gateway</dd></div>
+            <div><dt>Grants</dt><dd>Each agent's grants compared with those you sanctioned</dd></div>
             <div><dt>Optional</dt><dd>LogLM (optional) for behavioral detection</dd></div>
             <div><dt>You get</dt><dd>An inventory of agent activity and a verdict per lead</dd></div>
           </dl>
         </details>
       </article>
-      <article class="vh-uc" data-group="hunt">
-        <h3>Insider threat</h3>
-        <p>Hunt an account, not a person: identity context from your provider, benign explanations weighed first, cases restricted to named readers.</p>
-        <div class="vh-try"><span>Hunt subject</span><code>user:&lt;name&gt;</code></div>
-        <details class="vh-more">
-          <summary><span class="vh-uc-group">Hunt</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
-          <dl>
-            <div><dt>Runs on</dt><dd>threat-hunt workflow with the insider-threat skill</dd></div>
-            <div><dt>Connects to</dt><dd>Okta or Entra ID</dd></div>
-            <div><dt>You get</dt><dd>A conclusion on what the account did</dd></div>
-          </dl>
-        </details>
-      </article>
       <article class="vh-uc" data-group="operate">
         <h3>MSP and multi-site SOC</h3>
-        <p>Run Vigil at each client site or enclave, keep telemetry there, and roll incidents and evidence up to one central SOC.</p>
+        <p>Serve many sites from one SOC while each keeps its data and its control. Run Vigil at each client site or enclave, keep telemetry there, and roll incidents and evidence up to one central SOC.</p>
         <div class="vh-try"><span>Deploy per site</span><code>helm install vigil ./infra/helm/vigil --namespace site-a</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Operate</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
@@ -316,40 +314,42 @@
       </article>
       <article class="vh-uc" data-group="detect">
         <h3>Detection engineering</h3>
-        <p>Search community rule sets, measure ATT&amp;CK coverage, draft a rule from a case and prove it on your SIEM's own events before it goes live.</p>
+        <p>Ship detections you can trust, each proven on your own events. Search community rule sets, measure ATT&amp;CK coverage, draft a rule from a case and prove it on your SIEM's own events before it goes live. Vigil then flags rules that a field change breaks, rules that overlap and rules with no evidence.</p>
         <div class="vh-try"><span>Fetch the rules</span><code>./scripts/setup_detection_repos.sh</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Detect</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Rule sets</dt><dd>Sigma, Splunk ESCU, Elastic and KQL</dd></div>
             <div><dt>Rule libraries</dt><dd>Import, update and remove rule repos the way you import skills</dd></div>
-            <div><dt>Works with</dt><dd>Rules you already run in Splunk, Elastic and Wazuh</dd></div>
-            <div><dt>You get</dt><dd>Coverage, gaps and proven rules</dd></div>
+            <div><dt>Works with</dt><dd>Rules you already run in Splunk, Elastic and Wazuh; KQL in shadow on Defender XDR and Microsoft Sentinel</dd></div>
+            <div><dt>Rule health</dt><dd>Each failing rule names its owner</dd></div>
+            <div><dt>You get</dt><dd>Coverage, gaps, proven rules and a list of rules to retire</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="detect">
-        <h3>Posture analysis</h3>
-        <p>Know where you stand on day one and track it after. The Day 1 Report covers what Vigil can see, coverage gaps, settings checks and a cost forecast, and reruns on a cadence.</p>
+        <h3>Posture and exposure</h3>
+        <p>Know where you stand, and what your defense cannot see, before you rely on it. The Day 1 Report covers what Vigil can see, coverage gaps, settings checks, identity and cloud exposure and a cost forecast, and reruns on a cadence. Known-exploited vulnerabilities on your hosts are ranked, hunted for past exploitation and fixed through your own change process.</p>
         <div class="vh-try"><span>Open in the console</span><code>Day 1 Report</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Detect</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Reports</dt><dd>Day 1 Report and Production Start Report</dd></div>
             <div><dt>Over MCP</dt><dd>Read the gaps report and start a report run</dd></div>
-            <div><dt>In build</dt><dd>An environment context graph</dd></div>
-            <div><dt>You get</dt><dd>A dated record, and a notice when a setting regresses</dd></div>
+            <div><dt>Context</dt><dd>You declare what each host and account is</dd></div>
+            <div><dt>Sources</dt><dd>CISA KEV beside the catalogs you add, and a vulnerability database the site runs</dd></div>
+            <div><dt>You get</dt><dd>A dated record, a ranked list of exposures, and a notice when a setting regresses</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="detect">
         <h3>Red team validation</h3>
-        <p>Emulate an ATT&amp;CK technique on a listed host, from the console or the coverage map, and score whether your rules caught it within the hour.</p>
+        <p>Know what your defense catches, from tests on hosts you choose. Emulate an ATT&amp;CK technique on a listed host, from the console or the coverage map, and score whether your rules caught it or your tools prevented it. Proof is renewed on a schedule.</p>
         <div class="vh-try"><span>Mark an emulator</span><code>Settings: Limits &amp; autonomy: Outside tools</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Detect</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
-            <div><dt>Connects to</dt><dd>Atomic Red Team, or any tool bound as an emulator</dd></div>
+            <div><dt>Connects to</dt><dd>Atomic Red Team, MITRE Caldera and Stratus Red Team, or another tool you bind as an emulator</dd></div>
             <div><dt>Guardrail</dt><dd>Emulators run only on hosts you list</dd></div>
             <div><dt>You get</dt><dd>Rules proven in shadow, and each miss filed as a confirmed gap</dd></div>
           </dl>
@@ -357,20 +357,20 @@
       </article>
       <article class="vh-uc" data-group="respond">
         <h3>Response and containment</h3>
-        <p>Agents propose actions and a person approves them. Host isolation and account disable run through the EDR and identity tools you already have.</p>
+        <p>Contain threats faster, with a record and a way back for each act. Agents propose containment and a person approves it, until you let a workflow act alone. Vigil shows whether each act worked, whether it is still in force and who allowed it, and brings a failed or unconfirmed act back to a person.</p>
         <div class="vh-try"><span>Review in the console</span><code>Approvals</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Respond</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
-            <div><dt>Connects to</dt><dd>Defender, Carbon Black and Entra ID; PagerDuty, Jira and Slack</dd></div>
-            <div><dt>Guardrail</dt><dd>Only a person approves; blocking runs through Wazuh or similar</dd></div>
-            <div><dt>You get</dt><dd>Approved actions carried out, each on the audit trail</dd></div>
+            <div><dt>Connects to</dt><dd>Defender, Carbon Black and Entra ID; PagerDuty, Jira and Slack; blocking through Wazuh or similar</dd></div>
+            <div><dt>Guardrail</dt><dd>A person approves until the record supports more; see Earned autonomy</dd></div>
+            <div><dt>You get</dt><dd>Each act on the audit trail, with its outcome and its release</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="hunt">
         <h3>Fly-away kit</h3>
-        <p>Carry a preloaded Vigil to a mission partner's network, hunt its telemetry with no reach-back, and bring the verdicts home.</p>
+        <p>Help a mission partner without moving its data. Carry a preloaded Vigil to the partner's network, hunt its telemetry with no reach-back, and bring the verdicts home.</p>
         <div class="vh-try"><span>Pack</span><code>Vigil, a local model and LogLM (optional) on one portable server</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Hunt</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
@@ -383,21 +383,21 @@
         </details>
       </article>
       <article class="vh-uc" data-group="respond">
-        <h3>Cloud incident response</h3>
-        <p>AWS, Azure and GCP incidents: identity blast radius, IAM abuse, cross-account pivots and containment suited to the provider.</p>
+        <h3>Cloud and workload response</h3>
+        <p>Contain a cloud incident with its full reach in view. AWS, Azure and GCP incidents: identity blast radius, IAM abuse, cross-account pivots and containment suited to the provider. Linux runtime sensors such as Falco and Tetragon feed the case, and a sensor policy is proven in observe mode before it enforces.</p>
         <div class="vh-try"><span>Say in chat</span><code>Run cloud incident response on finding f-20260215-abc123</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Respond</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
           <dl>
             <div><dt>Runs on</dt><dd>cloud-incident workflow</dd></div>
-            <div><dt>Connects to</dt><dd>AWS security services, Security Lake, Sentinel, Entra ID, Google SCC</dd></div>
+            <div><dt>Connects to</dt><dd>AWS security services, Security Lake, Sentinel, Entra ID, Google SCC; Falco and Tetragon</dd></div>
             <div><dt>You get</dt><dd>Blast radius, a containment plan and a report</dd></div>
           </dl>
         </details>
       </article>
       <article class="vh-uc" data-group="build">
         <h3>Build your cyber agent</h3>
-        <p>Describe the agent you need, or fork one of Vigil's own. Vigil drafts its manifest, checks it before it saves, and runs it under the same ledger, approvals and autonomy ceiling as the built-in agents.</p>
+        <p>Fit Vigil to your own work without giving up control. Describe the agent you need, or fork one of Vigil's own. Vigil drafts its manifest, checks it before it saves, keeps its versions for rollback, and runs it under the same ledger, approvals and autonomy ceiling as the built-in agents.</p>
         <div class="vh-try"><span>Open in the console</span><code>Workflows: Agents: New agent</code></div>
         <details class="vh-more">
           <summary><span class="vh-uc-group">Build</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
