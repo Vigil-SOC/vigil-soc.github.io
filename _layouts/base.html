@@ -20,7 +20,10 @@
 
 {% include announcement-banner.html %}
 
-{% include nav.html %}
+{%- comment -%} The blog index and every post show the GitHub star counter, like the home page. {%- endcomment -%}
+{%- assign show_star = false -%}
+{%- if page.url contains '/blog/' -%}{%- assign show_star = true -%}{%- endif -%}
+{% include nav.html star=show_star %}
 
 {{ content }}
 
@@ -37,5 +40,6 @@
   </div>
 </footer>
 
+{% if show_star %}<script async defer src="https://buttons.github.io/buttons.js"></script>{% endif %}
 </body>
 </html>

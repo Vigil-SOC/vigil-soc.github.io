@@ -70,7 +70,7 @@ The plugin sends nothing to the Vigil project, to DeepTempo, or to vigilsoc.org.
 
 ## 5. The website vigilsoc.org
 
-vigilsoc.org is a documentation and community site hosted on GitHub Pages. It has no user accounts and no analytics or tracking cookies. GitHub, as the hosting provider, may keep standard server logs, including IP addresses and user agents, for security and operational purposes under GitHub's own privacy statement. Pages load fonts from Google Fonts and the home page loads GitHub's button script, so those providers receive the same request data when a page is opened. The community page embeds a calendar from Luma for event RSVPs: when that page is opened, Luma receives the same request data (your IP address and user agent), and if you RSVP, Luma's registration form collects the details you enter, under Luma's own privacy policy.
+vigilsoc.org is a documentation and community site hosted on GitHub Pages. It has no user accounts and no analytics or tracking cookies. GitHub, as the hosting provider, may keep standard server logs, including IP addresses and user agents, for security and operational purposes under GitHub's own privacy statement. Pages load fonts from Google Fonts and the home page and blog pages load GitHub's button script, so those providers receive the same request data when a page is opened. The community page embeds a calendar from Luma for event RSVPs: when that page is opened, Luma receives the same request data (your IP address and user agent), and if you RSVP, Luma's registration form collects the details you enter, under Luma's own privacy policy.
 
 ## 6. Data we do receive
 
