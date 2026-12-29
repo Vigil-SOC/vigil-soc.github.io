@@ -25,6 +25,11 @@ layout: base
     </div>
     <footer class="post-footer">
       <a href="/blog/" class="btn btn-outline">← All Posts</a>
+      <span class="post-star">
+        <a class="github-button" href="https://github.com/Vigil-SOC/vigil"
+           data-icon="octicon-star" data-size="large" data-show-count="true"
+           aria-label="Star Vigil-SOC/vigil on GitHub">Star</a>
+      </span>
       {% if page.tags.size > 0 %}
       <div class="post-tags">
         {% for tag in page.tags %}<span class="post-tag">{{ tag }}</span>{% endfor %}

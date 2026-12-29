@@ -757,6 +757,7 @@
       padding-top: 1.5em;
       border-top: 1px solid var(--cream);
     }
+    .post-star { display: flex; align-items: center; line-height: 1; min-height: 28px; }
     .post-tags { display: flex; gap: 8px; flex-wrap: wrap; }
     .post-tag {
       font-family: var(--font-mono);
