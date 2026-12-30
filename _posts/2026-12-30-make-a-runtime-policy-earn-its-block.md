@@ -4,37 +4,18 @@ title: "Make a Runtime Policy Earn Its Block"
 date: 2026-12-30
 author: "Evan Powell"
 category: "Community"
-tags: [runtime-security, falco, tetragon, detection-engineering, prevention, open-source]
-excerpt: "A generated policy that kills the wrong process is an outage you wrote yourself. Here is how Vigil makes a Falco rule or Tetragon policy prove itself before it blocks."
+tags: [runtime-security, deception, detection-engineering, prevention, open-source]
+excerpt: "Blocking an attacker feels great. Blocking your own payroll run does not. Here is how Vigil makes a policy prove itself first, and why deception is sometimes the better move."
 ---
 
-A generated policy that kills the wrong process is an outage you wrote yourself.
+Blocking an attacker feels great. Blocking your own payroll run does not.
 
-That is the trouble with automated prevention. Drafting a policy from an attack is now the easy part. Knowing that it will stop the attacker, and leave payroll alone, is the hard part.
+That is the catch with automated prevention. With AI, you can draft a policy from an attack in moments. Knowing that it will stop the attacker, and leave everyone else alone, takes proof.
 
-So Vigil makes a policy earn its block.
+So in Vigil, a policy earns its block. It starts by watching. It has to catch a test attack without raising false alarms about your legitimate work. Only then will Vigil use it to contain a workload without asking you first, and you can undo that and remain 100% in control of this and other logic.
 
-## Shadow first
+Blocking isn't your only option, either. Sometimes deception is the better move. Put out a decoy, and when an attacker touches it, Vigil can start a quiet hunt and suggest the least visible response. They burn time and tokens. You learn how they work.
 
-You run the sensor. [Falco and Tetragon](https://github.com/Vigil-SOC/vigil/blob/main/docs/runtime-sensors.md) are the two worked examples, and any sensor that can post its alerts as JSON can join. Vigil ships no sensor code.
+I explain the larger idea, Dynamic Attack Prevention, over on the DeepTempo blog: [Dynamic Attack Prevention, Inside Your Boundary](https://www.deeptempo.ai/blogs/dynamic-attack-prevention-on-premises).
 
-When Vigil drafts a rule or policy, it reaches your sensor through a pull request to your own repository, and it starts in shadow. It observes. Its findings are counted by day and nobody gets paged.
-
-## What it must prove
-
-A person can approve containment of a workload whenever they judge it right. A run that no person started must meet a higher bar with Tetragon today:
-
-- An emulated attack has caught the policy's current version in the act.
-- The policy has been live for a set number of days. The default is 14.
-- Nobody has judged one of its findings false in that time.
-- Nobody has released a workload from it in the last seven days.
-
-Fall short on one and the proposal waits, with a sentence that says what is missing.
-
-## One workload, with a way back
-
-Containment touches one Kubernetes workload under one named policy. A shell in the next workload over is still only observed. Release undoes it, and a later run on that workload recalls why you did.
-
-I wrote about the larger idea, and about why a loud block is often the wrong first move, in [Dynamic Attack Prevention, Inside Your Boundary](https://www.deeptempo.ai/blogs/dynamic-attack-prevention-on-premises).
-
-Vigil is 100% open source. The code for this is on main. [Try it](https://github.com/Vigil-SOC/vigil), break it, and tell us where the bar should sit.
+Vigil is 100% open source. [Give it a try](https://github.com/Vigil-SOC/vigil), then come tell us what you think [on Discord](https://discord.gg/nVprk5uHGq).
