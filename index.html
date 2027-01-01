@@ -368,6 +368,20 @@
           </dl>
         </details>
       </article>
+      <article class="vh-uc" data-group="respond">
+        <h3>Virtual patching</h3>
+        <p>Shield a vulnerable workload in the hours before the real fix ships. Vigil proposes a runtime policy or a request rule scoped to the weakness, proves it in observe mode, and blocks with an undo and an end time. Then it tests the block and tells you whether it held.</p>
+        <p class="vh-uc-read"><a href="blog/2026/12/31/virtual-patching-with-proof/">Read: Virtual Patching, With Proof &rarr;</a></p>
+        <div class="vh-try"><span>Review in the console</span><code>Approvals</code></div>
+        <details class="vh-more">
+          <summary><span class="vh-uc-group">Respond</span><span class="vh-more-link"><span class="vh-show">Details</span><span class="vh-hide">Hide details</span></span></summary>
+          <dl>
+            <div><dt>Connects to</dt><dd>Tetragon for workloads; Cloudflare WAF or Caddy with Coraza for the web edge</dd></div>
+            <div><dt>Guardrail</dt><dd>A person approves until the policy has earned its block at your site</dd></div>
+            <div><dt>You get</dt><dd>Each block on the ledger, with its test result, its end time and its release</dd></div>
+          </dl>
+        </details>
+      </article>
       <article class="vh-uc" data-group="hunt">
         <h3>Fly-away kit</h3>
         <p>Help a mission partner without moving its data. Carry a preloaded Vigil to the partner's network, hunt its telemetry with no reach-back, and bring the verdicts home.</p>
