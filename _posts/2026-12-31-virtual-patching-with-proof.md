@@ -22,7 +22,7 @@ So in Vigil, a virtual patch comes with proof:
 - Vigil tests it once it is in force and tells you whether it held.
 - Each outcome goes on the ledger, so your own record decides how much Vigil may do without asking.
 
-<!-- IMAGE: virtual patching graphic goes here -->
+![Virtual patching: a definition on the left, and on the right six steps in Vigil: sense, draft, prove, block, verify and learn.](/assets/blog/2026-12-31-virtual-patching-with-proof/virtual-patching.png)
 
 You run the sensor and the edge. Vigil brings the judgment and the record, on premises, in your cloud or air-gapped.
 
