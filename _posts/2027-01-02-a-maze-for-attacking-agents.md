@@ -38,7 +38,7 @@ Agents and people read that record the next time. So the second deployment with 
 
 Vigil and Trapman remain loosely coupled.
 
-Users run Trapman, on a single host or on Kubernetes, send its log to your SIEM or to a Vigil push source, and declare the maze as a decoy. You can have Medic, Vigil's own health watcher, tell you if the maze stops reporting, so a quiet decoy is not mistaken for a network free of agentic probes and attacks.
+Users run Trapman, on a single host or on Kubernetes, send its logs to their SIEM or to a Vigil push source, and declare the maze as a decoy. You can have Medic, Vigil's own health watcher, tell you if the maze stops reporting, so a quiet decoy is not mistaken for a network free of agentic probes and attacks.
 
 Importantly, both projects can run on premises and air-gapped or in your own cloud.
 
